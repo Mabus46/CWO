@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberworldone.local/schemas/quests_schema.json",
+  "title": "CyberWorldOne Quests Database",
+  "type": "object",
+  "required": ["schema_version", "project", "canon_source", "quests"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "project": { "const": "CyberWorldOne" },
+    "canon_source": { "type": "string" },
+    "quests": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/quest" }
+    }
+  },
+  "$defs": {
+    "localized_text": {
+      "type": "object",
+      "required": ["ru", "en"],
+      "properties": {
+        "ru": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "canon_tag": {
+      "type": "string",
+      "enum": ["canon", "tz_extension", "proposal"]
+    },
+    "quest": {
+      "type": "object",
+      "required": ["quest_id", "type", "act", "title", "summary", "location_ids", "canon_status", "in_vertical_slice", "objectives", "outcomes"],
+      "properties": {
+        "quest_id": { "type": "string", "pattern": "^(MQ|SQ)_\\d{2}_[A-Z0-9_]+$" },
+        "type": { "type": "string", "enum": ["main", "side"] },
+        "act": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "title": { "$ref": "#/$defs/localized_text" },
+        "summary": { "$ref": "#/$defs/localized_text" },
+        "location_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "prerequisites": { "type": "array", "items": { "type": "string" } },
+        "canon_status": { "$ref": "#/$defs/canon_tag" },
+        "canon_refs": { "type": "array", "items": { "type": "string" } },
+        "in_vertical_slice": { "type": "boolean" },
+        "estimated_minutes": { "type": "integer", "minimum": 5 },
+        "deadline_pars_sensitivity": { "type": "boolean" },
+        "cwo_threshold": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "objectives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["obj_id", "text", "mechanic", "optional"],
+            "properties": {
+              "obj_id": { "type": "string" },
+              "text": { "$ref": "#/$defs/localized_text" },
+              "mechanic": { "type": "string", "enum": ["explore", "hack_quick", "hack_deep", "hack_shadow", "stealth", "combat", "boss", "dialogue_lie_seal", "show_edit", "collect_truth"] },
+              "optional": { "type": "boolean" },
+              "light_delta": { "type": "integer" },
+              "morok_delta": { "type": "integer" },
+              "cwo_clip_id": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["outcome_id", "label", "light_delta", "morok_delta", "cwo_delta", "pars_delta"],
+            "properties": {
+              "outcome_id": { "type": "string" },
+              "label": { "$ref": "#/$defs/localized_text" },
+              "light_delta": { "type": "integer" },
+              "morok_delta": { "type": "integer" },
+              "cwo_delta": { "type": "integer" },
+              "pars_delta": { "type": "integer" },
+              "faction_deltas": { "type": "object", "additionalProperties": { "type": "integer" } },
+              "sets_flags": { "type": "array", "items": { "type": "string" } },
+              "nft_crystal_id": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

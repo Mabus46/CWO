@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberworldone.local/schemas/nft_crystal_schema.json",
+  "title": "CyberWorldOne Memory Crystal Metadata (Non-P2W, Optional)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "crystal_id",
+    "name",
+    "description",
+    "image",
+    "network_mode",
+    "compliance",
+    "narrative_metadata",
+    "attributes"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "crystal_id": { "type": "string", "pattern": "^NFT_[A-Z0-9_]+$" },
+    "name": {
+      "type": "object",
+      "required": ["ru", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "ru": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "en": { "type": "string", "minLength": 1, "maxLength": 100 }
+      }
+    },
+    "description": {
+      "type": "object",
+      "required": ["ru", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "ru": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "en": { "type": "string", "minLength": 1, "maxLength": 500 }
+      }
+    },
+    "image": { "type": "string", "pattern": "^(local|ipfs|https)://.+" },
+    "network_mode": {
+      "type": "string",
+      "enum": ["offline_local", "mock_vs", "testnet"]
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gameplay_bonus",
+        "content_gating",
+        "yield_promise",
+        "contains_real_person_pii",
+        "contains_child_data",
+        "age_gate_verified",
+        "kyc_aml_required_for_live_market"
+      ],
+      "properties": {
+        "gameplay_bonus": { "const": false },
+        "content_gating": { "const": false },
+        "yield_promise": { "const": false },
+        "contains_real_person_pii": { "const": false },
+        "contains_child_data": { "const": false },
+        "age_gate_verified": { "type": "boolean" },
+        "kyc_aml_required_for_live_market": { "const": true }
+      }
+    },
+    "narrative_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_quest_id",
+        "sector",
+        "choice_code",
+        "in_game_day",
+        "timestamp_utc",
+        "narrative_rarity",
+        "canon_status"
+      ],
+      "properties": {
+        "source_quest_id": { "type": "string" },
+        "sector": {
+          "type": "string",
+          "enum": ["ICE_CIRCLE", "C1_GREED", "C2_MIND_HEART", "C3_TREE", "C4_NEWCONTINENT", "SUN_CITY", "CITADEL_SHOW"]
+        },
+        "choice_code": { "type": "string" },
+        "in_game_day": { "type": "integer", "minimum": 1, "maximum": 31 },
+        "timestamp_utc": { "type": "string" },
+        "narrative_rarity": { "type": "string", "enum": ["echo", "refraction", "beacon", "genesis"] },
+        "canon_status": { "type": "string", "enum": ["canon", "tz_extension", "proposal"] }
+      }
+    },
+    "attributes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["trait_type", "value"],
+        "properties": {
+          "trait_type": {
+            "type": "string",
+            "enum": ["Sector", "Choice", "Narrative Rarity", "Light Band", "Morok Band", "CWO Band", "Edition Mode"]
+          },
+          "value": { "type": "string" }
+        }
+      }
+    }
+  }
+}

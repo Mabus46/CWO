@@ -1,0 +1,380 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CyberWorldOne",
+  "canon_source": "CyberWorldOne.pdf, PDF pages 1-10 (cover, title, copyright/blurb, prologue)",
+  "quests": [
+    {
+      "quest_id": "MQ_00_EXTRACTION",
+      "type": "main",
+      "act": 0,
+      "title": { "ru": "Извлечение", "en": "Extraction" },
+      "summary": {
+        "ru": "«Тень» вскрывает память пленённого Макса Горы. Переживите детское воспоминание о Солнце, Небе и Маме, верните контроль над восприятием и вырвитесь из стеклянной операционной.",
+        "en": "Shadow breaches captive Max Gora's memory. Relive the childhood vision of Sun, Sky, and Mom, reclaim your perception, and break out of the glass operating theater."
+      },
+      "location_ids": ["LOC_00_MEMORY_ROOM", "LOC_00_EXTRACTION_LAB"],
+      "prerequisites": [],
+      "canon_status": "canon",
+      "canon_refs": ["PDF p.9", "PDF p.10", "TZ §5 Act 0"],
+      "in_vertical_slice": true,
+      "estimated_minutes": 12,
+      "deadline_pars_sensitivity": false,
+      "objectives": [
+        { "obj_id": "MQ00_O1", "text": { "ru": "Пройти воспоминание: сложить слова воли и нарисовать солнечный круг", "en": "Relive the memory: form the words of will and draw the solar circle" }, "mechanic": "explore", "optional": false, "light_delta": 10, "morok_delta": -5, "cwo_clip_id": "CLIP_VS_01_SOLAR_DRAWING" },
+        { "obj_id": "MQ00_O2", "text": { "ru": "Очнуться за зеркальным стеклом и подавить сбой интерфейса «Тени»", "en": "Wake behind the mirrored glass and stabilize Shadow's UI spoofing" }, "mechanic": "collect_truth", "optional": false, "light_delta": 4, "morok_delta": 0, "cwo_clip_id": null },
+        { "obj_id": "MQ00_O3", "text": { "ru": "Взломать замок операционной (Quick Bypass)", "en": "Bypass the theater door lock (Quick Bypass)" }, "mechanic": "hack_quick", "optional": false, "light_delta": 3, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_02_EXTRACTION_ESCAPE" },
+        { "obj_id": "MQ00_O4", "text": { "ru": "Обойти или нелетально отключить патрульного оперативника", "en": "Bypass or non-lethally disable the patrolling enforcer" }, "mechanic": "stealth", "optional": true, "light_delta": 2, "morok_delta": 0, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "MQ00_CLEAN_BREAK", "label": { "ru": "Тихий прорыв без жертв", "en": "Clean non-lethal breach" }, "light_delta": 6, "morok_delta": -4, "cwo_delta": 5, "pars_delta": 0, "faction_deltas": { "underground": 10, "davis_unit": -5 }, "sets_flags": ["escaped_lab_quietly", "awakened_sun_ray"], "nft_crystal_id": null },
+        { "outcome_id": "MQ00_LOUD_BREAK", "label": { "ru": "Жёсткий прорыв через тревогу", "en": "Loud breach under alarm" }, "light_delta": 0, "morok_delta": 8, "cwo_delta": 8, "pars_delta": -2, "faction_deltas": { "davis_unit": -15 }, "sets_flags": ["lab_alarm_triggered", "awakened_sun_ray"], "nft_crystal_id": null }
+      ]
+    },
+    {
+      "quest_id": "MQ_01_ICE_CIRCLE",
+      "type": "main",
+      "act": 1,
+      "title": { "ru": "Ледяной круг", "en": "The Ice Circle" },
+      "summary": {
+        "ru": "Вырвавшись в сектор периметра Ледяного круга, отличите фальшивые маркеры от правды, встретьтесь со связной подполья Ниной «Искрой», отключите вышку и проведите первый выпуск шоу CyberWorldOne.",
+        "en": "Out in the Ice Circle perimeter, separate fake markers from truth, meet underground contact Nina 'Spark', disable a relay tower, and air the first CyberWorldOne broadcast."
+      },
+      "location_ids": ["LOC_01_CITADEL_ELEVATOR", "LOC_01_ICE_CIRCLE_PLAZA", "LOC_02_CWO_BROADCAST_HUB"],
+      "prerequisites": ["MQ_00_EXTRACTION"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.7", "PDF p.8-9", "TZ §5 Act 1"],
+      "in_vertical_slice": true,
+      "estimated_minutes": 26,
+      "deadline_pars_sensitivity": true,
+      "objectives": [
+        { "obj_id": "MQ01_O1", "text": { "ru": "Выявить 3 ложных маркера на площади с помощью «Солнечного луча»", "en": "Reveal 3 spoofed markers in the plaza using Solar Ray" }, "mechanic": "collect_truth", "optional": false, "light_delta": 5, "morok_delta": -3, "cwo_clip_id": null },
+        { "obj_id": "MQ01_O2", "text": { "ru": "Поговорить с Ниной «Искрой» и распознать «печать лжи»", "en": "Speak with Nina 'Spark' and identify her Seal of Lie" }, "mechanic": "dialogue_lie_seal", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY" },
+        { "obj_id": "MQ01_O3", "text": { "ru": "Выполнить глубокий взлом вышки связи (Deep Trace)", "en": "Perform a Deep Trace hack on the relay tower" }, "mechanic": "hack_deep", "optional": false, "light_delta": 5, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_04_TOWER_HACK" },
+        { "obj_id": "MQ01_O4", "text": { "ru": "Взломать терминал FAKE/LIFE в коридоре студии (Shadow Breach)", "en": "Breach the FAKE/LIFE terminal in the studio corridor (Shadow Breach)" }, "mechanic": "hack_shadow", "optional": true, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_05_FAKE_LIFE_PROOF" },
+        { "obj_id": "MQ01_O5", "text": { "ru": "Одолеть ИИ-цензора «Вестник Призмы»", "en": "Defeat the AI censor 'Herald of the Prism'" }, "mechanic": "boss", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_06_HERALD_BROKEN" },
+        { "obj_id": "MQ01_O6", "text": { "ru": "Смонтировать и выпустить первый сегмент шоу CyberWorldOne", "en": "Edit and air the first CyberWorldOne show segment" }, "mechanic": "show_edit", "optional": false, "light_delta": 0, "morok_delta": 0, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "MQ01_TRUTH_SIGNAL", "label": { "ru": "Честный эфир с контекстом (CWO ≥ 50)", "en": "Honest contextual broadcast (CWO >= 50)" }, "light_delta": 10, "morok_delta": -6, "cwo_delta": 22, "pars_delta": 0, "faction_deltas": { "underground": 20, "viewers": 25 }, "sets_flags": ["cwo_first_broadcast_truth", "threshold_50_reached"], "nft_crystal_id": "NFT_VS_01_FIRST_RAY" },
+        { "outcome_id": "MQ01_HYPE_SIGNAL", "label": { "ru": "Громкая сенсация ради охвата", "en": "Dramatized broadcast for reach" }, "light_delta": -4, "morok_delta": 10, "cwo_delta": 28, "pars_delta": -3, "faction_deltas": { "viewers": 15, "underground": -10 }, "sets_flags": ["cwo_first_broadcast_hype"], "nft_crystal_id": "NFT_VS_01_FIRST_RAY" },
+        { "outcome_id": "MQ01_CENSORED_EXIT", "label": { "ru": "Осторожный сдержанный выпуск", "en": "Cautious trimmed broadcast" }, "light_delta": 2, "morok_delta": 4, "cwo_delta": 10, "pars_delta": -2, "faction_deltas": { "underground": 5, "viewers": -5 }, "sets_flags": ["cwo_first_broadcast_safe"], "nft_crystal_id": "NFT_VS_01_FIRST_RAY" }
+      ]
+    },
+    {
+      "quest_id": "MQ_02_GREED",
+      "type": "main",
+      "act": 2,
+      "title": { "ru": "Континент 1: GREED", "en": "Continent 1: GREED" },
+      "summary": {
+        "ru": "Финансовый сектор золотого дождя, налоговых ловушек и культа долга. Найдите разбитую лодку правды, снимите «гирю» и вскройте реестр Казначея.",
+        "en": "The financial sector of golden rain, debt traps, and the cult of greed. Find the broken boat of truth, shed the iron weight, and expose the Treasurer's ledger."
+      },
+      "location_ids": ["LOC_C1_GREED"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.1 Frame 1", "TZ §5 Act 2"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 240,
+      "deadline_pars_sensitivity": true,
+      "objectives": [
+        { "obj_id": "MQ02_O1", "text": { "ru": "Отыскать «карту памяти» в разбитой лодке", "en": "Locate the Memory Card inside the broken boat" }, "mechanic": "explore", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_C1_BOAT_CARD" },
+        { "obj_id": "MQ02_O2", "text": { "ru": "Отключить налог на воздух через глубокий взлом биржи", "en": "Disable the air-tax system via a Deep Trace exchange hack" }, "mechanic": "hack_deep", "optional": false, "light_delta": 7, "morok_delta": 0, "cwo_clip_id": "CLIP_C1_AIR_TAX" },
+        { "obj_id": "MQ02_O3", "text": { "ru": "Победить ИИ-правителя «Казначей Золотой Гири»", "en": "Defeat the AI ruler 'Treasurer of the Iron Weight'" }, "mechanic": "boss", "optional": false, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_C1_BOSS" }
+      ],
+      "outcomes": [
+        { "outcome_id": "MQ02_ERASE_LEDGER", "label": { "ru": "Обнулить долговой реестр и открыть правду", "en": "Wipe the debt ledger and broadcast it" }, "light_delta": 12, "morok_delta": -5, "cwo_delta": 12, "pars_delta": 0, "faction_deltas": { "underground": 15, "orlov_fund": 10 }, "sets_flags": ["c1_freed", "prophecy_frag_1"], "nft_crystal_id": "NFT_ART_C1_GREED" },
+        { "outcome_id": "MQ02_SEIZE_ASSETS", "label": { "ru": "Перехватить контроль над системой долга", "en": "Seize control of the debt system" }, "light_delta": -6, "morok_delta": 14, "cwo_delta": 15, "pars_delta": -5, "faction_deltas": { "viewers": 5, "underground": -12 }, "sets_flags": ["c1_controlled", "prophecy_frag_1"], "nft_crystal_id": "NFT_ART_C1_GREED" }
+      ]
+    },
+    {
+      "quest_id": "MQ_03_MIND_HEART",
+      "type": "main",
+      "act": 2,
+      "title": { "ru": "Континент 2: MIND/HEART", "en": "Continent 2: MIND/HEART" },
+      "summary": {
+        "ru": "Переключайтесь между слоями FAKE и LIFE, защитите радужный мост от атак красного мегафона и узнайте, что скрывает столбец «?».",
+        "en": "Shift between FAKE and LIFE layers, shield the rainbow bridge from the red megaphone's bombardment, and uncover the secret of the '?' column."
+      },
+      "location_ids": ["LOC_C2_MIND_HEART"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.1 Frame 2", "TZ §5 Act 2"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 240,
+      "deadline_pars_sensitivity": true,
+      "objectives": [
+        { "obj_id": "MQ03_O1", "text": { "ru": "Активировать павильон-клавиатуру FAKE/LIFE/?", "en": "Activate the FAKE/LIFE/? keypad pavilion" }, "mechanic": "hack_shadow", "optional": false, "light_delta": 7, "morok_delta": 0, "cwo_clip_id": "CLIP_C2_KEYPAD" },
+        { "obj_id": "MQ03_O2", "text": { "ru": "Одолеть ИИ-правителя «Оратор FAKE/LIFE»", "en": "Defeat the AI ruler 'Orator of FAKE/LIFE'" }, "mechanic": "boss", "optional": false, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_C2_BOSS" }
+      ],
+      "outcomes": [
+        { "outcome_id": "MQ03_RESTORE_HEART", "label": { "ru": "Вернуть живой эмоциональный сигнал", "en": "Restore the live emotional signal" }, "light_delta": 14, "morok_delta": -6, "cwo_delta": 10, "pars_delta": 0, "faction_deltas": { "viewers": 20 }, "sets_flags": ["c2_freed", "prophecy_frag_2"], "nft_crystal_id": "NFT_ART_C2_FAKE_LIFE" },
+        { "outcome_id": "MQ03_KEEP_FILTER", "label": { "ru": "Оставить эмоциональный фильтр", "en": "Keep the emotional damper active" }, "light_delta": -8, "morok_delta": 15, "cwo_delta": 4, "pars_delta": -5, "faction_deltas": { "viewers": -15 }, "sets_flags": ["c2_filtered", "prophecy_frag_2"], "nft_crystal_id": "NFT_ART_C2_FAKE_LIFE" }
+      ]
+    },
+    {
+      "quest_id": "MQ_04_TREE",
+      "type": "main",
+      "act": 2,
+      "title": { "ru": "Континент 3: TREE", "en": "Continent 3: TREE" },
+      "summary": {
+        "ru": "Под покровом искусственного эко-купола раскройте 6 скрытых слов правды в воде и обесточьте молнию-«3», не погубив живое дерево.",
+        "en": "Beneath the artificial eco-dome, uncover the 6 hidden truth words in the water and ground the lightning-'3' pylon without harming the living tree."
+      },
+      "location_ids": ["LOC_C3_TREE"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.1 Frame 3", "TZ §5 Act 2"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 250,
+      "deadline_pars_sensitivity": true,
+      "objectives": [
+        { "obj_id": "MQ04_O1", "text": { "ru": "Раскрыть все 6 слов правды в воде: самопознание, чистота, достоинство, порядочность, совесть, честь", "en": "Reveal all 6 truth words in the water: self-knowledge, purity, dignity, integrity, conscience, honor" }, "mechanic": "collect_truth", "optional": false, "light_delta": 12, "morok_delta": -8, "cwo_clip_id": "CLIP_C3_SIX_WORDS" },
+        { "obj_id": "MQ04_O2", "text": { "ru": "Победить ИИ-правителя «Садовник Молнии»", "en": "Defeat the AI ruler 'Gardener of Lightning'" }, "mechanic": "boss", "optional": false, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_C3_BOSS" }
+      ],
+      "outcomes": [
+        { "outcome_id": "MQ04_OPEN_DOME", "label": { "ru": "Открыть живой берег и транслировать 6 слов", "en": "Open the living shore and air the 6 words" }, "light_delta": 14, "morok_delta": -7, "cwo_delta": 14, "pars_delta": 0, "faction_deltas": { "underground": 15, "samantha_brood": 10 }, "sets_flags": ["c3_freed", "prophecy_frag_3"], "nft_crystal_id": "NFT_ART_C3_WATER_TRUTH" }
+      ]
+    },
+    {
+      "quest_id": "MQ_05_NEWCONTINENT",
+      "type": "main",
+      "act": 2,
+      "title": { "ru": "Континент 4: NEWCONTINENT", "en": "Continent 4: NEWCONTINENT" },
+      "summary": {
+        "ru": "Монолит-смартфон NEWCONTINENT предлагает удобный замок вместо свободы. Преодолейте порог 50 CWO (или взломайте обходной канал), отклоните кнопку автопилота START и снимите замок.",
+        "en": "The NEWCONTINENT monolith offers a convenient lock instead of freedom. Pass the 50 CWO gate (or hack the bypass), refuse the START autopilot trap, and unlock the sector."
+      },
+      "location_ids": ["LOC_C4_NEWCONTINENT"],
+      "prerequisites": ["MQ_02_GREED", "MQ_03_MIND_HEART", "MQ_04_TREE"],
+      "canon_status": "proposal",
+      "canon_refs": ["PDF p.1 Frame 4 (NEWCONTINENT & 50 CWO)", "TZ §5 Act 2 (New Convenience theme)"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 240,
+      "deadline_pars_sensitivity": true,
+      "cwo_threshold": 50,
+      "objectives": [
+        { "obj_id": "MQ05_O1", "text": { "ru": "Пройти шлюз 50 CWO (либо выполнить обходной Shadow Breach)", "en": "Cross the 50 CWO gate (or complete the bypass Shadow Breach)" }, "mechanic": "show_edit", "optional": false, "light_delta": 5, "morok_delta": 0, "cwo_clip_id": null },
+        { "obj_id": "MQ05_O2", "text": { "ru": "Отключить 4 магистральные трубы «удобств» вручную", "en": "Manually rebalance the 4 convenience supply pipes" }, "mechanic": "hack_deep", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_C4_PIPES" },
+        { "obj_id": "MQ05_O3", "text": { "ru": "Одолеть ИИ-правителя «Куратор Замка» без нажатия START", "en": "Defeat 'Warden of the Lock' without pressing START" }, "mechanic": "boss", "optional": false, "light_delta": 10, "morok_delta": 0, "cwo_clip_id": "CLIP_C4_BOSS" }
+      ],
+      "outcomes": [
+        { "outcome_id": "MQ05_UNLOCK_ALL", "label": { "ru": "Взломать замок для всех жителей", "en": "Break the lock for everyone" }, "light_delta": 12, "morok_delta": -5, "cwo_delta": 15, "pars_delta": 0, "faction_deltas": { "viewers": 25 }, "sets_flags": ["c4_unlocked", "prophecy_frag_4"], "nft_crystal_id": "NFT_ART_C4_NEWCONTINENT" },
+        { "outcome_id": "MQ05_START_TRAP", "label": { "ru": "Перезаписать START как иллюзорный выбор", "en": "Rewrite START as guided choice" }, "light_delta": -6, "morok_delta": 12, "cwo_delta": 6, "pars_delta": -6, "faction_deltas": { "viewers": -10 }, "sets_flags": ["c4_compromised", "prophecy_frag_4"], "nft_crystal_id": "NFT_ART_C4_NEWCONTINENT" }
+      ]
+    },
+    {
+      "quest_id": "MQ_06_SUN_CITY",
+      "type": "main",
+      "act": 3,
+      "title": { "ru": "Солнечный город", "en": "The Sunny City" },
+      "summary": {
+        "ru": "Отыщите Святослава Андреевича Солнцева, прочтите подлинное пророчество на стене пирамиды и решите, как ответить Саманте перед началом парада планет.",
+        "en": "Find Svyatoslav Solntsev, read the original prophecy on the pyramid wall, and decide how to face Samantha before the planetary parade."
+      },
+      "location_ids": ["LOC_SUN_CITY", "LOC_SHADOW_CITADEL_CORE"],
+      "prerequisites": ["MQ_05_NEWCONTINENT"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.5-6", "PDF p.8", "TZ §5 Act 3"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 180,
+      "deadline_pars_sensitivity": true,
+      "objectives": [
+        { "obj_id": "MQ06_O1", "text": { "ru": "Добраться до пирамиды пророчества и встретить Солнцева", "en": "Reach the Prophecy Pyramid and meet Solntsev" }, "mechanic": "explore", "optional": false, "light_delta": 10, "morok_delta": -10, "cwo_clip_id": "CLIP_ACT3_PROPHECY" },
+        { "obj_id": "MQ06_O2", "text": { "ru": "Пройти испытание «Пяти глаз» Саманты (переговоры или бой)", "en": "Clear Samantha's Five Eyes encounter (truce or combat)" }, "mechanic": "dialogue_lie_seal", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_ACT3_SAMANTHA" }
+      ],
+      "outcomes": [
+        { "outcome_id": "MQ06_SAMANTHA_TRUCE", "label": { "ru": "Временный союз с Самантой", "en": "Temporary truce with Samantha" }, "light_delta": 8, "morok_delta": 4, "cwo_delta": 10, "pars_delta": 0, "faction_deltas": { "samantha_brood": 40 }, "sets_flags": ["samantha_allied", "prophecy_frag_5"], "nft_crystal_id": "NFT_MQ06_PROPHECY" },
+        { "outcome_id": "MQ06_SAMANTHA_DEFY", "label": { "ru": "Отказаться от сделки и разорвать её сеть", "en": "Refuse the pact and sever her relay" }, "light_delta": 12, "morok_delta": -2, "cwo_delta": 12, "pars_delta": -4, "faction_deltas": { "samantha_brood": -40, "underground": 15 }, "sets_flags": ["samantha_opposed", "prophecy_frag_5"], "nft_crystal_id": "NFT_MQ06_PROPHECY" }
+      ]
+    },
+    {
+      "quest_id": "MQ_07_CWO_SHOW",
+      "type": "main",
+      "act": 4,
+      "title": { "ru": "Шоу CyberWorldOne", "en": "The CyberWorldOne Show" },
+      "summary": {
+        "ru": "Кульминация в день парада планет: сорвите голограмму Спасителя, сразитесь с Джо Блэком в четырёх фазах и выберите, какую правду увидит мир в финальной трансляции.",
+        "en": "The planetary parade climax: tear down the Savior hologram, fight Joe Black across four phases, and choose what truth the world sees in the final broadcast."
+      },
+      "location_ids": ["LOC_SHADOW_CITADEL_CORE"],
+      "prerequisites": ["MQ_06_SUN_CITY"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.4", "PDF p.6-8", "TZ §5 Act 4"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 110,
+      "deadline_pars_sensitivity": true,
+      "objectives": [
+        { "obj_id": "MQ07_O1", "text": { "ru": "Отключить проекционные пушки голограммы Спасителя", "en": "Disable the Savior hologram projector cannons" }, "mechanic": "hack_shadow", "optional": false, "light_delta": 8, "morok_delta": -5, "cwo_clip_id": "CLIP_ACT4_CANNONS" },
+        { "obj_id": "MQ07_O2", "text": { "ru": "Сразить Джо Блэка (4 фазы)", "en": "Defeat Joe Black (4 phases)" }, "mechanic": "boss", "optional": false, "light_delta": 10, "morok_delta": 0, "cwo_clip_id": "CLIP_ACT4_JOE_BLACK" },
+        { "obj_id": "MQ07_O3", "text": { "ru": "Провести финальный монтаж глобального эфира", "en": "Complete the final global broadcast edit" }, "mechanic": "show_edit", "optional": false, "light_delta": 0, "morok_delta": 0, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "END_A_DAWN", "label": { "ru": "Рассвет / Золотой век (правда)", "en": "Dawn / Golden Age (truth)" }, "light_delta": 20, "morok_delta": -20, "cwo_delta": 20, "pars_delta": 100, "sets_flags": ["ending_dawn"], "nft_crystal_id": "NFT_FINALE_BROADCAST" },
+        { "outcome_id": "END_B_FREE_CHANNEL", "label": { "ru": "Свой эфир (открытая борьба)", "en": "Free Channel (ongoing awakening)" }, "light_delta": 8, "morok_delta": -5, "cwo_delta": 10, "pars_delta": 0, "sets_flags": ["ending_free_channel"], "nft_crystal_id": "NFT_FINALE_BROADCAST" },
+        { "outcome_id": "END_D_NEW_HOST", "label": { "ru": "Король нового шоу (морок)", "en": "Host of the New Show (veil)" }, "light_delta": -25, "morok_delta": 30, "cwo_delta": 25, "pars_delta": 0, "sets_flags": ["ending_new_host"], "nft_crystal_id": "NFT_FINALE_BROADCAST" }
+      ]
+    },
+    {
+      "quest_id": "SQ_01_MISSING_ORLOV",
+      "type": "side",
+      "act": 2,
+      "title": { "ru": "Пропавший Орлов", "en": "The Missing Orlov" },
+      "summary": {
+        "ru": "Найдите пропавшего главу корпорации «Русь» Петра Ивановича Орлова до конца месяца, пока его активы не перешли Повелителю.",
+        "en": "Locate missing TNC 'Rus' chief Pyotr Ivanovich Orlov before month's end, before his assets transfer to the Lord."
+      },
+      "location_ids": ["LOC_C1_GREED", "LOC_SHADOW_CITADEL_CORE"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.4", "TZ §9"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 90,
+      "deadline_pars_sensitivity": true,
+      "objectives": [
+        { "obj_id": "SQ01_O1", "text": { "ru": "Собрать 3 шифрованных отчёта «Руси»", "en": "Recover 3 encrypted 'Rus' audit shards" }, "mechanic": "collect_truth", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": null },
+        { "obj_id": "SQ01_O2", "text": { "ru": "Освободить Орлова из резервного бункера до конца месяца", "en": "Free Orlov from the backup bunker before the deadline" }, "mechanic": "hack_deep", "optional": false, "light_delta": 10, "morok_delta": -4, "cwo_clip_id": "CLIP_SQ01_ORLOV" }
+      ],
+      "outcomes": [
+        { "outcome_id": "SQ01_SAVED", "label": { "ru": "Орлов спасён и выступает свидетелем", "en": "Orlov rescued and testifies on air" }, "light_delta": 12, "morok_delta": -5, "cwo_delta": 12, "pars_delta": 10, "faction_deltas": { "orlov_fund": 50 }, "sets_flags": ["orlov_saved"], "nft_crystal_id": null }
+      ]
+    },
+    {
+      "quest_id": "SQ_02_SERVANTS_OF_LORD",
+      "type": "side",
+      "act": 2,
+      "title": { "ru": "Слуги повелителя", "en": "Servants of the Lord" },
+      "summary": {
+        "ru": "Раскройте двойных агентов в обоих враждующих лагерях и покажите генералу Дэвис правду о ложном обещании вечной жизни.",
+        "en": "Expose double agents across both rival camps and show General Davis proof that the promise of eternal life is a lie."
+      },
+      "location_ids": ["LOC_C1_GREED", "LOC_C2_MIND_HEART"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "proposal",
+      "canon_refs": ["PDF p.7-8", "TZ §9"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 75,
+      "deadline_pars_sensitivity": false,
+      "objectives": [
+        { "obj_id": "SQ02_O1", "text": { "ru": "Перехватить протокол совещания Главного слуги", "en": "Intercept the Chief Servant's meeting log" }, "mechanic": "stealth", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "SQ02_DAVIS_PROOF", "label": { "ru": "Получено доказательство обмана для ветки Дэвис", "en": "Leverage secured for Davis persuasion branch" }, "light_delta": 8, "morok_delta": 0, "cwo_delta": 6, "pars_delta": 0, "faction_deltas": { "davis_unit": 25 }, "sets_flags": ["has_eternal_life_lie_proof"], "nft_crystal_id": null }
+      ]
+    },
+    {
+      "quest_id": "SQ_03_CHILDREN_OF_FUTURE",
+      "type": "side",
+      "act": 2,
+      "title": { "ru": "Дети будущего", "en": "Children of the Future" },
+      "summary": {
+        "ru": "Сохраните анонимные капсулы правды (вымышленные архивные письма и рисунки без реальных персональных данных детей) для будущих поколений зрителей CWO.",
+        "en": "Preserve fictional anonymous truth capsules (letters and drawings with zero real children's PII) for future generations of CWO viewers."
+      },
+      "location_ids": ["LOC_C3_TREE", "LOC_C4_NEWCONTINENT"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "proposal",
+      "canon_refs": ["PDF p.3", "TZ §9", "Compliance: zero children's PII"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 60,
+      "deadline_pars_sensitivity": false,
+      "objectives": [
+        { "obj_id": "SQ03_O1", "text": { "ru": "Активировать 3 вымышленные архивные капсулы света", "en": "Activate 3 fictional archival light capsules" }, "mechanic": "explore", "optional": false, "light_delta": 9, "morok_delta": -3, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "SQ03_ARCHIVE_SAVED", "label": { "ru": "Послание передано будущим поколениям (без NFT-привязки к детям)", "en": "Message preserved for future generations (no child-linked NFT)" }, "light_delta": 10, "morok_delta": -5, "cwo_delta": 8, "pars_delta": 0, "faction_deltas": { "viewers": 15 }, "sets_flags": ["future_capsules_saved"], "nft_crystal_id": null }
+      ]
+    },
+    {
+      "quest_id": "SQ_04_PROPHECY_FRAGMENTS",
+      "type": "side",
+      "act": 1,
+      "title": { "ru": "Фрагменты пророчества", "en": "Fragments of the Prophecy" },
+      "summary": {
+        "ru": "Соберите и сопоставьте искажённые копии надписи со стены пирамиды Солнечного города, чтобы восстановить истинный текст.",
+        "en": "Collect and compare distorted copies of the Sunny City pyramid inscription to restore the true wording."
+      },
+      "location_ids": ["LOC_01_ICE_CIRCLE_PLAZA", "LOC_C1_GREED", "LOC_C2_MIND_HEART", "LOC_C3_TREE", "LOC_SUN_CITY"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["PDF p.5-6", "TZ §9"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 100,
+      "deadline_pars_sensitivity": false,
+      "objectives": [
+        { "obj_id": "SQ04_O1", "text": { "ru": "Очистить от морока 5 фрагментов пророчества", "en": "Purge distortion from 5 prophecy fragments" }, "mechanic": "collect_truth", "optional": false, "light_delta": 10, "morok_delta": -5, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "SQ04_RESTORED", "label": { "ru": "Пророчество восстановлено полностью", "en": "Prophecy fully restored" }, "light_delta": 15, "morok_delta": -10, "cwo_delta": 10, "pars_delta": 5, "sets_flags": ["prophecy_complete"], "nft_crystal_id": null }
+      ]
+    },
+    {
+      "quest_id": "SQ_05_FIVE_EYES_SAMANTHA",
+      "type": "side",
+      "act": 2,
+      "title": { "ru": "Пять глаз Саманты", "en": "Samantha's Five Eyes" },
+      "summary": {
+        "ru": "Исследуйте 5 точек наблюдения серых, чтобы понять сомнение Саманты в договоре с Джо Блэком и открыть дипломатический путь.",
+        "en": "Investigate 5 Gray observation nodes to understand Samantha's doubt about Joe Black's pact and unlock the diplomatic branch."
+      },
+      "location_ids": ["LOC_C2_MIND_HEART", "LOC_C3_TREE"],
+      "prerequisites": ["MQ_02_GREED"],
+      "canon_status": "proposal",
+      "canon_refs": ["PDF p.5-6", "TZ §6, §9"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 80,
+      "deadline_pars_sensitivity": false,
+      "objectives": [
+        { "obj_id": "SQ05_O1", "text": { "ru": "Разгадать 5 слоёв восприятия с помощью «Зеркала правды»", "en": "Decode 5 perception layers with the Mirror of Truth" }, "mechanic": "collect_truth", "optional": false, "light_delta": 8, "morok_delta": 2, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "SQ05_UNLOCK_TRUCE", "label": { "ru": "Открыт мирный диалог с Самантой", "en": "Samantha truce dialogue unlocked" }, "light_delta": 6, "morok_delta": 0, "cwo_delta": 5, "pars_delta": 0, "faction_deltas": { "samantha_brood": 20 }, "sets_flags": ["five_eyes_mapped"], "nft_crystal_id": null }
+      ]
+    },
+    {
+      "quest_id": "SQ_06_SEALS_OF_LIE",
+      "type": "side",
+      "act": 1,
+      "title": { "ru": "Печати лжи", "en": "Seals of Lie" },
+      "summary": {
+        "ru": "Помогите подполью составить карту лживых передатчиков и научитесь различать все 4 типа «печатей лжи».",
+        "en": "Help the underground map deceptive relays and master spotting all 4 types of Seals of Lie."
+      },
+      "location_ids": ["LOC_01_ICE_CIRCLE_PLAZA", "LOC_C2_MIND_HEART"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "tz_extension",
+      "canon_refs": ["TZ §8.3, §9"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 65,
+      "deadline_pars_sensitivity": false,
+      "objectives": [
+        { "obj_id": "SQ06_O1", "text": { "ru": "Разоблачить 12 «печатей лжи» в диалогах и узлах", "en": "Expose 12 Seals of Lie across dialogues and nodes" }, "mechanic": "dialogue_lie_seal", "optional": false, "light_delta": 10, "morok_delta": -5, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "SQ06_EXPERT", "label": { "ru": "Открыта пассивная подсветка аудио-двойников", "en": "Passive audio-echo seal detector unlocked" }, "light_delta": 8, "morok_delta": -4, "cwo_delta": 4, "pars_delta": 0, "sets_flags": ["lie_seal_master"], "nft_crystal_id": null }
+      ]
+    },
+    {
+      "quest_id": "SQ_07_CWO_COLLECTION",
+      "type": "side",
+      "act": 2,
+      "title": { "ru": "Коллекция CWO", "en": "The CWO Collection" },
+      "summary": {
+        "ru": "Отыщите все 4 «карты памяти» в золочёных рамах (рисунки-артефакты без боевых преимуществ и без обязательного блокчейна).",
+        "en": "Discover all 4 gilded-frame Memory Cards (art artifacts granting zero combat bonuses and requiring zero blockchain)."
+      },
+      "location_ids": ["LOC_C1_GREED", "LOC_C2_MIND_HEART", "LOC_C3_TREE", "LOC_C4_NEWCONTINENT"],
+      "prerequisites": ["MQ_01_ICE_CIRCLE"],
+      "canon_status": "proposal",
+      "canon_refs": ["PDF p.1", "TZ §4.3, §9"],
+      "in_vertical_slice": false,
+      "estimated_minutes": 70,
+      "deadline_pars_sensitivity": false,
+      "objectives": [
+        { "obj_id": "SQ07_O1", "text": { "ru": "Очистить и сохранить в дневник все 4 рамы памяти", "en": "Restore and archive all 4 gilded memory frames" }, "mechanic": "collect_truth", "optional": false, "light_delta": 10, "morok_delta": -10, "cwo_clip_id": null }
+      ],
+      "outcomes": [
+        { "outcome_id": "SQ07_GALLERY_COMPLETE", "label": { "ru": "Открыта выставка в убежище Макса", "en": "Memory Gallery unlocked in Max's safehouse" }, "light_delta": 8, "morok_delta": -8, "cwo_delta": 10, "pars_delta": 0, "faction_deltas": { "viewers": 15 }, "sets_flags": ["all_4_cards_collected"], "nft_crystal_id": null }
+      ]
+    }
+  ]
+}

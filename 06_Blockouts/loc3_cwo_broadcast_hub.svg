@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <pattern id="checker" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#1c2333"/>
+      <rect x="14" width="14" height="14" fill="#0d1321"/>
+      <rect y="14" width="14" height="14" fill="#0d1321"/>
+      <rect x="14" y="14" width="14" height="14" fill="#1c2333"/>
+    </pattern>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb703"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#0a0e1a"/>
+  <rect x="30" y="65" width="900" height="500" fill="#0f1526" stroke="#33415c" stroke-width="1.5"/>
+
+  <text x="30" y="34" fill="#ffb703" font-size="20" font-weight="700">LOC_02_CWO_BROADCAST_HUB — Студия CWO-01 и арена босса (54м × 48м)</text>
+  <text x="30" y="54" fill="#94a3b8" font-size="12">Vertical Slice • Локация 3/3 • Shadow Breach FAKE/LIFE + BOSS_VS_HERALD_PRISM + Монтаж 50 CWO</text>
+
+  <!-- Zone A: Corridor -->
+  <rect x="55" y="210" width="225" height="215" rx="6" fill="#141e35" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="167" y="236" text-anchor="middle" fill="#4cc9f0" font-size="12" font-weight="700">A: КОРИДОР СИНХРОНИЗАЦИИ</text>
+  <text x="167" y="252" text-anchor="middle" fill="#94a3b8" font-size="10">28×8м • Вход из тоннеля</text>
+
+  <rect x="85" y="274" width="165" height="44" rx="4" fill="#1d1330" stroke="#c77dff" stroke-width="1.8"/>
+  <text x="167" y="293" text-anchor="middle" fill="#c77dff" font-size="10" font-weight="700">Диктор «Эфир-7» (Скрипт)</text>
+  <text x="167" y="308" text-anchor="middle" fill="#cbd5e1" font-size="9">DLG_VS_ANCHOR_01</text>
+
+  <rect x="85" y="342" width="165" height="58" rx="4" fill="#0a0e1a" stroke="#fb8500" stroke-width="2"/>
+  <text x="167" y="363" text-anchor="middle" fill="#ffb703" font-size="10" font-weight="700">SHADOW BREACH</text>
+  <text x="167" y="378" text-anchor="middle" fill="#fef3c7" font-size="9">Слои FAKE / LIFE (TAB)</text>
+  <text x="167" y="392" text-anchor="middle" fill="#94a3b8" font-size="8.5">−25% щит босса + CLIP_VS_05</text>
+
+  <!-- Zone B: Circular Boss Arena -->
+  <circle cx="515" cy="318" r="192" fill="url(#checker)" stroke="#ffb703" stroke-width="3"/>
+  <circle cx="515" cy="318" r="138" fill="none" stroke="#7b2cbf" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="515" y="156" text-anchor="middle" fill="#c77dff" font-size="10" font-weight="700">ПОТОЛОЧНОЕ КОЛЬЦО Z=+8.5м (ИСТИННЫЙ HP БОССА В ФАЗЕ 2!)</text>
+  <text x="515" y="176" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">B: КУПОЛЬНАЯ АРЕНА Ø 28м</text>
+
+  <!-- 4 Cover pillars -->
+  <rect x="405" y="218" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="593" y="218" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="405" y="388" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="593" y="388" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- 2 Fuses (Phase 1) -->
+  <rect x="348" y="303" width="26" height="30" rx="3" fill="#fb8500"/>
+  <text x="361" y="350" text-anchor="middle" fill="#ffb703" font-size="9">Фьюз W</text>
+  <rect x="656" y="303" width="26" height="30" rx="3" fill="#fb8500"/>
+  <text x="669" y="350" text-anchor="middle" fill="#ffb703" font-size="9">Фьюз E</text>
+
+  <!-- Boss & 2 Holoclones -->
+  <circle cx="515" cy="306" r="30" fill="#ff0054" fill-opacity="0.35" stroke="#ff0054" stroke-width="2.5"/>
+  <text x="515" y="303" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">ВЕСТНИК</text>
+  <text x="515" y="317" text-anchor="middle" fill="#ff8fab" font-size="9">ПРИЗМЫ</text>
+
+  <circle cx="435" cy="312" r="18" fill="none" stroke="#c77dff" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="435" y="315" text-anchor="middle" fill="#c77dff" font-size="8">Копия</text>
+  <circle cx="595" cy="312" r="18" fill="none" stroke="#c77dff" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="595" y="315" text-anchor="middle" fill="#c77dff" font-size="8">Копия</text>
+
+  <!-- Phase 3 Live Hack terminal -->
+  <rect x="462" y="422" width="106" height="34" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="515" y="438" text-anchor="middle" fill="#4cc9f0" font-size="9" font-weight="700">ЯДРО ПРЯМОГО ЭФИРА</text>
+  <text x="515" y="450" text-anchor="middle" fill="#94a3b8" font-size="8">Фаза 3: Взлом (+10 Свет)</text>
+
+  <!-- Zone C: Control / Edit Booth -->
+  <rect x="742" y="190" width="170" height="255" rx="8" fill="#1b263b" stroke="#ffb703" stroke-width="2.5"/>
+  <text x="827" y="218" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">C: АППАРАТНАЯ</text>
+  <text x="827" y="234" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">МОНТАЖА CWO</text>
+  <text x="827" y="252" text-anchor="middle" fill="#94a3b8" font-size="9.5">16×10м • Z = +3.0м</text>
+
+  <rect x="762" y="275" width="130" height="44" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="1.8"/>
+  <text x="827" y="294" text-anchor="middle" fill="#4cc9f0" font-size="10" font-weight="700">3-слотовый монтаж</text>
+  <text x="827" y="309" text-anchor="middle" fill="#cbd5e1" font-size="9">Порог 50 CWO</text>
+
+  <rect x="762" y="335" width="130" height="44" rx="4" fill="#0a0e1a" stroke="#ffb703" stroke-width="1.8"/>
+  <text x="827" y="354" text-anchor="middle" fill="#ffb703" font-size="10" font-weight="700">NFT_VS_01_FIRST_RAY</text>
+  <text x="827" y="369" text-anchor="middle" fill="#cbd5e1" font-size="9">Опциональный мок</text>
+
+  <text x="827" y="408" text-anchor="middle" fill="#fef3c7" font-size="10" font-weight="700">ФИНАЛ VERTICAL SLICE</text>
+  <text x="827" y="424" text-anchor="middle" fill="#94a3b8" font-size="9">Титр: «100 парсов»</text>
+
+  <!-- Transitions -->
+  <path d="M 280 318 L 322 318" stroke="#ffb703" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <path d="M 708 318 L 740 318" stroke="#ffb703" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <!-- Legend -->
+  <rect x="30" y="576" width="900" height="32" rx="4" fill="#111a2e" stroke="#33415c"/>
+  <rect x="48" y="586" width="14" height="12" fill="#33415c" stroke="#cbd5e1"/>
+  <text x="68" y="596" fill="#cbd5e1" font-size="11">Колонна-укрытие</text>
+  <rect x="195" y="586" width="14" height="12" fill="#fb8500"/>
+  <text x="215" y="596" fill="#cbd5e1" font-size="11">Предохранитель Фазы 1</text>
+  <circle cx="385" cy="592" r="6" fill="#ff0054"/>
+  <text x="398" y="596" fill="#cbd5e1" font-size="11">Босс (оригинал)</text>
+  <circle cx="520" cy="592" r="6" fill="none" stroke="#c77dff" stroke-width="2" stroke-dasharray="2 2"/>
+  <text x="533" y="596" fill="#cbd5e1" font-size="11">Иллюзия (срыв Лучом/Зеркалом)</text>
+  <text x="915" y="596" text-anchor="end" fill="#64748b" font-size="11">N ↑</text>
+</svg>

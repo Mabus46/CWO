@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1b2845" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb703"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#0a0e1a"/>
+  <rect x="30" y="65" width="900" height="500" fill="url(#grid2)" stroke="#33415c" stroke-width="1.5"/>
+
+  <text x="30" y="34" fill="#ffb703" font-size="20" font-weight="700">LOC_01_ICE_CIRCLE_PLAZA — Периметр Ледяного круга (68м × 56м)</text>
+  <text x="30" y="54" fill="#94a3b8" font-size="12">Vertical Slice • Локация 2/3 • Социальный стелс + Lie Seals + Deep Trace • [ТЗ] + [ПРЕДЛОЖЕНИЕ]</text>
+
+  <!-- West Alley (Underground) -->
+  <rect x="60" y="100" width="185" height="390" fill="#141e35" stroke="#ffb703" stroke-width="2"/>
+  <text x="152" y="125" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">C: ПЕРЕУЛОК ПОДПОЛЬЯ</text>
+  <text x="152" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">14×34м (Стелс-маршрут)</text>
+  <!-- Oasis frame -->
+  <rect x="85" y="175" width="135" height="44" rx="5" fill="#fb8500" fill-opacity="0.18" stroke="#ffb703" stroke-width="1.8"/>
+  <text x="152" y="195" text-anchor="middle" fill="#ffb703" font-size="10" font-weight="700">Оазис ясности (−2 Морок/с)</text>
+  <text x="152" y="210" text-anchor="middle" fill="#fef3c7" font-size="9">Золочёная рама #1</text>
+  <!-- Nina NPC -->
+  <circle cx="152" cy="290" r="14" fill="#4cc9f0"/>
+  <text x="152" y="294" text-anchor="middle" fill="#0a0e1a" font-size="9" font-weight="700">НИНА</text>
+  <text x="152" y="320" text-anchor="middle" fill="#4cc9f0" font-size="10">DLG_VS_INFORMANT_01</text>
+  <text x="152" y="335" text-anchor="middle" fill="#cbd5e1" font-size="9">Печать лжи: противоречие</text>
+  <!-- Evidence -->
+  <rect x="108" y="390" width="90" height="32" rx="4" fill="#0f172a" stroke="#ffb703"/>
+  <text x="153" y="410" text-anchor="middle" fill="#ffb703" font-size="9">EV_TOWER_PULSE_LOG</text>
+
+  <!-- Central Plaza (Social Stealth Crowd) -->
+  <rect x="275" y="205" width="350" height="260" rx="10" fill="#131d36" stroke="#64748b" stroke-width="2"/>
+  <text x="450" y="232" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">B: ЦЕНТРАЛЬНАЯ ПЛОЩАДЬ (26×22м)</text>
+  <text x="450" y="248" text-anchor="middle" fill="#94a3b8" font-size="10">Толпа: 20 NPC (Социальный стелс) • CWO Экран над площадью</text>
+
+  <!-- Drone scan cones -->
+  <circle cx="385" cy="310" r="56" fill="#7b2cbf" fill-opacity="0.22" stroke="#c77dff" stroke-dasharray="5 4"/>
+  <circle cx="385" cy="310" r="11" fill="#7b2cbf"/>
+  <text x="385" y="314" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">D1</text>
+  <circle cx="535" cy="365" r="56" fill="#7b2cbf" fill-opacity="0.22" stroke="#c77dff" stroke-dasharray="5 4"/>
+  <circle cx="535" cy="365" r="11" fill="#7b2cbf"/>
+  <text x="535" y="369" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">D2</text>
+  <text x="450" y="445" text-anchor="middle" fill="#c77dff" font-size="10">2× ENM_SERVANT_DRONE (скан 9м, +2 Морок/с)</text>
+
+  <!-- Fake markers -->
+  <polygon points="340,260 350,278 330,278" fill="#ff0054"/>
+  <text x="340" y="292" text-anchor="middle" fill="#ff8fab" font-size="9">Фейк #1</text>
+  <polygon points="565,250 575,268 555,268" fill="#ff0054"/>
+  <text x="565" y="282" text-anchor="middle" fill="#ff8fab" font-size="9">Фейк #2</text>
+  <polygon points="460,395 470,413 450,413" fill="#ff0054"/>
+  <text x="460" y="427" text-anchor="middle" fill="#ff8fab" font-size="9">Фейк #3</text>
+
+  <!-- Relay Tower & Collector (North-East) -->
+  <rect x="655" y="95" width="245" height="250" rx="8" fill="#1d1330" stroke="#ff0054" stroke-width="2.5"/>
+  <text x="777" y="122" text-anchor="middle" fill="#ff4d6d" font-size="13" font-weight="700">D: ВЫШКА СВЯЗИ «ТЕНИ»</text>
+  <circle cx="777" cy="200" r="38" fill="#7b2cbf" fill-opacity="0.35" stroke="#ff0054" stroke-width="2"/>
+  <text x="777" y="198" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ПИЛОН</text>
+  <text x="777" y="211" text-anchor="middle" fill="#c77dff" font-size="9">h = 28м</text>
+  <!-- Deep trace terminal -->
+  <rect x="695" y="268" width="165" height="36" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="777" y="290" text-anchor="middle" fill="#4cc9f0" font-size="10" font-weight="700">DEEP TRACE (Коллектор)</text>
+  <!-- Enforcer guard -->
+  <circle cx="705" cy="182" r="11" fill="#ff0054"/>
+  <text x="705" y="186" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">E2</text>
+
+  <!-- Exit tunnel -->
+  <rect x="705" y="385" width="195" height="72" rx="6" fill="#1e3a5f" stroke="#ffb703" stroke-width="2.5"/>
+  <text x="802" y="415" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">КАБЕЛЬ-ТОННЕЛЬ</text>
+  <text x="802" y="434" text-anchor="middle" fill="#fef3c7" font-size="10">→ LOC_02_CWO_BROADCAST_HUB</text>
+
+  <!-- Giant CWO Screen landmark -->
+  <rect x="330" y="100" width="240" height="58" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="450" y="126" text-anchor="middle" fill="#4cc9f0" font-size="16" font-weight="700">LIVE • CWO: 28 / 100</text>
+  <text x="450" y="145" text-anchor="middle" fill="#94a3b8" font-size="10">Главный визуальный ориентир (Sightline)</text>
+
+  <!-- South Entry -->
+  <rect x="355" y="490" width="190" height="52" rx="6" fill="#1e293b" stroke="#ffb703" stroke-width="2"/>
+  <text x="450" y="514" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">A: ВХОД ИЗ ЦИТАДЕЛИ</text>
+  <text x="450" y="530" text-anchor="middle" fill="#cbd5e1" font-size="10">Z = +2.2м (Обзор площади)</text>
+
+  <!-- Routes -->
+  <path d="M 355 516 L 195 516 L 195 490" stroke="#ffb703" stroke-width="2.2" marker-end="url(#arr2)"/>
+  <path d="M 245 160 L 652 160" stroke="#4cc9f0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr2)"/>
+  <path d="M 450 490 L 450 468" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M 777 345 L 777 383" stroke="#ffb703" stroke-width="2.2" marker-end="url(#arr2)"/>
+
+  <!-- Legend -->
+  <rect x="30" y="576" width="900" height="32" rx="4" fill="#111a2e" stroke="#33415c"/>
+  <polygon points="55,585 62,598 48,598" fill="#ff0054"/>
+  <text x="70" y="596" fill="#cbd5e1" font-size="11">Ложный маркер «Тени»</text>
+  <circle cx="240" cy="592" r="6" fill="#7b2cbf"/>
+  <text x="253" y="596" fill="#cbd5e1" font-size="11">Дрон-сканер (Морок)</text>
+  <circle cx="415" cy="592" r="6" fill="#4cc9f0"/>
+  <text x="428" y="596" fill="#cbd5e1" font-size="11">NPC / Взлом / Стелс-канал</text>
+  <circle cx="620" cy="592" r="6" fill="#ffb703"/>
+  <text x="633" y="596" fill="#cbd5e1" font-size="11">Оазис правды / Основной путь</text>
+  <text x="915" y="596" text-anchor="end" fill="#64748b" font-size="11">N ↑</text>
+</svg>

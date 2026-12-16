@@ -1,0 +1,54 @@
+{
+  "project": "CyberWorldOne",
+  "milestone": "M1_VERTICAL_SLICE",
+  "target_duration_minutes": { "min": 30, "median": 38, "max": 45 },
+  "sprint_length_weeks": 2,
+  "total_sprints": 6,
+  "canon_status": "proposal",
+  "epics": [
+    { "id": "E1", "name": "Foundation & Compliance", "story_points": 26 },
+    { "id": "E2", "name": "Light/Morok & Perception", "story_points": 34 },
+    { "id": "E3", "name": "Stealth, Combat & Boss", "story_points": 44 },
+    { "id": "E4", "name": "Hacking & Dialogues", "story_points": 31 },
+    { "id": "E5", "name": "Show CWO & NFT Mock", "story_points": 26 },
+    { "id": "E6", "name": "Environments, Art, Audio & QA", "story_points": 39 }
+  ],
+  "tickets": [
+    { "id": "CWO-101", "epic": "E1", "sprint": 1, "priority": "P0", "sp": 5, "owner": "Tech Lead", "title": "UE5.4+ проект, World Partition, CI/CD, базовый Save/Load JSON", "dependencies": [], "dod": "Билд собирается автоматически; сохранение/загрузка восстанавливает Light, Morok, CWO, квесты и флаги без потерь." },
+    { "id": "CWO-102", "epic": "E1", "sprint": 1, "priority": "P0", "sp": 5, "owner": "UI Engineer", "title": "Age Gate 18+, контент-предупреждения и переключатель Offline Memory Mode", "dependencies": ["CWO-101"], "dod": "Экран 18+ блокирует вход при возрасте < 18, не отправляет PII в сеть; Offline Memory Mode включён по умолчанию." },
+    { "id": "CWO-103", "epic": "E1", "sprint": 1, "priority": "P0", "sp": 5, "owner": "Tech Lead", "title": "Пайплайн локализации RU/EN (UE5 StringTables + импорт JSON)", "dependencies": ["CWO-101"], "dod": "100% UI-строк и диалогов VS переключаются между RU и EN без обрезки и тофу-символов." },
+    { "id": "CWO-104", "epic": "E1", "sprint": 2, "priority": "P1", "sp": 6, "owner": "UX Engineer", "title": "Настройки доступности: «Смягчённый морок», дальтонизм, размер субтитров 100–160%", "dependencies": ["CWO-102"], "dod": "При включении «Смягчённого морока» вспышки и RGB-глитчи снижены согласно WCAG/Photosensitivity safety." },
+    { "id": "CWO-105", "epic": "E1", "sprint": 2, "priority": "P2", "sp": 5, "owner": "Backend Dev", "title": "Локальная обезличенная телеметрия (опт-ин JSON лог событий VS)", "dependencies": ["CWO-101"], "dod": "События не содержат IP, имён, email или аппаратных ID; сохраняются только с согласия." },
+
+    { "id": "CWO-201", "epic": "E2", "sprint": 1, "priority": "P0", "sp": 8, "owner": "Gameplay Eng", "title": "UCWOLightMorokComponent: независимые шкалы Light/Morok и ClarityIndex", "dependencies": ["CWO-101"], "dod": "Формула ClarityIndex = clamp(L - 0.85*M + bonus, -100, 100) обновляется в реальном времени; юнит-тесты проходят." },
+    { "id": "CWO-202", "epic": "E2", "sprint": 2, "priority": "P0", "sp": 8, "owner": "Tech Artist", "title": "Пост-процесс состояния восприятия (Ясность / Дымка / Искажение / Глубокий морок)", "dependencies": ["CWO-201", "CWO-104"], "dod": "Плавный переход между 4 порогами; соблюдение флага «Смягчённый морок»." },
+    { "id": "CWO-203", "epic": "E2", "sprint": 2, "priority": "P0", "sp": 6, "owner": "Gameplay Eng", "title": "Система ненадёжных маркеров и «глич-подделок» журнала", "dependencies": ["CWO-201"], "dod": "При M >= 50 до 25% второстепенных маркеров подменяются; «Солнечный луч» возвращает истинные." },
+    { "id": "CWO-204", "epic": "E2", "sprint": 3, "priority": "P0", "sp": 7, "owner": "Gameplay Eng", "title": "Способность «Солнечный луч» (5 с / 18 м, срыв фантомов и раскрытие улик)", "dependencies": ["CWO-201", "CWO-202"], "dod": "Подсвечивает кабели, печати лжи, скрытые надписи и растворяет иллюзорных двойников босса." },
+    { "id": "CWO-205", "epic": "E2", "sprint": 4, "priority": "P1", "sp": 5, "owner": "Gameplay Eng", "title": "Состояние Перехвата (M >= 90): QTE стабилизации и откат +pars_lost", "dependencies": ["CWO-201"], "dod": "Успех QTE сбрасывает M до 65; провал возвращает на чекпоинт и снижает pars_remaining на 2." },
+
+    { "id": "CWO-301", "epic": "E3", "sprint": 1, "priority": "P0", "sp": 8, "owner": "Combat Eng", "title": "GAS-контроллер Макса (3-е лицо): движение, комбо 1-2-3, уклонение, пари", "dependencies": ["CWO-101"], "dod": "Фрейм-данные соответствуют таблице GDD гл. 14; поддержка KB/M и геймпада." },
+    { "id": "CWO-302", "epic": "E3", "sprint": 2, "priority": "P0", "sp": 6, "owner": "AI Engineer", "title": "Архетип врага ENM_SERVANT_DRONE (патруль, скан +Морок, помехи, взлом)", "dependencies": ["CWO-201", "CWO-301"], "dod": "Дрон реагирует на Глушитель, перенаправляется ложным маркером и ослепляется световой гранатой." },
+    { "id": "CWO-303", "epic": "E3", "sprint": 3, "priority": "P0", "sp": 7, "owner": "AI Engineer", "title": "Архетип врага ENM_LIE_ENFORCER (дубинка, щит, стелс-снятие маяка)", "dependencies": ["CWO-301"], "dod": "Нелетальное устранение из стелса даёт +2 Свет / 0 Морок; летальное даёт +12 Морок." },
+    { "id": "CWO-304", "epic": "E3", "sprint": 3, "priority": "P0", "sp": 6, "owner": "Combat Eng", "title": "Гаджеты VS: Световая граната, Глушитель вышек, «Зеркало правды»", "dependencies": ["CWO-302", "CWO-303"], "dod": "Все 3 гаджета работают в бою и на арене босса; перезарядки и VFX читаемы." },
+    { "id": "CWO-305", "epic": "E3", "sprint": 4, "priority": "P0", "sp": 5, "owner": "Gameplay Eng", "title": "Социальный стелс (растворение в толпе на LOC_01_ICE_CIRCLE_PLAZA)", "dependencies": ["CWO-302"], "dod": "В зоне толпы при выключенном Луче подозрение падает до 0." },
+    { "id": "CWO-306", "epic": "E3", "sprint": 4, "priority": "P0", "sp": 12, "owner": "Combat Eng", "title": "Босс BOSS_VS_HERALD_PRISM (3 фазы: лазеры, ложный HP/двойники, взлом в бою)", "dependencies": ["CWO-204", "CWO-304", "CWO-404"], "dod": "Возможны 2 концовки боя (силовое разрушение vs рискованный взлом прямого эфира)." },
+
+    { "id": "CWO-401", "epic": "E4", "sprint": 2, "priority": "P0", "sp": 6, "owner": "Narrative Eng", "title": "JSON-парсер диалогов dialogues_database.json (условия, флаги, клипы CWO)", "dependencies": ["CWO-103", "CWO-201"], "dod": "Ветвления читаются из валидированного JSON; zero hardcoded текстов." },
+    { "id": "CWO-402", "epic": "E4", "sprint": 3, "priority": "P0", "sp": 7, "owner": "Narrative Eng", "title": "Система 4 типов «Печатей лжи» (кинетика, улика, аура, аудио-двойник)", "dependencies": ["CWO-401", "CWO-204"], "dod": "Доступны 4 действия: Поверить / Усомниться / Разоблачить / Записать в шоу." },
+    { "id": "CWO-403", "epic": "E4", "sprint": 2, "priority": "P0", "sp": 5, "owner": "UI Engineer", "title": "Взлом Quick Bypass (ритм-ключ 3 частот)", "dependencies": ["CWO-101"], "dod": "Абстрактный вымышленный интерфейс; срабатывает за 8–12 с; открывает дверь камеры в LOC_00." },
+    { "id": "CWO-404", "epic": "E4", "sprint": 3, "priority": "P0", "sp": 7, "owner": "UI Engineer", "title": "Взлом Deep Trace + контратака «Тени» (ложный прогресс-бар)", "dependencies": ["CWO-403", "CWO-201"], "dod": "Ложный бар показывает 85% при истинных ~45%; золотой пульс и звук выдают правду." },
+    { "id": "CWO-405", "epic": "E4", "sprint": 4, "priority": "P1", "sp": 6, "owner": "UI Engineer", "title": "Взлом Shadow Breach (двухслойный граф FAKE / LIFE по клавише TAB)", "dependencies": ["CWO-404"], "dod": "Успех ослабляет щит BOSS_VS_HERALD_PRISM и даёт секретный клип CLIP_VS_05_FAKE_LIFE_PROOF." },
+
+    { "id": "CWO-501", "epic": "E5", "sprint": 3, "priority": "P0", "sp": 8, "owner": "UI Engineer", "title": "Монтажная комната CWO (3 слота клипов + 5 действий монтажа)", "dependencies": ["CWO-401"], "dod": "Игрок выбирает 3 из 6 собранных клипов; режимы SHOW_RAW, ADD_CONTEXT, BLUR_IDENTITY, CUT, DRAMATIZE меняют результат." },
+    { "id": "CWO-502", "epic": "E5", "sprint": 4, "priority": "P0", "sp": 6, "owner": "Gameplay Eng", "title": "Расчёт CWO_Score и порог 50 CWO + детерминированный симулятор аудитории", "dependencies": ["CWO-501"], "dod": "Комментарии берутся из отмодерированного пула; порог 50 CWO открывает сообщение «Будущих поколений»." },
+    { "id": "CWO-503", "epic": "E5", "sprint": 4, "priority": "P1", "sp": 5, "owner": "Safety Lead", "title": "Стоп-фильтр контента и аудит формулировок шоу/NFT", "dependencies": ["CWO-502"], "dod": "Автотест блокирует слова инвестиционного обещания, реальные бренды и мед-дезинформацию." },
+    { "id": "CWO-504", "epic": "E5", "sprint": 5, "priority": "P0", "sp": 7, "owner": "Tech Lead", "title": "FLocalMockExporter для NFT_VS_01_FIRST_RAY (полная опциональность)", "dependencies": ["CWO-502", "CWO-102"], "dod": "Выходной JSON валиден по nft_crystal_schema.json; пропуск экспорта не блокирует завершение VS." },
+
+    { "id": "CWO-601", "epic": "E6", "sprint": 1, "priority": "P0", "sp": 8, "owner": "Level Designer", "title": "Greybox/blockout 3 локаций VS по SVG-спецификациям (LOC_00, LOC_01, LOC_02)", "dependencies": ["CWO-101"], "dod": "Проходимость 30–45 мин, метрика соответствия UE5 cm, линии обзора проверены." },
+    { "id": "CWO-602", "epic": "E6", "sprint": 3, "priority": "P0", "sp": 8, "owner": "Env Artist", "title": "Арт-пасс Lighting/Materials + золочёная рама «карта памяти»", "dependencies": ["CWO-601"], "dod": "Чёткий цветовой контраст Тень (#0A0E1A/#7B2CBF) vs Свет (#FFB703); 0 реальных брендов и флагов." },
+    { "id": "CWO-603", "epic": "E6", "sprint": 4, "priority": "P0", "sp": 6, "owner": "Audio Lead", "title": "Оригинальный лейтмотив MUS_MOTIF_DAWN + MetaSounds 3-слойный адаптив", "dependencies": ["CWO-201"], "dod": "Аудит подтверждает отсутствие плагиата защищённой песни; плавный кроссфейд Свет/Нейтраль/Морок." },
+    { "id": "CWO-604", "epic": "E6", "sprint": 4, "priority": "P1", "sp": 5, "owner": "Audio Lead", "title": "Озвучка VS (RU приоритет, EN пилот/сабы) + FX «Тени»", "dependencies": ["CWO-401"], "dod": "Все реплики ключевых сцен звучат без клиппинга; задержка эха различает «печать лжи»." },
+    { "id": "CWO-605", "epic": "E6", "sprint": 5, "priority": "P0", "sp": 6, "owner": "QA Lead", "title": "Прогон всех тест-кейсов TC_* (функционал, канон, комплаенс, локализация)", "dependencies": ["CWO-306", "CWO-504", "CWO-602", "CWO-603"], "dod": "0 багов S1/S2; 100% pass по TC_SAFE_*, TC_NFT_*, TC_CANON_*." },
+    { "id": "CWO-606", "epic": "E6", "sprint": 6, "priority": "P0", "sp": 6, "owner": "Tech Lead", "title": "Оптимизация 60 FPS PC middle-high, время загрузки <= 12 с, внешний плейтест (15+ чел.)", "dependencies": ["CWO-605"], "dod": "Профиль RTX 3060 Ti 1440p >= 60 FPS; загрузка <= 15 с; >= 80% положительной читаемости UI." }
+  ]
+}

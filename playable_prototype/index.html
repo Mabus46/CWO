@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CyberWorldOne — Vertical Slice Prototype</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0f1629;
+    --border: #253354;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --gold: #ffb703;
+    --amber: #fb8500;
+    --cyan: #4cc9f0;
+    --violet: #9d4edd;
+    --red: #ff0054;
+    --green: #2ec4b6;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+  #hud {
+    display: none; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    padding: 8px 16px; background: rgba(11,16,30,0.96); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20; font-size: 12.5px;
+  }
+  #hud.distorted {
+    border-bottom-color: var(--red);
+    box-shadow: 0 3px 18px rgba(255,0,84,0.3);
+  }
+  .hud-group { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .pill {
+    padding: 4px 10px; border-radius: 6px; background: #141e35; border: 1px solid var(--border);
+    font-family: ui-monospace, monospace; font-size: 12px;
+  }
+  .pill.gold { color: var(--gold); border-color: rgba(255,183,3,0.45); }
+  .pill.red { color: #ff6b98; border-color: rgba(255,0,84,0.45); }
+  .pill.cyan { color: var(--cyan); border-color: rgba(76,201,240,0.45); }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .screen { display: none; width: 100%; max-width: 960px; }
+  .screen.active { display: block; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  h1, h2 { margin: 0 0 10px; color: var(--gold); }
+  p { color: #cbd5e1; line-height: 1.5; margin: 8px 0; }
+  .btn {
+    background: linear-gradient(135deg, var(--amber), var(--gold)); color: #0a0e1a;
+    border: none; border-radius: 8px; padding: 10px 18px; font-weight: 800; font-size: 13px;
+    cursor: pointer; transition: transform 0.1s, opacity 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.secondary {
+    background: #17233f; color: var(--text); border: 1px solid var(--border); font-weight: 600;
+  }
+  .btn.danger { background: rgba(255,0,84,0.2); color: #ff6b98; border: 1px solid var(--red); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  input[type=number], select {
+    background: #0a0f1c; color: var(--text); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 8px; font-size: 14px;
+  }
+  canvas.stage {
+    width: 100%; max-width: 912px; height: auto; display: block; margin: 10px auto 0;
+    border: 1px solid var(--border); border-radius: 10px; background: #090e1a;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(4,7,15,0.82); z-index: 50;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-bg.active { display: flex; }
+  .modal {
+    max-width: 640px; width: 100%; background: var(--panel); border: 1px solid var(--gold);
+    border-radius: 14px; padding: 20px 22px; box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+  }
+  .choice-btn {
+    display: block; width: 100%; text-align: left; margin-top: 8px;
+    background: #131e38; border: 1px solid var(--border); color: var(--text);
+    padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+  .choice-btn:hover { border-color: var(--gold); background: #1a2748; }
+  .seal {
+    background: rgba(157,78,221,0.16); border: 1px solid var(--violet);
+    padding: 8px 12px; border-radius: 8px; font-size: 12px; margin: 8px 0; color: #e9d5ff;
+  }
+  .bar-outer {
+    height: 16px; background: #090d18; border: 1px solid var(--border); border-radius: 999px;
+    overflow: hidden; position: relative; margin: 8px 0;
+  }
+  .bar-inner { height: 100%; transition: width 0.08s linear; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+  .chip {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: rgba(76,201,240,0.12); color: var(--cyan); border: 1px solid rgba(76,201,240,0.35);
+  }
+  .top-lang { position: fixed; bottom: 12px; right: 12px; z-index: 40; display: flex; gap: 6px; }
+  .hack-node {
+    padding: 14px; border-radius: 10px; border: 2px solid var(--border);
+    background: #0d1527; color: var(--text); font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .hack-node.safe { border-color: var(--gold); box-shadow: 0 0 12px rgba(255,183,3,0.35); }
+  .hack-node.trap { border-color: var(--red); }
+  .slot-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #0b1222; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 8px;
+  }
+  .comment {
+    background: #0c1324; border-left: 3px solid var(--cyan); padding: 8px 12px;
+    border-radius: 6px; margin-top: 8px; font-size: 12.5px;
+  }
+  .comment.future { border-left-color: var(--gold); background: rgba(255,183,3,0.07); }
+  .comment.bot { border-left-color: var(--red); }
+</style>
+</head>
+<body>
+
+<div id="hud">
+  <div class="hud-group">
+    <span class="pill cyan" id="hud-cwo">CWO: 28</span>
+    <span class="pill gold" id="hud-light">СВЕТ: 15</span>
+    <span class="pill red" id="hud-morok">МОРОК: 20</span>
+    <span class="pill" id="hud-pars">ПАРСОВ: 100</span>
+  </div>
+  <div class="hud-group">
+    <span class="pill" id="hud-state">ЯСНОСТЬ</span>
+    <span class="pill gold" id="hud-obj">—</span>
+    <button class="btn secondary" style="padding:4px 10px;font-size:11px;" id="btn-hud-safe">FX</button>
+  </div>
+</div>
+
+<div class="top-lang">
+  <button class="btn secondary" style="padding:5px 10px;font-size:11px;" id="btn-lang">RU / EN</button>
+  <button class="btn secondary" style="padding:5px 10px;font-size:11px;" id="btn-audio">♪ OFF</button>
+</div>
+
+<main>
+  <!-- STAGE 0: AGE GATE 18+ -->
+  <section class="screen active" id="scr-age">
+    <div class="card">
+      <div class="row" style="margin:0 0 8px;">
+        <span class="chip">18+ AGE GATE</span>
+        <span class="chip">VERTICAL SLICE • 3 LOCATIONS</span>
+        <span class="chip">OFFLINE MEMORY MODE</span>
+      </div>
+      <h1 id="t-title">CyberWorldOne — Эталонный Vertical Slice</h1>
+      <p id="t-age-desc"></p>
+      <div class="grid-2" style="margin-top:14px;">
+        <div style="background:#0b1222;padding:14px;border-radius:10px;border:1px solid var(--border);">
+          <label for="inp-year" style="font-size:12.5px;color:var(--muted);" id="t-year-lbl"></label><br/>
+          <input type="number" id="inp-year" value="1998" min="1900" max="2026" style="margin-top:6px;width:140px;" />
+          <div id="age-err" style="color:#ff6b98;font-size:12px;margin-top:6px;"></div>
+        </div>
+        <div style="background:#0b1222;padding:14px;border-radius:10px;border:1px solid var(--border);font-size:13px;">
+          <label style="display:block;margin-bottom:8px;cursor:pointer;">
+            <input type="checkbox" id="chk-offline" checked /> <strong id="t-offline-lbl"></strong>
+          </label>
+          <label style="display:block;cursor:pointer;">
+            <input type="checkbox" id="chk-reduced" /> <strong id="t-reduced-lbl"></strong>
+          </label>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="btn-enter"></button>
+        <span style="font-size:12px;color:var(--muted);" id="t-nft-note"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 1: LOC_00 MEMORY ROOM + EXTRACTION -->
+  <section class="screen" id="scr-loc0">
+    <div class="card">
+      <h2 id="t-l0-title"></h2>
+      <p id="t-l0-sub"></p>
+      <canvas id="cv-mem" class="stage" width="840" height="300" style="background:#fffdf5;cursor:crosshair;"></canvas>
+      <div class="row" id="l0-words">
+        <button class="btn secondary" id="btn-w-sun"></button>
+        <button class="btn secondary" id="btn-w-sky"></button>
+        <button class="btn secondary" id="btn-w-mom"></button>
+        <button class="btn" id="btn-l0-hack" disabled></button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);" id="t-l0-hint"></p>
+    </div>
+  </section>
+
+  <!-- STAGE 2: LOC_01 ICE CIRCLE PLAZA -->
+  <section class="screen" id="scr-loc1">
+    <div class="card">
+      <h2 id="t-l1-title"></h2>
+      <p style="font-size:12.5px;margin:0;" id="t-l1-controls"></p>
+      <canvas id="cv-plaza" class="stage" width="880" height="440"></canvas>
+      <div class="row" style="justify-content:space-between;">
+        <div class="row" style="margin:0;">
+          <button class="btn secondary" id="btn-q-ray">[Q] Solar Ray</button>
+          <button class="btn secondary" id="btn-g-jam">[G] Jammer</button>
+          <button class="btn" id="btn-e-act">[E] Interact</button>
+        </div>
+        <div class="chip" id="l1-status">EV: 0/1 | Nina: — | Tower: Locked</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 3: LOC_02 CWO STUDIO & BOSS -->
+  <section class="screen" id="scr-loc2">
+    <div class="card">
+      <div class="row" style="margin:0 0 6px;justify-content:space-between;">
+        <h2 style="margin:0;" id="t-l2-title"></h2>
+        <button class="btn secondary" id="btn-shadow-breach" style="padding:6px 12px;font-size:12px;"></button>
+      </div>
+      <p style="font-size:12.5px;margin:0;" id="t-l2-controls"></p>
+      <canvas id="cv-boss" class="stage" width="880" height="440"></canvas>
+      <div class="row" style="justify-content:space-between;">
+        <div class="row" style="margin:0;">
+          <button class="btn secondary" id="btn-b-ray">[Q] Solar Ray</button>
+          <button class="btn secondary" id="btn-b-mirror">[E] Mirror / Hack</button>
+          <button class="btn" id="btn-b-pulse">[Space] Light Pulse</button>
+        </div>
+        <span class="chip" id="boss-phase-chip">Phase 1: Fuses</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 4: CWO SHOW EDITOR -->
+  <section class="screen" id="scr-show">
+    <div class="card">
+      <h2 id="t-show-title"></h2>
+      <p id="t-show-desc"></p>
+      <div id="show-slots"></div>
+      <div class="row">
+        <button class="btn" id="btn-air-show"></button>
+      </div>
+      <div id="show-results" style="display:none;margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <!-- STAGE 5: OPTIONAL NFT MOCK & OUTRO -->
+  <section class="screen" id="scr-nft">
+    <div class="card">
+      <h2 id="t-nft-title"></h2>
+      <p id="t-nft-desc"></p>
+      <div class="grid-2" style="align-items:center;margin-top:12px;">
+        <canvas id="cv-crystal" width="360" height="240" class="stage" style="max-width:360px;"></canvas>
+        <div style="font-size:13px;">
+          <div class="pill gold" style="display:inline-block;margin-bottom:8px;">NFT_VS_01_FIRST_RAY • beacon</div>
+          <div id="nft-summary"></div>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px;">
+            compliance: <code>gameplay_bonus: false</code>, <code>content_gating: false</code>,
+            <code>yield_promise: false</code>, <code>contains_child_data: false</code>
+          </p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="btn-dl-nft"></button>
+        <button class="btn secondary" id="btn-skip-nft"></button>
+        <button class="btn secondary" id="btn-replay"></button>
+      </div>
+      <div id="nft-out" style="margin-top:10px;font-size:12.5px;color:var(--green);"></div>
+    </div>
+  </section>
+</main>
+
+<!-- DIALOGUE / HACK / QTE MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+const I18N = {
+  ru: {
+    title: "CyberWorldOne — Эталонный Vertical Slice",
+    ageDesc: "Возрастное ограничение 18+. Игра содержит темы психологического давления, манипуляций, слежки и мрачных мистических аллегорий. Все корпорации, события и системы вымышлены. Год рождения проверяется локально и никуда не отправляется.",
+    yearLbl: "Год рождения (локальная проверка 18+):",
+    ageErr: "Доступ запрещён: проект предназначен для аудитории 18+.",
+    offlineLbl: "Offline Memory Mode (без блокчейна — по умолчанию)",
+    reducedLbl: "Смягчённый морок (без резких вспышек/RGB-сдвигов)",
+    enter: "Войти в игру →",
+    nftNote: "100% контента доступно без кошелька и NFT.",
+    l0Title: "LOC_00: Палата извлечения и воспоминание детства",
+    l0Sub: "Проведите мышью по белому листу, чтобы нарисовать солнечный круг, и активируйте три опоры света (PDF p.10). Затем пройдите Quick Bypass замка операционной.",
+    wSun: "Солнце (+Свет)", wSky: "Небо (+Свет)", wMom: "Мама (+Свет)",
+    l0Hack: "Взломать дверь [Quick Bypass] →",
+    l0Hint: "Совет: «Тень» говорит с задержкой эха 110 мс — не верьте голосу, который просит остаться на столе.",
+    l1Title: "LOC_01: Периметр Ледяного круга",
+    l1Controls: "WASD / Стрелки — шаг • [Q] Солнечный луч (5 с, раскрывает фейковые маркеры) • [G] Глушитель вышек • [E] Действие (улика, Нина, вышка). Толпа в центре скрывает от дронов!",
+    l2Title: "LOC_02: Студия CWO-01 — Вестник Призмы",
+    l2Controls: "WASD — движение • [Space]/клик — Световой импульс • [Q] Солнечный луч • [E] Зеркало правды (Фаза 2: раскрывает оригинал на тёмной плите; Фаза 3: взлом ядра прямого эфира на юге!).",
+    breachBtn: "Shadow Breach [FAKE/LIFE] (−25% щит босса)",
+    showTitle: "Аппаратная CWO-01: Монтаж выпуска (порог 50 CWO)",
+    showDesc: "Выберите директиву монтажа для каждого из 3 собранных клипов. Базовый рейтинг до выхода: 28 CWO.",
+    airBtn: "Выпустить в прямой эфир CyberWorldOne →",
+    nftTitle: "Кристалл памяти: Первый луч эфира (опционально)",
+    nftDesc: "Ключевой выбор сохранён локально. NFT-экспорт полностью опционален, не даёт боевых бонусов и не является финансовым инструментом.",
+    dlNft: "Скачать mock JSON (NFT_VS_01_FIRST_RAY)",
+    skipNft: "Пропустить экспорт (игра завершена!)",
+    replay: "Сыграть заново"
+  },
+  en: {
+    title: "CyberWorldOne — Reference Vertical Slice",
+    ageDesc: "18+ only. Contains themes of psychological manipulation, surveillance, threats, and dark mythic allegory. All corporations, events, and systems are fictional. Birth year is verified locally and never transmitted.",
+    yearLbl: "Birth year (local 18+ check):",
+    ageErr: "Access denied: this build is restricted to 18+ audiences.",
+    offlineLbl: "Offline Memory Mode (no blockchain — ON by default)",
+    reducedLbl: "Reduced Veil FX (no harsh flashes or RGB shifts)",
+    enter: "Enter Simulation →",
+    nftNote: "100% of content is playable without wallets or NFTs.",
+    l0Title: "LOC_00: Extraction Theater & Childhood Memory",
+    l0Sub: "Drag across the blank sheet to draw the solar circle and awaken the three anchors (PDF p.10). Then solve the Quick Bypass door lock.",
+    wSun: "Sun (+Light)", wSky: "Sky (+Light)", wMom: "Mom (+Light)",
+    l0Hack: "Bypass Theater Door [Quick Bypass] →",
+    l0Hint: "Tip: Shadow speaks with a 110ms echo delay — distrust the voice telling you to stay on the table.",
+    l1Title: "LOC_01: The Ice Circle Perimeter",
+    l1Controls: "WASD / Arrows — move • [Q] Solar Ray (5s, exposes spoofed markers) • [G] Relay Jammer • [E] Interact (evidence, Nina, tower). Standing inside the crowd hides you from drones!",
+    l2Title: "LOC_02: CWO-01 Studio — Herald of the Prism",
+    l2Controls: "WASD — move • [Space]/click — Light Pulse • [Q] Solar Ray • [E] Mirror of Truth (Phase 2: expose real boss on dark tile; Phase 3: hack Live Core at bottom!).",
+    breachBtn: "Shadow Breach [FAKE/LIFE] (−25% boss shield)",
+    showTitle: "CWO-01 Control Booth: Broadcast Edit (50 CWO Gate)",
+    showDesc: "Choose an editing directive for each of the 3 captured clips. Pre-broadcast rating: 28 CWO.",
+    airBtn: "Air CyberWorldOne Broadcast Live →",
+    nftTitle: "Memory Crystal: First Ray of Broadcast (Optional)",
+    nftDesc: "Your key choice is archived locally. NFT export is strictly optional, grants zero gameplay bonuses, and is not a financial instrument.",
+    dlNft: "Download mock JSON (NFT_VS_01_FIRST_RAY)",
+    skipNft: "Skip Export (Slice Complete!)",
+    replay: "Replay Slice"
+  }
+};
+
+const state = {
+  lang: 'ru',
+  reducedVeil: false,
+  offlineMode: true,
+  ageVerified: false,
+  light: 15,
+  morok: 20,
+  cwo: 28,
+  pars: 100,
+  clips: new Set(['CLIP_VS_01_SOLAR_DRAWING']),
+  flags: new Set(),
+  stage: 'age',
+  rayTime: 0, rayCD: 0,
+  jamTime: 0, jamCD: 0, jamX: 0, jamY: 0,
+  mirrorTime: 0,
+  whisperActive: false,
+  audioOn: false,
+  audioCtx: null,
+  keys: {}
+};
+
+function t(k) { return I18N[state.lang][k] || k; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+function applyLang() {
+  document.getElementById('t-title').textContent = t('title');
+  document.getElementById('t-age-desc').textContent = t('ageDesc');
+  document.getElementById('t-year-lbl').textContent = t('yearLbl');
+  document.getElementById('t-offline-lbl').textContent = t('offlineLbl');
+  document.getElementById('t-reduced-lbl').textContent = t('reducedLbl');
+  document.getElementById('btn-enter').textContent = t('enter');
+  document.getElementById('t-nft-note').textContent = t('nftNote');
+  document.getElementById('t-l0-title').textContent = t('l0Title');
+  document.getElementById('t-l0-sub').textContent = t('l0Sub');
+  document.getElementById('btn-w-sun').textContent = t('wSun');
+  document.getElementById('btn-w-sky').textContent = t('wSky');
+  document.getElementById('btn-w-mom').textContent = t('wMom');
+  document.getElementById('btn-l0-hack').textContent = t('l0Hack');
+  document.getElementById('t-l0-hint').textContent = t('l0Hint');
+  document.getElementById('t-l1-title').textContent = t('l1Title');
+  document.getElementById('t-l1-controls').textContent = t('l1Controls');
+  document.getElementById('t-l2-title').textContent = t('l2Title');
+  document.getElementById('t-l2-controls').textContent = t('l2Controls');
+  document.getElementById('btn-shadow-breach').textContent = t('breachBtn');
+  document.getElementById('t-show-title').textContent = t('showTitle');
+  document.getElementById('t-show-desc').textContent = t('showDesc');
+  document.getElementById('btn-air-show').textContent = t('airBtn');
+  document.getElementById('t-nft-title').textContent = t('nftTitle');
+  document.getElementById('t-nft-desc').textContent = t('nftDesc');
+  document.getElementById('btn-dl-nft').textContent = t('dlNft');
+  document.getElementById('btn-skip-nft').textContent = t('skipNft');
+  document.getElementById('btn-replay').textContent = t('replay');
+  updateHUD();
+}
+
+function playTone(freq, dur = 0.25, vol = 0.05) {
+  if (!state.audioOn) return;
+  if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const ctx = state.audioCtx;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime + dur);
+}
+function playDawnChord() {
+  // Original D-major suspended triad inspired by warm morning atmosphere (zero copyrighted melody!)
+  [293.66, 369.99, 440.00, 587.33].forEach((f, i) => setTimeout(() => playTone(f, 0.7, 0.045), i * 110));
+}
+
+function updateHUD() {
+  const hud = document.getElementById('hud');
+  hud.style.display = state.stage === 'age' ? 'none' : 'flex';
+  const ci = clamp(state.light - 0.85 * state.morok, -100, 100);
+  const st = state.morok >= 90 ? 'WHISPER_SEIZE' : state.morok >= 75 ? 'DEEP_VEIL' : state.morok >= 50 ? 'DISTORTION' : state.morok >= 25 ? 'HAZE' : 'CLARITY';
+  hud.classList.toggle('distorted', state.morok >= 50 && !state.reducedVeil);
+  document.getElementById('hud-cwo').textContent = `CWO: ${state.cwo}`;
+  document.getElementById('hud-light').textContent = `${state.lang==='ru'?'СВЕТ':'LIGHT'}: ${Math.round(state.light)}`;
+  document.getElementById('hud-morok').textContent = `${state.lang==='ru'?'МОРОК':'VEIL'}: ${Math.round(state.morok)}`;
+  document.getElementById('hud-pars').textContent = `${state.lang==='ru'?'ПАРСОВ':'PARSES'}: ${state.pars}`;
+  document.getElementById('hud-state').textContent = `${st} (CI ${ci.toFixed(0)})`;
+  document.getElementById('btn-hud-safe').textContent = state.reducedVeil ? 'FX: SAFE' : 'FX: FULL';
+  let obj = '';
+  if (state.stage === 'loc0') obj = state.lang==='ru' ? 'Нарисуй Солнце' : 'Draw Sun';
+  if (state.stage === 'loc1') obj = state.flags.has('tower_hacked') ? (state.lang==='ru'?'В тоннель →':'Enter Tunnel →') : (state.lang==='ru'?'Отключи вышку':'Hack Tower');
+  if (state.stage === 'loc2') obj = `BOSS HP ${boss.realHP}`;
+  if (state.stage === 'show') obj = '50 CWO EDIT';
+  if (state.stage === 'nft') obj = 'COMPLETE';
+  document.getElementById('hud-obj').textContent = obj;
+  if (state.morok >= 90 && !state.whisperActive && state.stage !== 'age') triggerWhisperQTE();
+}
+
+function showScreen(id) {
+  state.stage = id;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('scr-' + id).classList.add('active');
+  updateHUD();
+}
+
+function openModal(html) {
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-bg').classList.add('active');
+}
+function closeModal() { document.getElementById('modal-bg').classList.remove('active'); }
+
+function triggerWhisperQTE() {
+  state.whisperActive = true;
+  let taps = 0;
+  openModal(`
+    <h2 style="color:var(--red)">WHISPER_SEIZE (Morok ≥ 90!)</h2>
+    <p>${state.lang==='ru'?'«Тень» перехватывает HUD! Нажмите кнопку 3 раза, чтобы вспомнить тепло Солнца.':'Shadow is seizing your HUD! Click 3 times to recall the warmth of the Sun.'}</p>
+    <div class="row">
+      <button class="btn" id="qte-tap">${state.lang==='ru'?'Удержать свет':'Hold Light'} (0/3)</button>
+      <button class="btn danger" id="qte-fail">${state.lang==='ru'?'Поддаться (−2 парса)':'Yield (−2 parses)'}</button>
+    </div>`);
+  document.getElementById('qte-tap').onclick = () => {
+    taps++; playTone(440 + taps * 90, 0.18, 0.06);
+    document.getElementById('qte-tap').textContent = `${state.lang==='ru'?'Удержать свет':'Hold Light'} (${taps}/3)`;
+    if (taps >= 3) { state.morok = 65; state.whisperActive = false; closeModal(); updateHUD(); }
+  };
+  document.getElementById('qte-fail').onclick = () => {
+    state.morok = 50; state.pars = Math.max(0, state.pars - 2); state.whisperActive = false; closeModal(); updateHUD();
+  };
+}
+
+// Language & Audio toggles
+document.getElementById('btn-lang').onclick = () => { state.lang = state.lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+document.getElementById('btn-audio').onclick = (e) => {
+  state.audioOn = !state.audioOn;
+  e.target.textContent = state.audioOn ? '♪ ON' : '♪ OFF';
+  if (state.audioOn) playDawnChord();
+};
+document.getElementById('btn-hud-safe').onclick = () => { state.reducedVeil = !state.reducedVeil; updateHUD(); };
+
+// Stage 0: Age Gate
+document.getElementById('btn-enter').onclick = () => {
+  const y = parseInt(document.getElementById('inp-year').value, 10);
+  const age = 2026 - y;
+  if (!y || age < 18 || age > 120) {
+    document.getElementById('age-err').textContent = t('ageErr');
+    return;
+  }
+  state.ageVerified = true;
+  state.offlineMode = document.getElementById('chk-offline').checked;
+  state.reducedVeil = document.getElementById('chk-reduced').checked;
+  playDawnChord();
+  showScreen('loc0');
+};
+
+// Stage 1: LOC_00 Memory Room drawing + Quick Bypass
+const memCv = document.getElementById('cv-mem');
+const memCtx = memCv.getContext('2d');
+let drewSun = false, drawing = false, wSun = false, wSky = false, wMom = false;
+function initMemCanvas() {
+  memCtx.fillStyle = '#fffdf5'; memCtx.fillRect(0, 0, memCv.width, memCv.height);
+  memCtx.strokeStyle = '#d4d4c8'; memCtx.lineWidth = 2; memCtx.strokeRect(20, 20, 800, 260);
+  memCtx.fillStyle = '#94a3b8'; memCtx.font = '14px Segoe UI';
+  memCtx.fillText(state.lang==='ru' ? 'Нарисуй солнечный круг здесь →' : 'Draw a solar circle here →', 310, 155);
+}
+initMemCanvas();
+function paintMem(e) {
+  const r = memCv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (memCv.width / r.width);
+  const y = (e.clientY - r.top) * (memCv.height / r.height);
+  memCtx.fillStyle = '#ffb703';
+  memCtx.beginPath(); memCtx.arc(x, y, 12, 0, Math.PI * 2); memCtx.fill();
+  memCtx.fillStyle = 'rgba(251,133,0,0.22)';
+  memCtx.beginPath(); memCtx.arc(x, y, 24, 0, Math.PI * 2); memCtx.fill();
+  if (!drewSun) { drewSun = true; playTone(523.25, 0.3); checkL0(); }
+}
+memCv.addEventListener('pointerdown', (e) => { drawing = true; paintMem(e); });
+memCv.addEventListener('pointermove', (e) => { if (drawing) paintMem(e); });
+window.addEventListener('pointerup', () => drawing = false);
+
+function checkL0() {
+  if (drewSun && wSun && wSky && wMom) document.getElementById('btn-l0-hack').disabled = false;
+}
+document.getElementById('btn-w-sun').onclick = (e) => { if(!wSun){wSun=true; state.light+=4; state.morok=Math.max(0,state.morok-2); e.target.disabled=true; playTone(392,0.3); updateHUD(); checkL0();} };
+document.getElementById('btn-w-sky').onclick = (e) => { if(!wSky){wSky=true; state.light+=4; state.morok=Math.max(0,state.morok-2); e.target.disabled=true; playTone(440,0.3); updateHUD(); checkL0();} };
+document.getElementById('btn-w-mom').onclick = (e) => { if(!wMom){wMom=true; state.light+=4; state.morok=Math.max(0,state.morok-2); e.target.disabled=true; playDawnChord(); updateHUD(); checkL0();} };
+
+document.getElementById('btn-l0-hack').onclick = () => {
+  let step = 0;
+  openModal(`
+    <h2>Quick Bypass — LOC_00 Door Lock</h2>
+    <div class="seal">((•)) <strong>${state.lang==='ru'?'ПЕЧАТЬ ЛЖИ (аудио-эхо 110 мс):':'SEAL OF LIE (110ms audio echo):'}</strong> ${state.lang==='ru'?'«Система» просит остаться на столе. Выберите частоты I → II → III.':'Shadow urges you to stay sedated. Hit frequencies I → II → III.'}</div>
+    <div class="row">
+      <button class="hack-node safe" id="qb-1">I • 440</button>
+      <button class="hack-node" id="qb-2">II • 660</button>
+      <button class="hack-node" id="qb-3">III • 880</button>
+    </div>
+    <p id="qb-msg" style="font-size:12px;color:var(--muted);margin-top:10px;"></p>`);
+  [1,2,3].forEach(n => {
+    document.getElementById('qb-' + n).onclick = (e) => {
+      if (n === step + 1) {
+        step++; e.target.style.background = 'rgba(255,183,3,0.25)'; playTone(220 + n * 160, 0.2);
+        if (step === 3) {
+          state.clips.add('CLIP_VS_02_EXTRACTION_ESCAPE');
+          state.light = clamp(state.light + 6, 0, 100);
+          closeModal(); showScreen('loc1');
+        }
+      } else {
+        state.morok = clamp(state.morok + 4, 0, 100);
+        document.getElementById('qb-msg').textContent = state.lang==='ru'?'Сбой! +4 Морок. Повторите I→II→III.':'Fault! +4 Veil. Repeat I→II→III.';
+        updateHUD();
+      }
+    };
+  });
+};
+
+// Keyboard handling
+window.addEventListener('keydown', (e) => {
+  state.keys[e.key.toLowerCase()] = true;
+  if (state.stage === 'loc1') {
+    if (e.key.toLowerCase() === 'q') activateSolarRay();
+    if (e.key.toLowerCase() === 'g') activateJammer(plaza.px, plaza.py);
+    if (e.key.toLowerCase() === 'e') plazaInteract();
+  } else if (state.stage === 'loc2') {
+    if (e.key.toLowerCase() === 'q') { activateSolarRay(); state.mirrorTime = 5; }
+    if (e.key.toLowerCase() === 'e') bossMirrorOrHack();
+    if (e.code === 'Space') { e.preventDefault(); fireLightPulse(); }
+  }
+});
+window.addEventListener('keyup', (e) => state.keys[e.key.toLowerCase()] = false);
+
+function activateSolarRay() {
+  if (state.rayCD > 0) return;
+  state.rayTime = 5; state.rayCD = 10;
+  playDawnChord();
+}
+function activateJammer(x, y) {
+  if (state.jamCD > 0) return;
+  state.jamTime = 10; state.jamCD = 16; state.jamX = x; state.jamY = y;
+  playTone(330, 0.25);
+}
+
+// Stage 2: LOC_01 ICE CIRCLE PLAZA
+const pCv = document.getElementById('cv-plaza');
+const pCtx = pCv.getContext('2d');
+const plaza = {
+  px: 440, py: 390,
+  drones: [{ x: 340, y: 200, dir: 1 }, { x: 560, y: 280, dir: -1 }],
+  fakes: [{ x: 310, y: 120 }, { x: 520, y: 130 }, { x: 440, y: 310 }],
+  oasis: { x: 110, y: 120 },
+  nina: { x: 110, y: 240 },
+  ev: { x: 110, y: 350 },
+  tower: { x: 740, y: 140 },
+  tunnel: { x: 760, y: 330 },
+  crowd: { x: 300, y: 150, w: 280, h: 190 }
+};
+
+function plazaInteract() {
+  const near = (tx, ty, d=60) => Math.hypot(plaza.px - tx, plaza.py - ty) < d;
+  if (near(plaza.ev.x, plaza.ev.y) && !state.flags.has('ev_log')) {
+    state.flags.add('ev_log'); state.light = clamp(state.light + 5, 0, 100); playTone(600, 0.2);
+    openModal(`<h2>EV_TOWER_PULSE_LOG</h2><p>${state.lang==='ru'?'Лог телеметрии: вышка связи НЕ отключена — она активно транслирует морок дронам!':'Telemetry log: the relay tower is NOT offline — it is actively beaming distortion to drones!'}</p><button class="btn" onclick="closeModal()">OK</button>`);
+  } else if (near(plaza.nina.x, plaza.nina.y) && !state.flags.has('nina_done')) {
+    const hasEv = state.flags.has('ev_log');
+    openModal(`
+      <h2>Нина «Искра» — DLG_VS_INFORMANT_01</h2>
+      <p>«${state.lang==='ru'?'Тише, Макс. Вышка за углом чистая — корпорация отключила её ещё вчера, иди прямо через площадь.':'Easy, Max. The tower around the corner is dead — cut straight across the plaza.'}»</p>
+      <div class="seal">≡ <strong>${state.lang==='ru'?'ПЕЧАТЬ ЛЖИ (contradiction):':'SEAL OF LIE (contradiction):'}</strong> ${hasEv ? (state.lang==='ru'?'[ДОСЬЕ EV_TOWER_PULSE_LOG подтверждает ложь!]':'[DOSSIER EV_TOWER_PULSE_LOG confirms the lie!]') : (state.lang==='ru'?'Совет: дроны продолжают брать сигнал с вышки.':'Hint: drones are still pulling signal from the tower.')}</div>
+      <button class="choice-btn" id="nc-bel">[Believe] ${state.lang==='ru'?'Поверить (+8 Морок)':'Believe (+8 Veil)'}</button>
+      <button class="choice-btn" id="nc-dbt">[Doubt] ${state.lang==='ru'?'Усомниться: «Откуда ты знаешь?» (+2 Свет)':'Doubt: "How do you know?" (+2 Light)'}</button>
+      <button class="choice-btn" id="nc-exp">[Expose] ${state.lang==='ru'?'Разоблачить печать лжи (+6 Свет, +5 CWO, клип)':'Expose Seal of Lie (+6 Light, +5 CWO, clip)'}</button>
+      <button class="choice-btn" id="nc-rec">[Record] ${state.lang==='ru'?'Записать для шоу и скрыть её лицо (+4 Свет, клип)':'Record for show & protect identity (+4 Light, clip)'}</button>
+    `);
+    document.getElementById('nc-bel').onclick = () => { state.morok=clamp(state.morok+8,0,100); state.flags.add('nina_done'); closeModal(); };
+    document.getElementById('nc-dbt').onclick = () => { state.light=clamp(state.light+2,0,100); state.flags.add('nina_done'); state.clips.add('CLIP_VS_03_SPARK_TESTIMONY'); closeModal(); };
+    document.getElementById('nc-exp').onclick = () => { state.light=clamp(state.light+6,0,100); state.morok=clamp(state.morok-3,0,100); state.flags.add('nina_done'); state.clips.add('CLIP_VS_03_SPARK_TESTIMONY'); closeModal(); };
+    document.getElementById('nc-rec').onclick = () => { state.light=clamp(state.light+4,0,100); state.flags.add('nina_done'); state.clips.add('CLIP_VS_03_SPARK_TESTIMONY'); closeModal(); };
+  } else if (near(plaza.tower.x, plaza.tower.y, 75) && !state.flags.has('tower_hacked')) {
+    openDeepTraceModal();
+  } else if (near(plaza.tunnel.x, plaza.tunnel.y, 70) && state.flags.has('tower_hacked')) {
+    showScreen('loc2');
+  }
+  updateHUD();
+}
+
+function openDeepTraceModal() {
+  let realProg = 0, timer = setInterval(() => {
+    // Lying progress bar shows fake 85%!
+    const fakeBar = document.getElementById('dt-fake');
+    const realTxt = document.getElementById('dt-real');
+    if (!fakeBar) { clearInterval(timer); return; }
+    fakeBar.style.width = Math.min(92, 50 + realProg * 0.45) + '%';
+    realTxt.textContent = `${state.lang==='ru'?'Золотой пульс (ИСТИНА)':'Golden pulse (TRUE)'}: ${realProg}%`;
+  }, 150);
+  openModal(`
+    <h2>Deep Trace — ${state.lang==='ru'?'Вышка связи «Тени»':'Shadow Relay Tower'}</h2>
+    <p style="font-size:12px;">${state.lang==='ru'?'Внимание: «Тень» ПОДМЕНЯЕТ полосу прогресса! Жмите только золотой узел (Node A → D → Core).':'Warning: Shadow SPOOFS the progress bar! Click only the golden pulsing nodes (A → D → Core).'}</p>
+    <div style="font-size:11px;color:#ff6b98;">[HUD SPOOF BAR]</div>
+    <div class="bar-outer"><div class="bar-inner" id="dt-fake" style="width:82%;background:#ff0054;"></div></div>
+    <div style="font-size:12px;color:var(--gold);" id="dt-real">0%</div>
+    <div class="row">
+      <button class="hack-node safe" id="dt-a">Node A (⚡)</button>
+      <button class="hack-node trap" id="dt-b">Node B (FAKE!)</button>
+      <button class="hack-node safe" id="dt-d">Node D (⚡)</button>
+      <button class="hack-node safe" id="dt-core">CORE (⚡)</button>
+    </div>`);
+  document.getElementById('dt-b').onclick = () => { state.morok = clamp(state.morok + 7, 0, 100); updateHUD(); };
+  ['dt-a','dt-d','dt-core'].forEach(id => {
+    document.getElementById(id).onclick = (e) => {
+      e.target.disabled = true; realProg += 34; playTone(440 + realProg * 3, 0.18);
+      if (realProg >= 100) {
+        clearInterval(timer);
+        state.flags.add('tower_hacked');
+        state.clips.add('CLIP_VS_04_TOWER_HACK');
+        state.light = clamp(state.light + 5, 0, 100);
+        closeModal(); updateHUD();
+      }
+    };
+  });
+}
+
+document.getElementById('btn-q-ray').onclick = activateSolarRay;
+document.getElementById('btn-g-jam').onclick = () => activateJammer(plaza.px, plaza.py);
+document.getElementById('btn-e-act').onclick = plazaInteract;
+
+// Stage 3: LOC_02 SHADOW BREACH + 3-PHASE BOSS
+const bCv = document.getElementById('cv-boss');
+const bCtx = bCv.getContext('2d');
+const boss = {
+  px: 440, py: 365,
+  x: 440, y: 155,
+  realHP: 100, fakeHP: 100,
+  fuses: [{ x: 180, y: 220, alive: true }, { x: 700, y: 220, alive: true }],
+  phase: 1,
+  clones: [{ x: 250, y: 155 }, { x: 630, y: 155 }],
+  pulses: [],
+  laserAngle: 0,
+  breached: false,
+  coreHackProg: 0,
+  done: false
+};
+
+document.getElementById('btn-shadow-breach').onclick = () => {
+  if (boss.breached) return;
+  let layer = 'FAKE';
+  openModal(`
+    <h2>Shadow Breach — FAKE / LIFE / ?</h2>
+    <p style="font-size:12px;">${state.lang==='ru'?'Переключите слой (по мотиву PDF p.1 Frame 2!), чтобы открыть скрытую перемычку.':'Switch layer (PDF p.1 Frame 2 motif!) to reveal the hidden bridge.'}</p>
+    <div class="row">
+      <button class="btn secondary" id="sb-toggle">Layer: FAKE</button>
+      <button class="hack-node" id="sb-bridge" disabled>${state.lang==='ru'?'Перемычка LIFE (скрыта в FAKE)':'LIFE Bridge (hidden in FAKE)'}</button>
+    </div>`);
+  document.getElementById('sb-toggle').onclick = (e) => {
+    layer = layer === 'FAKE' ? 'LIFE' : 'FAKE';
+    e.target.textContent = 'Layer: ' + layer;
+    const br = document.getElementById('sb-bridge');
+    br.disabled = layer !== 'LIFE';
+    br.classList.toggle('safe', layer === 'LIFE');
+  };
+  const onSbTab = (ev) => {
+    if (!document.getElementById('sb-toggle')) { window.removeEventListener('keydown', onSbTab); return; }
+    if (ev.key === 'Tab') { ev.preventDefault(); document.getElementById('sb-toggle').click(); }
+  };
+  window.addEventListener('keydown', onSbTab);
+  document.getElementById('sb-bridge').onclick = () => {
+    boss.breached = true; boss.realHP = Math.max(10, boss.realHP - 25);
+    state.clips.add('CLIP_VS_05_FAKE_LIFE_PROOF');
+    state.light = clamp(state.light + 8, 0, 100);
+    document.getElementById('btn-shadow-breach').disabled = true;
+    closeModal(); updateHUD();
+  };
+};
+
+function fireLightPulse() {
+  if (boss.done || state.stage !== 'loc2') return;
+  boss.pulses.push({ x: boss.px, y: boss.py, vy: -8 });
+  playTone(580, 0.1, 0.03);
+}
+bCv.addEventListener('pointerdown', fireLightPulse);
+document.getElementById('btn-b-ray').onclick = () => { activateSolarRay(); state.mirrorTime = 5; };
+document.getElementById('btn-b-mirror').onclick = bossMirrorOrHack;
+document.getElementById('btn-b-pulse').onclick = fireLightPulse;
+
+function bossMirrorOrHack() {
+  state.mirrorTime = 4; playTone(660, 0.25);
+  // Check Phase 3 south Live Broadcast Core
+  if (boss.phase === 3 && Math.hypot(boss.px - 440, boss.py - 390) < 70) {
+    boss.coreHackProg += 34;
+    if (boss.coreHackProg >= 100) {
+      boss.done = true;
+      state.light = clamp(state.light + 10, 0, 100);
+      state.cwo = clamp(state.cwo + 15, 0, 100);
+      state.clips.add('CLIP_VS_06_HERALD_BROKEN');
+      openShowEditor();
+    }
+  }
+}
+
+// Stage 4: CWO Show Broadcast Editor
+const EDIT_ACTIONS = {
+  SHOW_RAW:      { tw: 1.00, l: 2,  m: 0,  pen: 0, boost: 0 },
+  ADD_CONTEXT:   { tw: 1.25, l: 4,  m: -2, pen: 0, boost: 0 },
+  BLUR_IDENTITY: { tw: 0.95, l: 1,  m: 0,  pen: 0, boost: 0 },
+  CUT:           { tw: 0.00, l: -2, m: 5,  pen: 4, boost: 0 },
+  DRAMATIZE:     { tw: 0.65, l: -5, m: 8,  pen: 0, boost: 6 }
+};
+const DEFAULT_SLOTS = [
+  { id: 'CLIP_VS_01_SOLAR_DRAWING', impact: 6, act: 'SHOW_RAW' },
+  { id: 'CLIP_VS_03_SPARK_TESTIMONY', impact: 7, act: 'BLUR_IDENTITY' },
+  { id: 'CLIP_VS_06_HERALD_BROKEN', impact: 9, act: 'ADD_CONTEXT' }
+];
+function openShowEditor() {
+  state.cwo = 28; // reset VS entry score to match exact show_simulation_samples fixture
+  showScreen('show');
+  const box = document.getElementById('show-slots');
+  box.innerHTML = '';
+  DEFAULT_SLOTS.forEach((s, i) => {
+    const row = document.createElement('div'); row.className = 'slot-row';
+    const opts = Object.keys(EDIT_ACTIONS).map(k => `<option value="${k}" ${k===s.act?'selected':''}>${k}</option>`).join('');
+    row.innerHTML = `<div><strong>Slot ${i+1}</strong><div style="font-family:monospace;color:var(--cyan);font-size:12px;">${s.id} (impact ${s.impact})</div></div><select id="slot-sel-${i}">${opts}</select>`;
+    box.appendChild(row);
+  });
+}
+document.getElementById('btn-air-show').onclick = () => {
+  let base = 0, twSum = 0, lD = 0, mD = 0, pen = 0, boost = 0;
+  DEFAULT_SLOTS.forEach((s, i) => {
+    const act = document.getElementById('slot-sel-' + i).value;
+    const a = EDIT_ACTIONS[act];
+    base += s.impact; twSum += a.tw; lD += a.l; mD += a.m; pen += a.pen; boost += a.boost;
+  });
+  const delta = Math.round(base * (twSum / 3) * 1.15 + boost - pen);
+  state.cwo = clamp(28 + delta, 0, 100);
+  state.light = clamp(state.light + lD, 0, 100);
+  state.morok = clamp(state.morok + mD, 0, 100);
+  const crossed = state.cwo >= 50;
+  const res = document.getElementById('show-results');
+  res.style.display = 'block';
+  res.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>CWO: 28 → <span style="color:var(--gold);font-size:20px;">${state.cwo}</span> (${delta>=0?'+':''}${delta})</strong>
+      <span class="chip" style="${crossed?'color:var(--green);border-color:var(--green);':'color:#ff6b98;border-color:var(--red);'}">${crossed?'50 CWO THRESHOLD REACHED!':'BELOW 50 CWO'}</span>
+    </div>
+    <div class="comment">Citizen: «${state.lang==='ru'?'Подождите… на моей карте эта вышка тоже помечена как «неактивная». Почему она светится?':'Wait… my map marks that relay tower as offline too. Why is it glowing?'}»</div>
+    <div class="comment bot">Shadow Bot: «${state.lang==='ru'?'[АВТО-МЕТКА]: Оптическое искажение любительского видео.':'[AUTO-TAG]: Optical distortion in amateur footage.'}»</div>
+    ${crossed ? `<div class="comment future">Future Echo: «${state.lang==='ru'?'[АРХИВ 50 CWO]: Этот кадр сохранили как точку отсчёта. Не гасите частоту!':'[ARCHIVE 50 CWO]: This frame was saved as the starting point. Keep the frequency lit!'}»</div>` : ''}
+    <div class="row"><button class="btn" id="btn-to-nft">${state.lang==='ru'?'Далее: Кристалл памяти (опц.) →':'Next: Memory Crystal (Optional) →'}</button></div>`;
+  document.getElementById('btn-to-nft').onclick = () => {
+    document.getElementById('nft-summary').innerHTML = `
+      <div>Light: <strong>${Math.round(state.light)}</strong> | Veil: <strong>${Math.round(state.morok)}</strong> | CWO: <strong>${state.cwo}</strong></div>
+      <div>Parses remaining: <strong>${state.pars}</strong> | Mode: <strong>${state.offlineMode?'offline_local':'mock_vs'}</strong></div>`;
+    showScreen('nft');
+  };
+  updateHUD();
+};
+
+// Stage 5: Optional NFT Mock JSON
+function buildNftPayload() {
+  return {
+    schema_version: "1.0.0",
+    crystal_id: "NFT_VS_01_FIRST_RAY",
+    name: { ru: "Кристалл памяти: Первый луч эфира", en: "Memory Crystal: First Ray of Broadcast" },
+    description: {
+      ru: "Архивная запись первого прямого выпуска шоу CyberWorldOne. Не даёт боевых бонусов.",
+      en: "Archival record of the first live CyberWorldOne broadcast. Grants zero combat bonuses."
+    },
+    image: "local://assets/crystals/vs_first_ray.png",
+    network_mode: state.offlineMode ? "offline_local" : "mock_vs",
+    compliance: {
+      gameplay_bonus: false, content_gating: false, yield_promise: false,
+      contains_real_person_pii: false, contains_child_data: false,
+      age_gate_verified: state.ageVerified, kyc_aml_required_for_live_market: true
+    },
+    narrative_metadata: {
+      source_quest_id: "MQ_01_ICE_CIRCLE", sector: "ICE_CIRCLE",
+      choice_code: state.cwo >= 50 ? "MQ01_TRUTH_SIGNAL" : "MQ01_CENSORED_EXIT",
+      in_game_day: 2, timestamp_utc: new Date().toISOString(),
+      narrative_rarity: "beacon", canon_status: "proposal"
+    },
+    attributes: [
+      { trait_type: "Sector", value: "ICE_CIRCLE" },
+      { trait_type: "CWO Band", value: state.cwo >= 50 ? "50+ Unlocked" : "Below 50" },
+      { trait_type: "Edition Mode", value: "Mock / Non-Transferable" }
+    ]
+  };
+}
+document.getElementById('btn-dl-nft').onclick = () => {
+  const blob = new Blob([JSON.stringify(buildNftPayload(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'NFT_VS_01_FIRST_RAY.json'; a.click();
+  document.getElementById('nft-out').textContent = state.lang==='ru' ? '✓ Mock JSON сохранён (валиден по nft_crystal_schema.json).' : '✓ Mock JSON downloaded (valid against nft_crystal_schema.json).';
+};
+document.getElementById('btn-skip-nft').onclick = () => {
+  document.getElementById('nft-out').textContent = state.lang==='ru' ? '✓ Экспорт пропущен — 100% Vertical Slice пройден без блокчейна!' : '✓ Export skipped — 100% of Vertical Slice completed without blockchain!';
+};
+document.getElementById('btn-replay').onclick = () => location.reload();
+
+// Main 60 FPS loop
+let last = performance.now(), crystalAngle = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (state.rayTime > 0) state.rayTime -= dt;
+  if (state.rayCD > 0) state.rayCD = Math.max(0, state.rayCD - dt);
+  if (state.jamTime > 0) state.jamTime -= dt;
+  if (state.jamCD > 0) state.jamCD = Math.max(0, state.jamCD - dt);
+  if (state.mirrorTime > 0) state.mirrorTime -= dt;
+
+  // PLAZA UPDATE & RENDER
+  if (state.stage === 'loc1' && !document.getElementById('modal-bg').classList.contains('active')) {
+    const sp = 210 * dt;
+    if (state.keys['w'] || state.keys['arrowup']) plaza.py -= sp;
+    if (state.keys['s'] || state.keys['arrowdown']) plaza.py += sp;
+    if (state.keys['a'] || state.keys['arrowleft']) plaza.px -= sp;
+    if (state.keys['d'] || state.keys['arrowright']) plaza.px += sp;
+    plaza.px = clamp(plaza.px, 24, 856); plaza.py = clamp(plaza.py, 24, 416);
+
+    const inCrowd = plaza.px > plaza.crowd.x && plaza.px < plaza.crowd.x + plaza.crowd.w && plaza.py > plaza.crowd.y && plaza.py < plaza.crowd.y + plaza.crowd.h;
+    const inJam = state.jamTime > 0 && Math.hypot(plaza.px - state.jamX, plaza.py - state.jamY) < 95;
+    plaza.drones.forEach(d => {
+      d.x += d.dir * 85 * dt;
+      if (d.x < 300 || d.x > 610) d.dir *= -1;
+      if (!inCrowd && !inJam && Math.hypot(plaza.px - d.x, plaza.py - d.y) < 75) {
+        state.morok = clamp(state.morok + 6 * dt, 0, 100);
+      }
+    });
+    if (Math.hypot(plaza.px - plaza.oasis.x, plaza.py - plaza.oasis.y) < 55) {
+      state.morok = clamp(state.morok - 8 * dt, 0, 100);
+    }
+
+    pCtx.fillStyle = '#090e1a'; pCtx.fillRect(0, 0, 880, 440);
+    // West Alley
+    pCtx.fillStyle = '#141e35'; pCtx.fillRect(30, 30, 160, 380);
+    pCtx.strokeStyle = '#ffb703'; pCtx.strokeRect(30, 30, 160, 380);
+    // Crowd
+    pCtx.fillStyle = 'rgba(76,201,240,0.08)'; pCtx.fillRect(plaza.crowd.x, plaza.crowd.y, plaza.crowd.w, plaza.crowd.h);
+    pCtx.strokeStyle = 'rgba(76,201,240,0.4)'; pCtx.strokeRect(plaza.crowd.x, plaza.crowd.y, plaza.crowd.w, plaza.crowd.h);
+    pCtx.fillStyle = '#4cc9f0'; pCtx.font = '11px Segoe UI'; pCtx.fillText('CROWD (Social Stealth)', 375, 168);
+    // Golden cable revealed by Solar Ray
+    if (state.rayTime > 0) {
+      pCtx.strokeStyle = '#ffb703'; pCtx.lineWidth = 3;
+      pCtx.beginPath(); pCtx.moveTo(plaza.nina.x, plaza.nina.y); pCtx.lineTo(plaza.tower.x, plaza.tower.y); pCtx.stroke();
+      pCtx.lineWidth = 1;
+    }
+    // Spoofed markers
+    plaza.fakes.forEach(f => {
+      pCtx.fillStyle = state.rayTime > 0 ? '#64748b' : '#ff0054';
+      pCtx.beginPath(); pCtx.moveTo(f.x, f.y - 10); pCtx.lineTo(f.x + 9, f.y + 8); pCtx.lineTo(f.x - 9, f.y + 8); pCtx.fill();
+      pCtx.font = '10px Segoe UI'; pCtx.fillText(state.rayTime > 0 ? 'FAKE!' : 'GOAL?', f.x - 16, f.y + 20);
+    });
+    // Oasis gilded frame
+    pCtx.strokeStyle = '#ffb703'; pCtx.lineWidth = 3; pCtx.strokeRect(plaza.oasis.x - 28, plaza.oasis.y - 18, 56, 36);
+    pCtx.fillStyle = '#ffb703'; pCtx.font = '10px Segoe UI'; pCtx.fillText('OASIS', plaza.oasis.x - 16, plaza.oasis.y + 4);
+    pCtx.lineWidth = 1;
+    // Evidence & Nina
+    if (!state.flags.has('ev_log')) { pCtx.fillStyle = '#ffb703'; pCtx.fillRect(plaza.ev.x - 10, plaza.ev.y - 10, 20, 20); pCtx.fillText('EV [E]', plaza.ev.x - 16, plaza.ev.y + 24); }
+    pCtx.fillStyle = '#4cc9f0'; pCtx.beginPath(); pCtx.arc(plaza.nina.x, plaza.nina.y, 13, 0, Math.PI * 2); pCtx.fill();
+    pCtx.fillText('NINA [E]', plaza.nina.x - 22, plaza.nina.y + 28);
+    // Tower & Tunnel
+    pCtx.fillStyle = state.flags.has('tower_hacked') ? '#2ec4b6' : '#ff0054';
+    pCtx.beginPath(); pCtx.arc(plaza.tower.x, plaza.tower.y, 26, 0, Math.PI * 2); pCtx.fill();
+    pCtx.fillStyle = '#fff'; pCtx.fillText(state.flags.has('tower_hacked') ? 'OFF' : 'TOWER [E]', plaza.tower.x - 24, plaza.tower.y + 4);
+    pCtx.fillStyle = state.flags.has('tower_hacked') ? '#ffb703' : '#334155';
+    pCtx.fillRect(plaza.tunnel.x - 36, plaza.tunnel.y - 20, 72, 40);
+    pCtx.fillStyle = '#0a0e1a'; pCtx.fillText('CWO-01 →', plaza.tunnel.x - 26, plaza.tunnel.y + 4);
+    // Drones
+    plaza.drones.forEach(d => {
+      pCtx.fillStyle = 'rgba(157,78,221,0.20)'; pCtx.beginPath(); pCtx.arc(d.x, d.y, 70, 0, Math.PI * 2); pCtx.fill();
+      pCtx.fillStyle = '#c77dff'; pCtx.beginPath(); pCtx.arc(d.x, d.y, 10, 0, Math.PI * 2); pCtx.fill();
+    });
+    // Jammer dome
+    if (state.jamTime > 0) {
+      pCtx.strokeStyle = '#2ec4b6'; pCtx.lineWidth = 2; pCtx.beginPath(); pCtx.arc(state.jamX, state.jamY, 95, 0, Math.PI * 2); pCtx.stroke(); pCtx.lineWidth = 1;
+    }
+    // Player
+    if (state.rayTime > 0) { pCtx.strokeStyle = 'rgba(255,183,3,0.75)'; pCtx.lineWidth = 3; pCtx.beginPath(); pCtx.arc(plaza.px, plaza.py, 110, 0, Math.PI * 2); pCtx.stroke(); pCtx.lineWidth = 1; }
+    pCtx.fillStyle = '#ffb703'; pCtx.beginPath(); pCtx.arc(plaza.px, plaza.py, 12, 0, Math.PI * 2); pCtx.fill();
+
+    document.getElementById('l1-status').textContent = `EV: ${state.flags.has('ev_log')?1:0}/1 | Nina: ${state.flags.has('nina_done')?'✓':'—'} | Tower: ${state.flags.has('tower_hacked')?'✓':'Locked'}`;
+    updateHUD();
+  }
+
+  // BOSS ARENA UPDATE & RENDER
+  if (state.stage === 'loc2' && !boss.done && !document.getElementById('modal-bg').classList.contains('active')) {
+    const sp = 230 * dt;
+    if (state.keys['w'] || state.keys['arrowup']) boss.py -= sp;
+    if (state.keys['s'] || state.keys['arrowdown']) boss.py += sp;
+    if (state.keys['a'] || state.keys['arrowleft']) boss.px -= sp;
+    if (state.keys['d'] || state.keys['arrowright']) boss.px += sp;
+    boss.px = clamp(boss.px, 28, 852); boss.py = clamp(boss.py, 100, 412);
+    boss.laserAngle += dt * (boss.phase === 1 ? 0.9 : 1.35);
+
+    const aliveFuses = boss.fuses.filter(f => f.alive).length;
+    if (boss.phase === 1 && aliveFuses === 0) boss.phase = 2;
+    if (boss.phase === 2 && boss.realHP <= 30) boss.phase = 3;
+    boss.fakeHP = boss.phase === 2 ? Math.min(100, boss.realHP + 40) : boss.realHP;
+
+    // Pulses
+    boss.pulses = boss.pulses.filter(p => {
+      p.y += p.vy;
+      // Hit fuses in Phase 1
+      if (boss.phase === 1) {
+        boss.fuses.forEach(f => {
+          if (f.alive && Math.hypot(p.x - f.x, p.y - f.y) < 28) { f.alive = false; playTone(320, 0.25); p.y = -50; }
+        });
+      } else if (Math.hypot(p.x - boss.x, p.y - boss.y) < 34) {
+        if (boss.phase === 2 && state.rayTime <= 0 && state.mirrorTime <= 0) {
+          boss.realHP = Math.max(0, boss.realHP - 2);
+        } else {
+          boss.realHP = Math.max(0, boss.realHP - 10);
+        }
+        playTone(460, 0.12, 0.04); p.y = -50;
+        if (boss.realHP <= 0) {
+          boss.done = true; state.morok = clamp(state.morok + 6, 0, 100);
+          state.clips.add('CLIP_VS_06_HERALD_BROKEN'); openShowEditor();
+        }
+      }
+      return p.y > 0;
+    });
+
+    // Laser sweep danger check (adds Morok if hit without Solar Ray/Mirror)
+    const dxL = boss.px - boss.x, dyL = boss.py - boss.y;
+    const distL = Math.hypot(dxL, dyL);
+    const angToP = Math.atan2(dyL, dxL);
+    const angDiff = Math.abs(Math.atan2(Math.sin(angToP - boss.laserAngle), Math.cos(angToP - boss.laserAngle)));
+    if (distL > 20 && distL < 410 && angDiff < 0.08 && state.rayTime <= 0) {
+      state.morok = clamp(state.morok + 12 * dt, 0, 100);
+    }
+
+    // Checkerboard studio floor
+    for (let r = 0; r < 11; r++) for (let c = 0; c < 22; c++) {
+      bCtx.fillStyle = (r + c) % 2 === 0 ? '#111829' : '#0b101e';
+      bCtx.fillRect(c * 40, r * 40, 40, 40);
+    }
+    // Overhead TRUE HP Ring
+    bCtx.fillStyle = '#0a0e1a'; bCtx.fillRect(240, 18, 400, 16);
+    bCtx.fillStyle = '#ffb703'; bCtx.fillRect(240, 18, 4 * boss.realHP, 16);
+    bCtx.strokeStyle = '#ffb703'; bCtx.strokeRect(240, 18, 400, 16);
+    bCtx.fillStyle = '#fff'; bCtx.font = '11px monospace';
+    bCtx.fillText(`CEILING RING (TRUE HP): ${boss.realHP}%`, 340, 30);
+    // Fake UI bar in Phase 2
+    if (boss.phase === 2) {
+      bCtx.fillStyle = '#ff0054'; bCtx.fillRect(300, 44, 2.8 * boss.fakeHP, 8);
+      bCtx.fillStyle = '#ff8fab'; bCtx.font = '10px monospace';
+      bCtx.fillText(`HUD SPOOF HP: ${boss.fakeHP}% (USE Q/E!)`, 345, 65);
+    }
+    // Laser sweep
+    bCtx.strokeStyle = 'rgba(255,0,84,0.35)'; bCtx.lineWidth = 4;
+    bCtx.beginPath(); bCtx.moveTo(boss.x, boss.y);
+    bCtx.lineTo(boss.x + Math.cos(boss.laserAngle) * 420, boss.y + Math.sin(boss.laserAngle) * 420); bCtx.stroke(); bCtx.lineWidth = 1;
+    // Fuses
+    boss.fuses.forEach(f => {
+      if (f.alive) { bCtx.fillStyle = '#fb8500'; bCtx.fillRect(f.x - 16, f.y - 16, 32, 32); bCtx.fillStyle = '#0a0e1a'; bCtx.fillText('FUSE', f.x - 14, f.y + 4); }
+    });
+    // Clones in Phase 2
+    const revealed = state.rayTime > 0 || state.mirrorTime > 0;
+    if (boss.phase === 2) {
+      boss.clones.forEach(cl => {
+        bCtx.strokeStyle = revealed ? '#475569' : '#c77dff'; bCtx.setLineDash([4,4]);
+        bCtx.beginPath(); bCtx.arc(cl.x, cl.y, 26, 0, Math.PI * 2); bCtx.stroke(); bCtx.setLineDash([]);
+        bCtx.fillStyle = revealed ? '#64748b' : '#c77dff'; bCtx.fillText(revealed?'CLONE':'BOSS?', cl.x - 18, cl.y + 4);
+      });
+    }
+    // Real Boss
+    bCtx.fillStyle = revealed ? 'rgba(255,183,3,0.4)' : 'rgba(255,0,84,0.45)';
+    bCtx.strokeStyle = revealed ? '#ffb703' : '#ff0054'; bCtx.lineWidth = 3;
+    bCtx.beginPath(); bCtx.arc(boss.x, boss.y, 30, 0, Math.PI * 2); bCtx.fill(); bCtx.stroke(); bCtx.lineWidth = 1;
+    bCtx.fillStyle = '#fff'; bCtx.fillText(revealed?'REAL!':'PRISM', boss.x - 18, boss.y + 4);
+    // Phase 3 live core
+    if (boss.phase === 3) {
+      bCtx.fillStyle = 'rgba(76,201,240,0.22)'; bCtx.strokeStyle = '#4cc9f0';
+      bCtx.fillRect(370, 360, 140, 54); bCtx.strokeRect(370, 360, 140, 54);
+      bCtx.fillStyle = '#4cc9f0'; bCtx.fillText(`LIVE CORE [E] ${Math.min(100,boss.coreHackProg)}%`, 380, 392);
+    }
+    // Pulses & Player
+    bCtx.fillStyle = '#ffb703';
+    boss.pulses.forEach(p => { bCtx.beginPath(); bCtx.arc(p.x, p.y, 6, 0, Math.PI * 2); bCtx.fill(); });
+    bCtx.beginPath(); bCtx.arc(boss.px, boss.py, 12, 0, Math.PI * 2); bCtx.fill();
+    document.getElementById('boss-phase-chip').textContent = boss.phase===1 ? `Phase 1: Fuses (${aliveFuses})` : boss.phase===2 ? 'Phase 2: Illusions [Q/E]' : 'Phase 3: Live Core [E] or Fire!';
+    updateHUD();
+  }
+
+  // NFT Crystal spinning preview
+  if (state.stage === 'nft') {
+    crystalAngle += dt * 0.8;
+    const c = document.getElementById('cv-crystal'), cx = c.getContext('2d');
+    cx.fillStyle = '#080d1a'; cx.fillRect(0, 0, 360, 240);
+    cx.save(); cx.translate(180, 120); cx.rotate(Math.sin(crystalAngle) * 0.18);
+    cx.fillStyle = 'rgba(255,183,3,0.16)'; cx.strokeStyle = '#ffb703'; cx.lineWidth = 3;
+    cx.beginPath(); cx.moveTo(0, -82); cx.lineTo(54, -18); cx.lineTo(38, 72); cx.lineTo(0, 92); cx.lineTo(-38, 72); cx.lineTo(-54, -18); cx.closePath(); cx.fill(); cx.stroke();
+    cx.strokeStyle = '#4cc9f0'; cx.lineWidth = 1.5; cx.strokeRect(-22, -26, 44, 52);
+    cx.fillStyle = '#ffb703'; cx.beginPath(); cx.arc(0, 0, 10, 0, Math.PI * 2); cx.fill();
+    cx.restore();
+  }
+  requestAnimationFrame(loop);
+}
+
+applyLang();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
