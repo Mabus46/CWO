@@ -7,11 +7,9 @@
 
 ## ▶ Запустить игру за 1 минуту
 
-### Вариант A — онлайн через GitHub Pages (без установки)
-В репозитории уже настроен workflow `.github/workflows/pages.yml`. После включения **Settings → Pages → GitHub Actions** игра автоматически опубликуется по адресу:
-```text
-https://mabus46.github.io/CWO/
-```
+### Вариант A — онлайн через GitHub Pages (уже работает!)
+**[▶ Играть онлайн: https://mabus46.github.io/CWO/](https://mabus46.github.io/CWO/)**  
+*(Автоматически обновляется через `.github/workflows/pages.yml` при каждом `push` в `main`.)*
 
 ### Вариант B — локально на компьютере
 ```bash
@@ -26,7 +24,8 @@ python3 web/serve_game.py
 
 | Путь | Назначение |
 |---|---|
-| `AGENTS.md` | **Устав проекта** для ИИ-агентов (Codex/Astra и субагентов): стек, 6 ролей, команды, DoD, канон |
+| `AGENTS.md` | **Устав проекта** для ИИ-агентов (Astra 6 / Codex / субагентов): стек, 6 ролей, команды, DoD, канон |
+| `llms.txt` / `agent-manifest.json` | Машиночитаемые точки входа для ИИ-агентов (прямые raw-ссылки, структура, хэши, ограничения) |
 | `CLAUDE.md` | Краткая памятка, ссылающаяся на `AGENTS.md` |
 | `docs/ТЗ.md` | Сводное техническое задание (канон PDF стр. 1–10, механики, формулы, UI, аудио, ограничения) |
 | `docs/mvp.md` | Состав среза **v0.5**, план дальнейших итераций и разбивка задач по 1–2 часа |
@@ -35,6 +34,7 @@ python3 web/serve_game.py
 | `docs/agents/` | Готовые инструкции для 6 ролей (Оркестратор, Геймдизайнер, Программист, QA, Художник, Звук) |
 | `web/` | **Самодостаточная игра v0.5** (HTML/CSS/JS + 28 иллюстраций JPG + 20 RU VO MP3 + процедурный эмбиент WAV) |
 | `.github/workflows/pages.yml` | Автодеплой папки `web/` на GitHub Pages при каждом `push` в `main` |
+| `.github/workflows/ci.yml` | Автопроверка JS/Python, синхронизации `data_bundle.js` и канона (`verify_build_kit.py`) |
 | `01_GDD/` … `10_Localization/` | Полный GDD, библия мира, JSON-БД диалогов/квестов/NFT/шоу, блокауты, локализация RU/EN |
 | `08_Asset_Prompts/`, `11_Audio_VO_And_Music/` | Промпты и манифесты медиа (сами файлы лежат в единой папке `web/assets/`, без дублирования) |
 | `GODOT4_SCAFFOLD/` | Каркас Godot 4.3+ (сцены, GDScript, JSON). Медиа копируется командой `python3 scripts/sync_media.py` |
@@ -51,11 +51,26 @@ python3 web/serve_game.py
 node --check web/campaign.js && node --check web/data_bundle.js && node --check web/game.js
 python3 -m py_compile web/serve_game.py scripts/sync_media.py
 
+# Пересобрать / проверить синхронизацию web/data_bundle.js с каноническими JSON
+python3 scripts/build_data_bundle.py
+python3 scripts/build_data_bundle.py --check
+
 # Скопировать медиа из web/assets/ в GODOT4_SCAFFOLD/assets/ и 11_Audio_VO_And_Music/
 python3 scripts/sync_media.py
 
 # Запустить валидатор канона и JSON-схем
 python3 scripts/verify_build_kit.py
+```
+
+---
+
+## 🤖 Быстрый старт для Astra 6 / Codex / любого ИИ-агента
+Скопируйте и отправьте агенту:
+```text
+Подключись к репозиторию https://github.com/Mabus46/CWO (живая сборка: https://mabus46.github.io/CWO/).
+Сначала прочитай llms.txt, agent-manifest.json, AGENTS.md, docs/ТЗ.md, docs/mvp.md и docs/bugs.md.
+Работай по схеме «Оркестратор → Программист → QA-аудитор» маленькими коммитами.
+Перед сдачей каждой задачи запускай scripts/build_data_bundle.py --check и scripts/verify_build_kit.py.
 ```
 
 ---

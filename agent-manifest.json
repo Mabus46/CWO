@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "project": "CyberWorldOne",
+  "build_version": "v0.5-agent-ready",
+  "repository_url": "https://github.com/Mabus46/CWO",
+  "git_clone_url": "https://github.com/Mabus46/CWO.git",
+  "live_pages_url": "https://mabus46.github.io/CWO/",
+  "raw_base_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/",
+  "source_novel": {
+    "title": "CyberWorldOne",
+    "author": "Максим Беляков (Maxim Belyakov)",
+    "series": "Король Ангамуа (book 1 of 5)",
+    "year": 2023,
+    "isbn": "978-5-532-90787-4",
+    "pages": 190,
+    "book_age_rating": "16+",
+    "game_age_gate": "18+ (local RAM check only, zero PII)",
+    "url": "https://www.litres.ru/book/maksim-belyakov/cyberworldone-69470254/"
+  },
+  "canon_scope": "CyberWorldOne.pdf pages 1–10 only (no pp. 11–187 spoilers)",
+  "assets_summary": {
+    "images_dir": "web/assets/images/",
+    "images_count": 28,
+    "vo_ru_dir": "web/assets/vo_ru/",
+    "vo_ru_count": 20,
+    "vo_note": "voice-00..03 auto-assigned for prototype (not final human cast)",
+    "music_file": "web/assets/music/mus_motif_dawn_ambient_proto.wav",
+    "music_note": "Original procedural ambient cue (23.4s, D major, 82 BPM)",
+    "godot_scaffold": "GODOT4_SCAFFOLD/ (run python3 scripts/sync_media.py to populate assets)",
+    "ue5_scaffold": "UE5_SCAFFOLD/"
+  },
+  "commands": {
+    "run_web_local": "python3 web/serve_game.py",
+    "check_js": "node --check web/campaign.js && node --check web/data_bundle.js && node --check web/game.js",
+    "rebuild_bundle": "python3 scripts/build_data_bundle.py",
+    "check_bundle": "python3 scripts/build_data_bundle.py --check",
+    "sync_godot_media": "python3 scripts/sync_media.py",
+    "validate_canon": "python3 scripts/verify_build_kit.py"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/README.md",
+      "bytes": 7633,
+      "sha256": "b2f5d054b95f5171822776ead8e1ba64158519e2ccf1d2cd7f95518b4f07720c"
+    },
+    {
+      "path": "llms.txt",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/llms.txt",
+      "bytes": 4262,
+      "sha256": "194382033054c7d8f28b5921a1588a4ad29bb1e43242e1e21213d3179b21173b"
+    },
+    {
+      "path": "AGENTS.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/AGENTS.md",
+      "bytes": 9130,
+      "sha256": "57b7d5f3625c75249719ab1ecbc7d296537ab23f68a7c20644bd09318a42f700"
+    },
+    {
+      "path": "CLAUDE.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/CLAUDE.md",
+      "bytes": 1661,
+      "sha256": "5eae40055b5c90e91a01225cd4b118412cbf3aef2b65ef100b002ef291dac190"
+    },
+    {
+      "path": "BUILD_PLAN_EXECUTABLE.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/BUILD_PLAN_EXECUTABLE.json",
+      "bytes": 5087,
+      "sha256": "a2d269264d7365bf951f317cd961603fa19bb6b8325613ad4db9e144a25dbbe2"
+    },
+    {
+      "path": "docs/ТЗ.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/%D0%A2%D0%97.md",
+      "bytes": 6112,
+      "sha256": "321b91167a34c3651f4692f27a917e10a76e7b837a0091ec14e0e1cf3123e568"
+    },
+    {
+      "path": "docs/mvp.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/mvp.md",
+      "bytes": 4278,
+      "sha256": "1dba91de702518a2711cba36d4c81e1133b25d9aaf4a82f0af79f52f8ca98f1f"
+    },
+    {
+      "path": "docs/ROADMAP_TO_V1.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/ROADMAP_TO_V1.md",
+      "bytes": 9707,
+      "sha256": "793bf89192ac7cb43d175adf59cf63b3abe630417c5a9a71e1e0c90a49fd6426"
+    },
+    {
+      "path": "docs/bugs.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/bugs.md",
+      "bytes": 3297,
+      "sha256": "2f841437c55348320960f51162b4f5f7716f878a4c69743ce33a61f63dc8e8c7"
+    },
+    {
+      "path": "docs/agents/01_orchestrator.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/01_orchestrator.md",
+      "bytes": 1097,
+      "sha256": "f37a494e290c2de2a298c2c7bce6db79378100767861e9e4a1199f744abc4349"
+    },
+    {
+      "path": "docs/agents/02_game_designer.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/02_game_designer.md",
+      "bytes": 906,
+      "sha256": "5f6cf086613c5baed0af94966dc5826c932efb0ac70f8d72ac6f7a8ee9fe0e2f"
+    },
+    {
+      "path": "docs/agents/03_programmer.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/03_programmer.md",
+      "bytes": 898,
+      "sha256": "a5ff9b66d75945dc7abbb346f0194ed4aaa0bd311ccd5bd343a329d5ac239bc8"
+    },
+    {
+      "path": "docs/agents/04_qa_auditor.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/04_qa_auditor.md",
+      "bytes": 1129,
+      "sha256": "f0693816bccf8fb2b2c49a970e6679bfd07250a5892fb61acab48eadbf32f7a4"
+    },
+    {
+      "path": "docs/agents/05_artist.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/05_artist.md",
+      "bytes": 1019,
+      "sha256": "ccb6c83a5c7b46ca7da52ef143444c14d412026b6f96c5b9a351f7b632a364aa"
+    },
+    {
+      "path": "docs/agents/06_sound_designer.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/06_sound_designer.md",
+      "bytes": 1010,
+      "sha256": "c601975569e8a3384d215e637825c0e3f2ec0c99e7a86bc02f705daf07ff6fc9"
+    },
+    {
+      "path": "web/index.html",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/web/index.html",
+      "bytes": 10150,
+      "sha256": "49558582e927404a180f0c876e55694a7bc7d51093cef073747c3d218430a13a"
+    },
+    {
+      "path": "web/styles.css",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/web/styles.css",
+      "bytes": 20543,
+      "sha256": "df64785244f80a25d7f51774ccbd7e03bab26adfbb44984dc22b777857845453"
+    },
+    {
+      "path": "web/campaign.js",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/web/campaign.js",
+      "bytes": 15473,
+      "sha256": "ba383af91a8108be7055306e827c103eab9ca722c1ad5f0618d1815102151d86"
+    },
+    {
+      "path": "web/data_bundle.js",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/web/data_bundle.js",
+      "bytes": 43700,
+      "sha256": "65c10cba572c734a9066232bc3f46787558886c5da9610bb1744be4c3db7f2c1"
+    },
+    {
+      "path": "web/game.js",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/web/game.js",
+      "bytes": 56074,
+      "sha256": "71ba0f083a88de43d30577c5f30c9a9d8bc8e16bf35794e283b4785be44f0b9f"
+    },
+    {
+      "path": "web/serve_game.py",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/web/serve_game.py",
+      "bytes": 6986,
+      "sha256": "9bcef24437f6af290965560edd04e06d7509b7c4c525415c41a13cbb09342d49"
+    },
+    {
+      "path": "02_Narrative_Bible/Narrative_Bible.md",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/02_Narrative_Bible/Narrative_Bible.md",
+      "bytes": 26089,
+      "sha256": "4df99bdbcb4800741a6ba2fc1d70f2d7a033803038b94c98623919fb4dd75015"
+    },
+    {
+      "path": "03_Quests_And_Dialogues/dialogues_database.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/03_Quests_And_Dialogues/dialogues_database.json",
+      "bytes": 20446,
+      "sha256": "0611f92b69aca04cd72ae201eea3b95be67b576ddd805a3814bdb5150c733a49"
+    },
+    {
+      "path": "03_Quests_And_Dialogues/dialogues_continents_complete.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/03_Quests_And_Dialogues/dialogues_continents_complete.json",
+      "bytes": 21069,
+      "sha256": "23a6ea373f443261164d06dc2c431c48b6ea29c417a726ff82992ee40c2db148"
+    },
+    {
+      "path": "03_Quests_And_Dialogues/quests_database.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/03_Quests_And_Dialogues/quests_database.json",
+      "bytes": 34493,
+      "sha256": "4a5f656d411265eb1ac71ff04b7b422b5a2e372b93ec5491da2e439a2a28f161"
+    },
+    {
+      "path": "04_NFT_Memory_Crystals/nft_samples.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/04_NFT_Memory_Crystals/nft_samples.json",
+      "bytes": 8386,
+      "sha256": "ab734ea728a28013e07b8e04b3bb98fd55089c8b9c92a1b8e535625b7674bb9c"
+    },
+    {
+      "path": "05_Show_CWO_System/show_simulation_samples.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/05_Show_CWO_System/show_simulation_samples.json",
+      "bytes": 2758,
+      "sha256": "047d54891594d5f54a83d835c89796d21d04456fc2681c25489322124c8c2659"
+    },
+    {
+      "path": "08_Asset_Prompts/generated_images_manifest.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/08_Asset_Prompts/generated_images_manifest.json",
+      "bytes": 5861,
+      "sha256": "1306c510bb2c896653fcbaa44612844b076109de3cd942b3c0357fa3f767b1b4"
+    },
+    {
+      "path": "10_Localization/string_table_sample.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/10_Localization/string_table_sample.json",
+      "bytes": 4000,
+      "sha256": "516444cb2f103121a948189df9b7e028aaf672cf8408b3b18e0f38f949d61613"
+    },
+    {
+      "path": "11_Audio_VO_And_Music/vo_manifest.json",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/11_Audio_VO_And_Music/vo_manifest.json",
+      "bytes": 12615,
+      "sha256": "901c28e29ccea6c76a8fdef4be117a94b8402582b9e5635d361e76b6c86e929d"
+    },
+    {
+      "path": "scripts/build_data_bundle.py",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/scripts/build_data_bundle.py",
+      "bytes": 2228,
+      "sha256": "18a1f2c4d32c6d968b2c8c27d6da0cd2c30ef7a72d6d225f97ca8992b659243e"
+    },
+    {
+      "path": "scripts/sync_media.py",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/scripts/sync_media.py",
+      "bytes": 1099,
+      "sha256": "44739a56f1fcce22420d4d2d47579aeb52c046479cac1e24cc5cef545048125c"
+    },
+    {
+      "path": "scripts/verify_build_kit.py",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/scripts/verify_build_kit.py",
+      "bytes": 13510,
+      "sha256": "84829ed67871e37c2e3bdd2a34fdafdda02d0dfe2a022dfcdee4179e82cb1e45"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/.github/workflows/pages.yml",
+      "bytes": 725,
+      "sha256": "a042934207612c0683680a0836e7900f2d1b09f1f2ad7118373a2b84fd68d8f4"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "raw_url": "https://raw.githubusercontent.com/Mabus46/CWO/main/.github/workflows/ci.yml",
+      "bytes": 1037,
+      "sha256": "0372dee43f01aee5f186c646782ce8de5a2c95c7fd0d5b73860d85a720ac8b94"
+    }
+  ]
+}

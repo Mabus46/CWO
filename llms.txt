@@ -1,0 +1,44 @@
+# CyberWorldOne (Mabus46/CWO)
+
+> Stylized 2D/2.5D indie narrative RPG based on the novel "CyberWorldOne" by Maxim Belyakov (series "Korol Angamua", book 1 of 5, 2023, ISBN 978-5-532-90787-4). Full playable Web vertical cut v0.5 (20–30 min: Act 0 → Ice Circle → Shadow Breach → Studio 50 CWO → C1–C4 → Orlov → 4-phase Joe Black finale → 3 endings → Offline Memory Crystal Archive) plus Godot 4.3+ and UE 5.4+ scaffolds.
+
+- Repository: https://github.com/Mabus46/CWO
+- Playable Live Build (GitHub Pages): https://mabus46.github.io/CWO/
+- Source Novel (LitRes): https://www.litres.ru/book/maksim-belyakov/cyberworldone-69470254/
+- Raw Base URL: https://raw.githubusercontent.com/Mabus46/CWO/main/
+
+## Start Here (Read in Order)
+- [AGENTS.md](https://raw.githubusercontent.com/Mabus46/CWO/main/AGENTS.md): Project charter, stack, 6-role multi-agent workflow, commands, Definition of Done, hard canon & safety rules.
+- [agent-manifest.json](https://raw.githubusercontent.com/Mabus46/CWO/main/agent-manifest.json): Machine-readable index of all core files, URLs, counts, and SHA-256 checksums.
+- [docs/ТЗ.md](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/%D0%A2%D0%97.md): Consolidated technical specification & formulas.
+- [docs/mvp.md](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/mvp.md): v0.5 scope, Stage 2–3 backlog, atomic 1–2h tasks (`CWO-G01`–`CWO-G06`).
+- [docs/ROADMAP_TO_V1.md](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/ROADMAP_TO_V1.md): Realistic plan from v0.5 to indie v1.0 & publisher pitch build (Agent vs Human split).
+- [docs/bugs.md](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/bugs.md): QA bug log & open verification checklist.
+
+## Sub-Agent Role Cards
+- [Orchestrator](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/01_orchestrator.md)
+- [Game Designer](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/02_game_designer.md)
+- [Programmer](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/03_programmer.md)
+- [QA Auditor](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/04_qa_auditor.md)
+- [Artist / Assets](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/05_artist.md)
+- [Sound Designer](https://raw.githubusercontent.com/Mabus46/CWO/main/docs/agents/06_sound_designer.md)
+
+## Playable Build & Single-Source Data
+- `web/`: Self-contained HTML/CSS/JS game (`index.html`, `styles.css`, `campaign.js`, `data_bundle.js`, `game.js`, `serve_game.py`) + 28 JPG90 illustrations (`web/assets/images/`), 20 RU VO MP3s (`web/assets/vo_ru/`), and 1 procedural ambient WAV (`web/assets/music/mus_motif_dawn_ambient_proto.wav`).
+- `03_Quests_And_Dialogues/`: Canonical quests & dialogues JSON + Draft 2020-12 schemas.
+- `04_NFT_Memory_Crystals/`: Offline non-P2W Memory Crystal schema & 5 samples (`SQ_03` excluded).
+- `05_Show_CWO_System/`: Show editing weights & `28 -> 55 CWO` formula spec.
+- `08_Asset_Prompts/` & `11_Audio_VO_And_Music/`: Art prompts, image manifest, VO manifest (voices `voice-00…03` auto-assigned for prototype).
+- `GODOT4_SCAFFOLD/` & `UE5_SCAFFOLD/`: Engine scaffolds (run `python3 scripts/sync_media.py` to populate Godot media).
+
+## Verification Commands
+- `node --check web/campaign.js && node --check web/data_bundle.js && node --check web/game.js`
+- `python3 scripts/build_data_bundle.py --check`
+- `python3 scripts/verify_build_kit.py`
+- `python3 scripts/sync_media.py`
+- `python3 web/serve_game.py` (local server on port 8080)
+
+## Hard Constraints
+- Canon source: `CyberWorldOne.pdf` pages 1–10 only (`02_Narrative_Bible/Narrative_Bible.md`). Do not add spoilers from pp. 11–187.
+- Exact cover details: Continent 4 is `NEWCONTINENT`; C2 keypad is `FAKe / LiFe / ?`; C3 water words are `САМОПОЗНАНИЕ`, `чистота`, `достоинство`, `порядочность`, `совесть`, `честь`; threat counter is `100 парсов`; fictional Shadow emblem replaces Moon flag in Frame 2.
+- Safety: local 18+ age gate (RAM only, zero PII), Reduced Veil toggle, Offline Memory Mode ON by default (non-P2W, zero yield promises, zero `SQ_03` child data), zero real brands/political insignia, zero copyrighted song melodies, zero real exploit commands.
