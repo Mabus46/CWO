@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CyberWorldOne",
+  "author": "Максим Беляков",
+  "series": "Король Ангамуа (Книга 1 из 5)",
+  "editions": {
+    "pdf_working_source": {
+      "publisher": "Издательские решения (Ridero)",
+      "year": 2024,
+      "book_pages": 186,
+      "pdf_pages": 188,
+      "isbn": "978-5-0062-2171-0",
+      "repo_policy": "NEVER_COMMIT_PDF"
+    },
+    "litres_public_ref": {
+      "publisher": "Литрес",
+      "year": 2023,
+      "pages": 190,
+      "isbn": "978-5-532-90787-4",
+      "rating": "16+",
+      "url": "https://www.litres.ru/book/maksim-belyakov/cyberworldone-69470254/"
+    }
+  },
+  "age_rating": "16+",
+  "age_gate_policy": {
+    "min_age": 16,
+    "storage": "ram_only",
+    "persist_birth_year": false,
+    "reduced_veil_supported": true
+  },
+  "compliance": {
+    "offline_memory_mode": true,
+    "p2w_allowed": false,
+    "crypto_yield_promises_allowed": false,
+    "pii_storage_allowed": false,
+    "sq03_excluded_from_crystals": true,
+    "content_guardrail": "Strict 16+: no explicit sexual content, no graphic gore, no self-harm instructions, no real-world political/commercial branding."
+  },
+  "repositories": {
+    "private_full": {
+      "slug": "Mabus46/cyberworldone",
+      "purpose": "Full 13-chapter game (Acts I-IV), Godot 4.3+ Steam/Mobile project, full assets, full localization",
+      "allowed_visibility": [
+        "public_demo",
+        "private_full"
+      ]
+    },
+    "public_demo": {
+      "slug": "Mabus46/CWO",
+      "purpose": "Free Act I Demo on GitHub Pages (https://mabus46.github.io/CWO/) leading to future Steam release",
+      "allowed_visibility": [
+        "public_demo"
+      ]
+    }
+  },
+  "v05_integration_policy": {
+    "mode": "weave_into_act1_prologue",
+    "source_version": "v0.5",
+    "legacy_scene_count": 23,
+    "notes": "Existing v0.5 scenes (Act 0 lab, Ice Circle plaza, Breach/WHISPER_SEIZE, Herald Prism, 50 CWO Show Deck, C1-C4 mini-games) become the playable foundation of Act I Prologue/Vertical Slice. Late-game scenes (act3_*, act4_*, ending A/B/C) stay archived in private_full until Chapters 8-13 are authored."
+  },
+  "chapters": [
+    {
+      "id": "ch00",
+      "title": "Пролог (каркас v0.5)",
+      "act": "act1",
+      "pdf_start": 4,
+      "pdf_end": 10,
+      "visibility": "public_demo",
+      "status": "bridge_ready",
+      "file": "data/chapters/ch00_prologue_v05_bridge.json"
+    },
+    {
+      "id": "ch01",
+      "title": "Встреча двух миров",
+      "act": "act1",
+      "pdf_start": 4,
+      "pdf_end": 25,
+      "visibility": "public_demo",
+      "status": "draft_ready",
+      "file": "data/chapters/ch01.json"
+    },
+    {
+      "id": "ch02",
+      "title": "Невидимый друг",
+      "act": "act1",
+      "pdf_start": 26,
+      "pdf_end": 35,
+      "visibility": "public_demo",
+      "status": "draft_ready",
+      "file": "data/chapters/ch02.json"
+    },
+    {
+      "id": "ch03",
+      "title": "Генерал Полина Дэвис",
+      "act": "act1",
+      "pdf_start": 36,
+      "pdf_end": 48,
+      "visibility": "public_demo",
+      "status": "draft_ready",
+      "file": "data/chapters/ch03.json"
+    },
+    {
+      "id": "ch04",
+      "title": "Подготовка шоу",
+      "act": "act1",
+      "pdf_start": 49,
+      "pdf_end": 52,
+      "visibility": "public_demo",
+      "status": "draft_ready",
+      "file": "data/chapters/ch04.json",
+      "demo_boundary_after": true
+    },
+    {
+      "id": "ch05",
+      "title": "Принц на златогривом льве",
+      "act": "act2",
+      "pdf_start": 53,
+      "pdf_end": 66,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch05.json"
+    },
+    {
+      "id": "ch06",
+      "title": "Заговорщики",
+      "act": "act2",
+      "pdf_start": 67,
+      "pdf_end": 74,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch06.json"
+    },
+    {
+      "id": "ch07",
+      "title": "Самый лучший день",
+      "act": "act2",
+      "pdf_start": 75,
+      "pdf_end": 83,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch07.json"
+    },
+    {
+      "id": "ch08",
+      "title": "Макс",
+      "act": "act3",
+      "pdf_start": 84,
+      "pdf_end": 96,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch08.json"
+    },
+    {
+      "id": "ch09",
+      "title": "Красная роза",
+      "act": "act3",
+      "pdf_start": 97,
+      "pdf_end": 109,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch09.json"
+    },
+    {
+      "id": "ch10",
+      "title": "Смертельный подвиг друга",
+      "act": "act3",
+      "pdf_start": 110,
+      "pdf_end": 132,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch10.json"
+    },
+    {
+      "id": "ch11",
+      "title": "Фестиваль",
+      "act": "act4",
+      "pdf_start": 133,
+      "pdf_end": 150,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch11.json"
+    },
+    {
+      "id": "ch12",
+      "title": "Сложный выбор",
+      "act": "act4",
+      "pdf_start": 151,
+      "pdf_end": 159,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch12.json"
+    },
+    {
+      "id": "ch13",
+      "title": "Золотой век",
+      "act": "act4",
+      "pdf_start": 160,
+      "pdf_end": 188,
+      "visibility": "private_full",
+      "status": "planned",
+      "file": "data/chapters/ch13.json"
+    }
+  ]
+}

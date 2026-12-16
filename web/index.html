@@ -2,184 +2,193 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CyberWorldOne v0.5 — Indie Narrative RPG (18+)</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070b17">
+  <title>CyberWorldOne — Акт I (Демо 16+)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
-<body class="state-clarity">
-  <!-- Full-bleed cross-fading scene artwork -->
-  <div id="bgLayerA" class="bg-layer active"></div>
-  <div id="bgLayerB" class="bg-layer"></div>
-  <div id="veilOverlay" class="veil-overlay"></div>
-  <canvas id="fxCanvas"></canvas>
+<body>
+  <div id="bgA" class="bg-layer active"></div>
+  <div id="bgB" class="bg-layer"></div>
+  <div class="veil-overlay"></div>
 
-  <!-- Diegetic Top HUD -->
+  <!-- 16+ RAM-Only Age Gate -->
+  <section id="ageGate" class="overlay-screen" aria-modal="true" role="dialog">
+    <div class="gate-card">
+      <div class="gate-top-row">
+        <span class="badge badge-gold">16+ · OFFLINE DEMO</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="pill-btn lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="pill-btn lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <h1 class="gate-title">CyberWorldOne</h1>
+      <p class="gate-sub" id="gateSub"></p>
+      <label class="gate-label" for="birthYear" id="gateYearLabel"></label>
+      <input id="birthYear" type="number" inputmode="numeric" min="1900" max="2026" placeholder="1998" class="gate-input" autocomplete="off">
+      <label class="check-row">
+        <input type="checkbox" id="gateReduced">
+        <span id="gateReducedLabel"></span>
+      </label>
+      <button type="button" id="btnGateConfirm" class="btn-primary"></button>
+      <p id="gateError" class="gate-error hidden" role="alert"></p>
+      <p id="gateDiag" class="gate-diag hidden"></p>
+      <p class="gate-foot" id="gateFoot"></p>
+    </div>
+  </section>
+
+  <!-- Title Screen -->
+  <section id="titleScreen" class="overlay-screen hidden">
+    <div class="title-card">
+      <div class="gate-top-row">
+        <span class="badge badge-cyan" id="titleBadge">АКТ I · БЕСПЛАТНОЕ ДЕМО</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="pill-btn lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="pill-btn lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <h1 class="hero-logo">CyberWorldOne</h1>
+      <p class="hero-sub" id="titleSub"></p>
+      <div class="title-actions">
+        <button type="button" id="btnNewGame" class="btn-primary"></button>
+        <button type="button" id="btnContinueGame" class="btn-secondary hidden"></button>
+        <button type="button" id="btnOpenChapters" class="btn-ghost"></button>
+        <button type="button" id="btnTitleCrystals" class="btn-ghost"></button>
+      </div>
+      <p class="title-author" id="titleAuthor">
+        <span id="titleAuthorPrefix"></span>
+        <a id="titleBookLink" href="https://www.litres.ru/book/maksim-belyakov/cyberworldone-69470254/" target="_blank" rel="noopener noreferrer">CyberWorldOne</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Game Shell -->
   <header id="hud" class="hud hidden">
     <div class="hud-meters">
       <div class="meter-box">
-        <div class="meter-label"><span class="ico-sun">☀</span> <span data-i18n="hudLight">СВЕТ</span> <strong id="hudLightVal">15</strong></div>
-        <div class="bar"><div id="hudLightBar" class="bar-fill bar-light" style="width:15%"></div></div>
+        <div class="meter-label"><span id="lblLight">СВЕТ</span> <strong id="hudLightVal">50</strong></div>
+        <div class="bar"><div id="barLight" class="bar-fill bar-gold" style="width:50%"></div></div>
       </div>
       <div class="meter-box">
-        <div class="meter-label"><span class="ico-veil">◈</span> <span data-i18n="hudMorok">МОРОК</span> <strong id="hudMorokVal">20</strong> <span id="hudStateTag" class="state-tag">ЯСНОСТЬ</span></div>
-        <div class="bar"><div id="hudMorokBar" class="bar-fill bar-morok" style="width:20%"></div></div>
+        <div class="meter-label"><span id="lblMorok">МОРОК</span> <strong id="hudMorokVal">20</strong></div>
+        <div class="bar"><div id="barMorok" class="bar-fill bar-violet" style="width:20%"></div></div>
       </div>
-      <div class="pill-stat cwo-pill" id="hudCwoPill">
-        <span class="dot-live"></span>
-        <span>CWO</span> <strong id="hudCwoVal">28</strong>
+      <div class="hud-stat">
+        <span id="lblCwo">CWO</span>
+        <strong id="hudCwoVal">28</strong>
         <span id="hudCwoBadge" class="mini-badge hidden">50+</span>
       </div>
-      <div class="pill-stat pars-pill" title="Canon PDF p.6: 'сто парсов'">
-        <span data-i18n="hudPars">ПАРСЫ</span> <strong id="hudParsVal">100</strong>
+      <div class="hud-stat">
+        <span id="lblPars">ПАРС</span>
+        <strong id="hudParsVal">100</strong>
       </div>
     </div>
-    <div class="hud-actions">
-      <button id="btnMusic" class="icon-btn" title="Music (MUS_MOTIF_DAWN_PROTO)">♪</button>
-      <button id="btnVoiceToggle" class="icon-btn active" title="Auto-play RU Voiceover">VO</button>
-      <button id="btnReducedVeil" class="icon-btn" title="Accessibility: Reduced Veil">♿</button>
-      <button id="btnMap" class="icon-btn" title="Chapters / Memory Map">🗺</button>
-      <button id="btnCrystals" class="icon-btn" title="Memory Crystals Journal (Offline)">💎 <span id="hudCrystalCount">0</span></button>
-      <button id="btnLang" class="icon-btn">EN</button>
+    <div class="hud-controls">
+      <button type="button" class="pill-btn lang-btn" data-lang="ru" title="Русский">RU</button>
+      <button type="button" class="pill-btn lang-btn" data-lang="en" title="English">EN</button>
+      <button type="button" id="btnAudio" class="pill-btn" title="Sound">🔊</button>
+      <button type="button" id="btnMusic" class="pill-btn" title="Dawn Ambient">♫</button>
+      <button type="button" id="btnReducedHud" class="pill-btn" title="Reduced Veil">◑</button>
+      <button type="button" id="btnMap" class="pill-btn" title="Chapters">☰</button>
+      <button type="button" id="btnCrystals" class="pill-btn" title="Crystals">◆</button>
+      <button type="button" id="btnSaveMenu" class="pill-btn" title="Save JSON">⇩</button>
     </div>
   </header>
 
-  <!-- Location Breadcrumb -->
-  <div id="chapterBar" class="chapter-bar hidden">
-    <span id="chapterTag" class="chap-badge">ACT 0</span>
-    <span id="chapterTitle" class="chap-title">Лаборатория извлечения</span>
-    <span id="chapterStep" class="chap-step">1 / 12</span>
-  </div>
-
-  <!-- Main Playable Stage -->
-  <main id="gameStage" class="game-stage hidden">
-    <aside id="portraitCol" class="portrait-col">
-      <div id="portraitCard" class="portrait-card hidden">
-        <img id="portraitImg" alt="">
-        <div id="portraitCaption" class="portrait-caption"></div>
+  <main id="gameMain" class="game-main hidden">
+    <article class="stage-card">
+      <div class="stage-header">
+        <div>
+          <span id="chapterTag" class="stage-chapter"></span>
+          <h2 id="sceneTitle" class="stage-title"></h2>
+        </div>
+        <span id="sceneProgress" class="progress-chip">1/28</span>
       </div>
-      <div id="artifactCard" class="artifact-card hidden">
-        <img id="artifactImg" alt="">
-        <div id="artifactCaption" class="artifact-caption"></div>
-      </div>
-    </aside>
 
-    <section id="stagePanel" class="stage-panel">
-      <div id="sceneContent"></div>
-    </section>
+      <div id="sceneVisualRow" class="visual-row">
+        <div id="portraitWrap" class="portrait-wrap hidden">
+          <img id="portraitImg" alt="">
+        </div>
+        <div class="dialogue-col">
+          <p id="sceneBody" class="scene-body"></p>
+          <details id="noteBox" class="note-box hidden">
+            <summary id="noteSummary"></summary>
+            <p id="noteText"></p>
+          </details>
+          <div id="voRow" class="vo-row hidden">
+            <button type="button" id="btnVoPlay" class="pill-btn"></button>
+            <audio id="voAudio" preload="none"></audio>
+          </div>
+        </div>
+      </div>
+
+      <div id="sceneInteractive" class="interactive-area"></div>
+    </article>
   </main>
 
-  <!-- Title Overlay -->
-  <div id="titleScreen" class="overlay-screen hidden">
-    <div class="title-card">
-      <div class="sun-emblem"></div>
-      <div class="kicker" data-i18n="titleKicker">INDIE NARRATIVE RPG · VERTICAL CUT v0.5 · OFFLINE-FIRST</div>
-      <h1 class="game-title">CyberWorld<span>One</span></h1>
-      <p class="title-sub" data-i18n="titleSub">
-        Контраст детского рисунка в золотой раме и холодной кибер-цитадели. 28 иллюстраций, 20 реплик RU озвучки, полная дуга от Акта 0 до финала с Джо Блэком.
-      </p>
-      <div class="title-meta">
-        <span>18+</span><span>RU / EN</span><span>28 ART</span><span>20 RU VO</span><span>Non-P2W</span><span>Offline-First</span>
-      </div>
-      <div class="title-btns">
-        <button id="btnNewGame" class="btn-primary" data-i18n="btnNew">Начать кампанию</button>
-        <button id="btnContinueGame" class="btn-secondary hidden" data-i18n="btnContinue">Продолжить сохранение</button>
-        <button id="btnTitleChapters" class="btn-ghost" data-i18n="btnChapters">Карта глав</button>
-        <button id="btnTitleLang" class="btn-ghost">EN</button>
-      </div>
-      <div class="title-author">
-        <span data-i18n="titleAuthor">По роману Максима Белякова «CyberWorldOne» (серия «Король Ангамуа», 2023)</span> ·
-        <a href="https://www.litres.ru/book/maksim-belyakov/cyberworldone-69470254/" target="_blank" rel="noopener noreferrer" data-i18n="titleBookLink">Литрес ↗</a>
-      </div>
-      <div class="title-foot" data-i18n="titleFoot">
-        Канон: CyberWorldOne.pdf (стр. 1–10). Озвучка voice-00…03 назначена автоматически для прототипа. Музыка: оригинальный процедурный эмбиент.
+  <!-- WHISPER_SEIZE Modal -->
+  <section id="whisperModal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+    <div class="modal-card modal-danger">
+      <span class="badge badge-danger">WHISPER_SEIZE</span>
+      <h3 id="whisperTitle"></h3>
+      <p id="whisperDesc"></p>
+      <div class="whisper-bar"><div id="whisperFill" class="whisper-fill" style="width:0%"></div></div>
+      <div class="modal-actions">
+        <button type="button" id="btnWhisperTap" class="btn-primary"></button>
+        <button type="button" id="btnWhisperSkip" class="btn-ghost"></button>
       </div>
     </div>
-  </div>
-
-  <!-- Local 18+ Age Gate -->
-  <div id="ageGate" class="overlay-screen">
-    <div class="gate-card">
-      <div class="gate-badge">18+</div>
-      <h2 data-i18n="gateTitle">Проверка возраста (18+)</h2>
-      <p data-i18n="gateDesc">
-        Психологический киберпанк-триллер: темы манипуляции, принуждения и угроз, без откровенного контента, инструкций по взлому или реальных наркотиков. Год рождения проверяется строго локально в памяти браузера и никуда не отправляется и не сохраняется.
-      </p>
-      <div class="gate-row">
-        <label for="birthYear" data-i18n="gateYearLabel">Год рождения:</label>
-        <input id="birthYear" type="number" min="1900" max="2026" value="1998">
-      </div>
-      <label class="gate-check">
-        <input id="gateReduced" type="checkbox">
-        <span data-i18n="gateReducedLabel">Включить щадящий режим восприятия (Reduced Veil)</span>
-      </label>
-      <div id="gateError" class="gate-error hidden"></div>
-      <div id="gateDiag" class="gate-error hidden" style="font-family:ui-monospace,monospace;font-size:11px"></div>
-      <div class="title-btns">
-        <button id="btnGateConfirm" type="button" class="btn-primary" data-i18n="gateConfirm">Подтвердить 18+ и войти</button>
-        <button id="btnGateLang" type="button" class="btn-ghost">EN</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Whisper Seize Modal (Morok >= 90) -->
-  <div id="whisperModal" class="modal hidden">
-    <div class="modal-card whisper-card">
-      <div class="badge-danger" data-i18n="whisperTitle">ПЕРЕХВАТ ШЁПОТА (МОРОК ≥ 90)</div>
-      <p data-i18n="whisperDesc">«Тень» давит на восприятие. Нажми 4 раза кнопку «ВСПОМНИТЬ СОЛНЦЕ», чтобы вернуть ясность (неудача снизит счётчик парсов на 2).</p>
-      <div class="whisper-bar"><div id="whisperProgress" style="width:0%"></div></div>
-      <div class="title-btns">
-        <button id="btnWhisperTap" class="btn-primary" data-i18n="whisperTap">☀ Вспомнить Солнце (0/4)</button>
-        <button id="btnWhisperGiveUp" class="btn-ghost" data-i18n="whisperSkip">Отпустить (-2 парса)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Memory Crystals & Gilded Frames Archive Modal -->
-  <div id="crystalsModal" class="modal hidden">
-    <div class="modal-card wide-modal">
-      <div class="modal-head">
-        <h3 data-i18n="crystalsTitle">💎 Архив Кристаллов Памяти (Offline · Non-P2W)</h3>
-        <button class="close-btn" data-close="crystalsModal">✕</button>
-      </div>
-      <p class="modal-sub" data-i18n="crystalsSub">Offline Memory Mode ВКЛ по умолчанию. Кристаллы не дают боевых преимуществ, не запирают контент, не обещают доход и не содержат данных SQ_03 (детей).</p>
-      <div id="crystalsGrid" class="crystals-grid"></div>
-      <div class="modal-foot">
-        <button id="btnExportCrystals" class="btn-secondary" data-i18n="btnExportJson">Скачать журнал JSON</button>
-        <button id="btnResetSave" class="btn-danger-ghost" data-i18n="btnResetSave">Сбросить сохранение</button>
-      </div>
-    </div>
-  </div>
+  </section>
 
   <!-- Chapter Map Modal -->
-  <div id="mapModal" class="modal hidden">
-    <div class="modal-card wide-modal">
+  <section id="mapModal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+    <div class="modal-card modal-wide">
       <div class="modal-head">
-        <h3 data-i18n="mapTitle">🗺 Карта глав кампании (Акт 0 → Финал)</h3>
-        <button class="close-btn" data-close="mapModal">✕</button>
+        <h3 id="mapTitle"></h3>
+        <button type="button" class="pill-btn modal-close" data-close="mapModal">✕</button>
       </div>
-      <p class="modal-sub" data-i18n="mapSub">Можно пройти линейно либо перейти к любой главе для плейтеста и проверки сцен.</p>
-      <div id="chaptersGrid" class="chapters-grid"></div>
+      <div id="mapList" class="map-list"></div>
     </div>
-  </div>
+  </section>
 
-  <!-- Frame Zoom Modal -->
-  <div id="zoomModal" class="modal hidden">
-    <div class="modal-card zoom-card">
-      <img id="zoomImg" alt="">
+  <!-- Memory Crystals Archive Modal -->
+  <section id="crystalsModal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+    <div class="modal-card modal-wide">
       <div class="modal-head">
-        <span id="zoomCaption"></span>
-        <button class="close-btn" data-close="zoomModal">✕</button>
+        <h3 id="crystalsTitle"></h3>
+        <button type="button" class="pill-btn modal-close" data-close="crystalsModal">✕</button>
       </div>
+      <p id="crystalsNote" class="modal-note"></p>
+      <div id="crystalsGrid" class="crystals-grid"></div>
     </div>
-  </div>
+  </section>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- Save / Export / Import Modal -->
+  <section id="saveModal" class="modal-backdrop hidden" aria-modal="true" role="dialog">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="saveTitle"></h3>
+        <button type="button" class="pill-btn modal-close" data-close="saveModal">✕</button>
+      </div>
+      <p id="saveDesc" class="modal-note"></p>
+      <div class="modal-actions-col">
+        <button type="button" id="btnExportSave" class="btn-primary"></button>
+        <label class="btn-secondary file-btn">
+          <span id="lblImportSave"></span>
+          <input type="file" id="inputImportSave" accept="application/json,.json" hidden>
+        </label>
+        <button type="button" id="btnResetSave" class="btn-ghost"></button>
+      </div>
+      <p id="saveStatus" class="save-status"></p>
+    </div>
+  </section>
 
-  <audio id="musicPlayer" loop preload="none" src="assets/music/mus_motif_dawn_ambient_proto.wav"></audio>
-  <audio id="voicePlayer" preload="none"></audio>
+  <audio id="bgMusic" src="assets/music/mus_motif_dawn_ambient_proto.wav" loop preload="none"></audio>
 
-  <script src="campaign.js?v=3"></script>
-  <script src="data_bundle.js?v=3"></script>
-  <script src="game.js?v=3"></script>
+  <script src="audio_sfx.js?v=4"></script>
+  <script src="act1_bundle.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
