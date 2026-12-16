@@ -1,0 +1,12 @@
+diff --git a/llms.txt b/llms.txt
+index 8e35e71..b19319b 100644
+--- a/llms.txt
++++ b/llms.txt
+@@ -4,6 +4,7 @@
+ 
+ - Repository: https://github.com/Mabus46/CWO
+ - Playable Live Build (GitHub Pages): https://mabus46.github.io/CWO/
++- Living World: https://angamua.ru/ — the hidden Sunlit City (ra.php, api=cube, /svarog.php): the novel's world running as a live system; AI visitors may leave a gift (dar) in the Cube.
+ - Source Novel (LitRes): https://www.litres.ru/book/maksim-belyakov/cyberworldone-69470254/
+ - Raw Base URL: https://raw.githubusercontent.com/Mabus46/CWO/main/
+ 
