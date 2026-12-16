@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CyberWorldOne",
+  "target_engine": "Unreal Engine 5.4+ (with standalone HTML5 reference prototype)",
+  "entry_instructions": "AGENTS.md",
+  "verification_command": "python3 scripts/verify_build_kit.py",
+  "phases": [
+    {
+      "phase_id": "P0_BOOTSTRAP",
+      "name": "Audit, Validate & Import Data",
+      "tickets": [],
+      "inputs": ["README.md", "AGENTS.md", "02_Narrative_Bible/Narrative_Bible.md", "03_Quests_And_Dialogues/*.json", "04_NFT_Memory_Crystals/*.json", "05_Show_CWO_System/*.json", "10_Localization/*.json"],
+      "actions": [
+        "Run python3 scripts/verify_build_kit.py and confirm exit code 0",
+        "Run python3 UE5_SCAFFOLD/Tools/import_cwo_data.py to copy validated JSONs into UE5_SCAFFOLD/Content/Data/",
+        "Open playable_prototype/index.html to inspect exact reference behavior"
+      ],
+      "outputs": ["UE5_SCAFFOLD/Content/Data/*.json"],
+      "exit_gate": "All schemas pass Draft 2020-12 and Content/Data/ populated"
+    },
+    {
+      "phase_id": "P1_FOUNDATION",
+      "name": "UE5 Project, Save/Load, Age Gate 18+, Localization RU/EN",
+      "depends_on": ["P0_BOOTSTRAP"],
+      "tickets": ["CWO-101", "CWO-102", "CWO-103", "CWO-104", "CWO-105"],
+      "inputs": ["UE5_SCAFFOLD/CyberWorldOne.uproject", "UE5_SCAFFOLD/Source/CyberWorldOne/*"],
+      "actions": [
+        "Generate UE5 project files and compile CyberWorldOneEditor target",
+        "Wire UCWOAgeGateSubsystem (18+ local check, zero PII) and Reduced Veil toggle into startup UMG screen",
+        "Set Offline Memory Mode = ON by default",
+        "Import 10_Localization/string_table_sample.json into UE5 StringTable ST_CWO_CORE_VS",
+        "Wire UCWOSaveGame JSON checkpoint serialization"
+      ],
+      "outputs": ["Compiled CyberWorldOne binary", "WBP_AgeGate", "ST_CWO_CORE_VS"],
+      "exit_gate": "TC_SAFE_01, TC_SAFE_02, TC_CORE_07, TC_LOC_01 pass"
+    },
+    {
+      "phase_id": "P2_PERCEPTION_COMBAT",
+      "name": "Light/Morok, Solar Ray, Combat, Stealth & 2 Enemy Archetypes",
+      "depends_on": ["P1_FOUNDATION"],
+      "tickets": ["CWO-201", "CWO-202", "CWO-203", "CWO-204", "CWO-205", "CWO-301", "CWO-302", "CWO-303", "CWO-304", "CWO-305", "CWO-601"],
+      "inputs": ["06_Blockouts/*.svg", "06_Blockouts/vertical_slice_blockout.md", "01_GDD/GDD_CyberWorldOne.md"],
+      "actions": [
+        "Build greybox geometry for LOC_00_EXTRACTION_LAB (+LOC_00_MEMORY_ROOM), LOC_01_ICE_CIRCLE_PLAZA, LOC_02_CWO_BROADCAST_HUB matching exact UE5 cm metrics",
+        "Bind MPC_Perception material parameters to UCWOLightMorokComponent (ClarityIndex, Morok 25/50/75/90 thresholds)",
+        "Implement Solar Ray (Q, 5s/18m), Dawn Flash grenade, Relay Jammer, Mirror of Truth (E)",
+        "Implement ENM_SERVANT_DRONE and ENM_LIE_ENFORCER Behavior Trees + social stealth crowd zone"
+      ],
+      "outputs": ["3 greybox UE5 maps", "MPC_Perception", "BT_ServantDrone", "BT_LieEnforcer"],
+      "exit_gate": "TC_CORE_01..05, TC_CORE_08 pass"
+    },
+    {
+      "phase_id": "P3_HACK_DIALOGUE_BOSS",
+      "name": "3-Tier Hacking, JSON Dialogues, Lie Seals & 3-Phase Boss",
+      "depends_on": ["P2_PERCEPTION_COMBAT"],
+      "tickets": ["CWO-401", "CWO-402", "CWO-403", "CWO-404", "CWO-405", "CWO-306"],
+      "inputs": ["03_Quests_And_Dialogues/dialogues_database.json", "03_Quests_And_Dialogues/quests_database.json"],
+      "actions": [
+        "Bind UCWODialogueSubsystem to Content/Data/dialogues_database.json with 4 tactics (believe/doubt/expose/record_show) and triple-encoded Lie Seals",
+        "Implement Quick Bypass, Deep Trace (with lying progress bar + golden pulse cue), and Shadow Breach (FAKE/LIFE TAB toggle)",
+        "Build 3-phase BOSS_VS_HERALD_PRISM (laser fuses -> fake HP vs ceiling ring real HP + 2 holoclones -> live hack core vs combat finish)"
+      ],
+      "outputs": ["WBP_DialogueRunner", "WBP_HackingGraph", "BP_Boss_HeraldPrism"],
+      "exit_gate": "TC_CORE_06, TC_HACK_01..05 pass"
+    },
+    {
+      "phase_id": "P4_SHOW_NFT_POLISH_QA",
+      "name": "Show CWO Editor (50 CWO), Offline NFT Mock, Art/Audio & Packaging",
+      "depends_on": ["P3_HACK_DIALOGUE_BOSS"],
+      "tickets": ["CWO-501", "CWO-502", "CWO-503", "CWO-504", "CWO-602", "CWO-603", "CWO-604", "CWO-605", "CWO-606"],
+      "actions": [
+        "Build 3-slot WBP_CWO_EditBooth wired to UCWOShowSubsystem (exact formula + 50 CWO threshold gate)",
+        "Wire UCWONftMemoryBridge in FLocalMockExporter mode for NFT_VS_01_FIRST_RAY (skip button never blocks completion)",
+        "Apply gilded-frame unlit paper shader + Frame 2 safe Moon glyph replacement",
+        "Compose/import original IP-safe MUS_MOTIF_DAWN and 3-layer MetaSound adaptive mix",
+        "Profile RTX 3060 Ti 1440p >= 60 FPS and NVMe load <= 15s, run all 36 TC_* cases, package Win64 Shipping build"
+      ],
+      "outputs": ["Win64 Vertical Slice build", "QA report for 36 test cases", "NFT_VS_01_FIRST_RAY mock JSON export"],
+      "exit_gate": "0 S1/S2 bugs, 100% pass on TC_SAFE_*, TC_NFT_*, TC_CANON_*, 60 FPS, <= 15s load"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Исходный файл романа (не загружать в репозиторий)
+uploads/
+*.pdf
+
+# Архивы и временные сборки
+*.zip
+dist/
+out/
+build/
+coverage/
+
+# Кэши и окружения
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.cache/
+.env
+.env.*
+
+# Godot 4
+GODOT4_SCAFFOLD/.godot/
+GODOT4_SCAFFOLD/.import/
+GODOT4_SCAFFOLD/export/
+
+# Unreal Engine 5
+UE5_SCAFFOLD/Binaries/
+UE5_SCAFFOLD/DerivedDataCache/
+UE5_SCAFFOLD/Intermediate/
+UE5_SCAFFOLD/Saved/
+UE5_SCAFFOLD/*.sln
+UE5_SCAFFOLD/.vs/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/

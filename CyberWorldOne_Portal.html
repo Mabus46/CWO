@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CyberWorldOne — Проектный портал документации</title>
+<style>
+  :root {
+    --bg: #080c17;
+    --panel: #101729;
+    --panel-2: #161f36;
+    --border: #263354;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --gold: #ffb703;
+    --amber: #fb8500;
+    --cyan: #4cc9f0;
+    --violet: #9d4edd;
+    --red: #ff0054;
+    --green: #2ec4b6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: radial-gradient(circle at 80% 5%, rgba(255,183,3,0.10), transparent 38%),
+                radial-gradient(circle at 12% 18%, rgba(123,44,191,0.16), transparent 40%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 22px 60px; }
+  header {
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(16,23,41,0.96), rgba(29,19,48,0.90));
+    border-radius: 16px;
+    padding: 26px 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--violet), var(--cyan), var(--gold));
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #0b1222;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .badge.gold { color: var(--gold); border-color: rgba(255,183,3,0.45); background: rgba(255,183,3,0.08); }
+  .badge.cyan { color: var(--cyan); border-color: rgba(76,201,240,0.45); background: rgba(76,201,240,0.08); }
+  .badge.red  { color: #ff5c8a; border-color: rgba(255,0,84,0.45); background: rgba(255,0,84,0.08); }
+  .badge.green { color: var(--green); border-color: rgba(46,196,182,0.45); background: rgba(46,196,182,0.08); }
+  h1 { margin: 4px 0 6px; font-size: 32px; letter-spacing: -0.02em; }
+  h1 span { color: var(--gold); }
+  .subtitle { color: var(--muted); margin: 0; max-width: 820px; font-size: 14.5px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin-top: 20px;
+  }
+  .kpi {
+    background: rgba(11,18,34,0.8); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi .val { font-size: 22px; font-weight: 800; color: var(--gold); }
+  .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  nav.tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 18px;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  nav.tabs button {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 9px; font-weight: 600; font-size: 13px;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  nav.tabs button:hover { color: var(--text); border-color: var(--cyan); }
+  nav.tabs button.active {
+    background: linear-gradient(135deg, rgba(255,183,3,0.18), rgba(157,78,221,0.18));
+    color: var(--gold); border-color: var(--gold);
+  }
+  section.tab { display: none; }
+  section.tab.active { display: block; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 12px; font-size: 18px; color: var(--gold); }
+  .card h3 { margin: 14px 0 8px; font-size: 15px; color: var(--cyan); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+  th { color: var(--cyan); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; background: #0d1425; }
+  tr:hover td { background: rgba(76,201,240,0.04); }
+  .tag {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 4px; text-transform: uppercase;
+  }
+  .tag.canon { background: rgba(255,183,3,0.16); color: var(--gold); border: 1px solid rgba(255,183,3,0.35); }
+  .tag.tz_extension { background: rgba(76,201,240,0.14); color: var(--cyan); border: 1px solid rgba(76,201,240,0.35); }
+  .tag.proposal { background: rgba(157,78,221,0.18); color: #d8b4fe; border: 1px solid rgba(157,78,221,0.4); }
+  .tag.risk { background: rgba(255,0,84,0.16); color: #ff6b98; border: 1px solid rgba(255,0,84,0.4); }
+  .svg-box { background: #0a0e1a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; overflow-x: auto; }
+  .svg-box svg { width: 100%; height: auto; display: block; }
+  .sim-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .sim-panel { grid-template-columns: 1fr; } }
+  input[type=range] { width: 100%; accent-color: var(--gold); }
+  select, input[type=search] {
+    background: #0b1222; color: var(--text); border: 1px solid var(--border);
+    padding: 7px 10px; border-radius: 7px; font-size: 13px;
+  }
+  .meter {
+    height: 12px; border-radius: 999px; background: #0a0f1c; overflow: hidden; border: 1px solid var(--border);
+    margin: 6px 0 10px;
+  }
+  .meter > div { height: 100%; transition: width 0.2s ease, background 0.2s ease; }
+  .hud-preview {
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    background: #090e1a; position: relative; transition: all 0.25s ease;
+  }
+  .hud-preview.distorted {
+    border-color: var(--red);
+    box-shadow: inset 0 0 30px rgba(255,0,84,0.18), 2px 0 0 rgba(76,201,240,0.25), -2px 0 0 rgba(255,0,84,0.25);
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: #cbd5e1; }
+  .file-pill {
+    display: inline-block; font-family: ui-monospace, monospace; font-size: 11.5px;
+    background: #0c1324; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--cyan);
+  }
+  .check-ok { color: var(--green); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge-row">
+      <span class="badge gold">UE5 • Action-Adventure RPG</span>
+      <span class="badge red">18+ • Age Gate</span>
+      <span class="badge cyan">RU / EN • Offline-First NFT</span>
+      <span class="badge green">Draft 2020-12 Validated</span>
+    </div>
+    <h1>Cyber<span>World</span>One — Пакет разработки</h1>
+    <p class="subtitle">
+      Полный комплект предпродакшн-документации, JSON-схем, диалоговых деревьев, блокаутов Vertical Slice (30–45 мин),
+      пакета ассет-промптов, QA-матрицы и локализации RU/EN. Источник канона: <strong>CyberWorldOne.pdf (PDF стр. 1–10)</strong>.
+      Все расширения помечены <code>canon / tz_extension / proposal</code>.
+    </p>
+    <div class="kpis">
+      <div class="kpi"><div class="val">22</div><div class="lbl">Главы GDD (11,195 слов)</div></div>
+      <div class="kpi"><div class="val">15</div><div class="lbl">Квестов (8 MQ + 7 SQ)</div></div>
+      <div class="kpi"><div class="val">6</div><div class="lbl">JSON-деревьев диалогов</div></div>
+      <div class="kpi"><div class="val">31 / 200</div><div class="lbl">VS Тикетов / Story Points</div></div>
+      <div class="kpi"><div class="val">28</div><div class="lbl">Ассет-промптов (Safe)</div></div>
+      <div class="kpi"><div class="val">36</div><div class="lbl">Тест-кейсов QA</div></div>
+      <div class="kpi"><div class="val">33</div><div class="lbl">Файлов в пакете</div></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="overview">Обзор и Аудит канона</button>
+    <button data-tab="sim">Симулятор Свет/Морок и 50 CWO</button>
+    <button data-tab="blockouts">Blockout (3 SVG локации)</button>
+    <button data-tab="quests">Квесты и Диалоги</button>
+    <button data-tab="nft">NFT и Бэклог VS</button>
+    <button data-tab="assets">Ассет-промпты (28)</button>
+    <button data-tab="qa">QA и Локализация</button>
+  </nav>
+
+  <!-- TAB 1: OVERVIEW & CANON AUDIT -->
+  <section class="tab active" id="tab-overview">
+    <div class="card">
+      <h2>Главные находки аудита канона (PDF стр. 1–10 vs ТЗ)</h2>
+      <table>
+        <thead><tr><th>#</th><th>Элемент</th><th>В ТЗ</th><th>Фактически в CyberWorldOne.pdf (p.1–10)</th><th>Принятое решение</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Название 4-го континента</strong></td><td>NEW CONVENIENCE</td><td>На экране смартфона (PDF p.1 Frame 4) написано <strong>NEWCONTINENT</strong> над замком и <code>START</code></td><td><span class="tag canon">Канон</span> NEWCONTINENT; «удобство» — <span class="tag proposal">Proposal</span></td></tr>
+          <tr><td>2</td><td><strong>Клавиатура Континента 2</strong></td><td>«клавиатура/устройство»</td><td>Сетка 3×5: столбцы читаются вниз как <strong>FAKe / LiFe / ?</strong> + кнопка питания</td><td><span class="tag proposal">Proposal</span> Механика двухслойного взлома <code>Shadow Breach</code></td></tr>
+          <tr><td>3</td><td><strong>Скрытые слова в воде (C3)</strong></td><td>Не упомянуты</td><td>В воде под Деревом (PDF p.1 Frame 3): <strong>САМОПОЗНАНИЕ, чистота, достоинство, порядочность, совесть, честь</strong></td><td><span class="tag canon">Канон</span> Коллекционные 6 слов правды под «Солнечным лучом»</td></tr>
+          <tr><td>4</td><td><strong>Единица отсчёта антагонистов</strong></td><td>Не упомянута</td><td>PDF p.6: «До полной победы нам не хватает всего <strong>сто парсов</strong>»</td><td><span class="tag canon">Канон</span> Глобальный мета-счётчик <code>100 → 0</code> парсов</td></tr>
+          <tr><td>5</td><td><strong>Флаг на Луне (Frame 2)</strong></td><td>Запрет реальных политсил</td><td>На рисунке PDF p.1 изображён флаг, напоминающий флаг США</td><td><span class="tag risk">Комплаенс</span> Заменён на вымышленный знак «Тени» в игровых ассетах</td></tr>
+          <tr><td>6</td><td><strong>Граница PDF p.10 vs печ. p.10</strong></td><td>«страницы 1–10»</td><td>PDF p.10 = печатная стр. 9 (конец на рисунке солнечного круга); стр. 11+ содержат спойлеры</td><td><span class="tag canon">Канон</span> Строго PDF стр. 1–10; утечки с PDF стр. 11+ исключены (проверено QA-скриптом)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Карта всех файлов репозитория</h2>
+        <table>
+          <thead><tr><th>Артефакт</th><th>Файл</th><th>Статус</th></tr></thead>
+          <tbody>
+            <tr><td>GDD (22 главы)</td><td><span class="file-pill">01_GDD/GDD_CyberWorldOne.md</span></td><td class="check-ok">✓ Скомпилирован</td></tr>
+            <tr><td>Narrative Bible</td><td><span class="file-pill">02_Narrative_Bible/Narrative_Bible.md</span></td><td class="check-ok">✓ PDF p.1–10</td></tr>
+            <tr><td>Квесты / Диалоги</td><td><span class="file-pill">03_Quests_And_Dialogues/*.json</span></td><td class="check-ok">✓ Schema 2020-12</td></tr>
+            <tr><td>NFT-кристаллы</td><td><span class="file-pill">04_NFT_Memory_Crystals/*</span></td><td class="check-ok">✓ Non-P2W Pass</td></tr>
+            <tr><td>Шоу CWO-режим</td><td><span class="file-pill">05_Show_CWO_System/*</span></td><td class="check-ok">✓ Формула OK</td></tr>
+            <tr><td>Blockout VS</td><td><span class="file-pill">06_Blockouts/*.svg + .md</span></td><td class="check-ok">✓ 3 чертежа</td></tr>
+            <tr><td>VS Backlog</td><td><span class="file-pill">07_Vertical_Slice/*</span></td><td class="check-ok">✓ 31 тикет / 200 SP</td></tr>
+            <tr><td>Ассет-промпты</td><td><span class="file-pill">08_Asset_Prompts/*</span></td><td class="check-ok">✓ 28 Safe</td></tr>
+            <tr><td>QA Тест-план</td><td><span class="file-pill">09_QA_And_Acceptance/*</span></td><td class="check-ok">✓ 36 кейсов</td></tr>
+            <tr><td>Локализация</td><td><span class="file-pill">10_Localization/*</span></td><td class="check-ok">✓ 100% RU/EN</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Ключевые проверки и комплаенс</h2>
+        <ul>
+          <li><span class="check-ok">✓</span> <strong>JSON Schema Draft 2020-12:</strong> пройдены все базы + негативный тест на отказ от <code>attack_bonus</code> в NFT.</li>
+          <li><span class="check-ok">✓</span> <strong>Нулевой P2W:</strong> <code>Offline Memory Mode</code> включён по умолчанию; 100% игры проходимо без блокчейна.</li>
+          <li><span class="check-ok">✓</span> <strong>Возраст и IP:</strong> Age Gate 18+, оригинальный лейтмотив <code>MUS_MOTIF_DAWN</code> вместо нелицензированной песни, замена флага на Луне.</li>
+          <li><span class="check-ok">✓</span> <strong>Zero PII &amp; Kids Safety:</strong> <code>SQ_03_CHILDREN_OF_FUTURE</code> не создаёт NFT; в метаданных <code>contains_child_data: false</code>.</li>
+          <li><span class="check-ok">✓</span> <strong>Математика шоу и бэклога:</strong> <code>28 + 27 = 55 CWO (порог 50+)</code>, сумма тикетов <code>200 SP</code> — сошлось точно.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: INTERACTIVE SIMULATOR -->
+  <section class="tab" id="tab-sim">
+    <div class="sim-panel">
+      <div class="card">
+        <h2>Симулятор «Свет против Морока»</h2>
+        <label>Свет (Light): <strong id="lbl-light">62</strong>/100</label>
+        <input type="range" id="rng-light" min="0" max="100" value="62" />
+        <label>Морок (Veil): <strong id="lbl-morok">28</strong>/100</label>
+        <input type="range" id="rng-morok" min="0" max="100" value="28" />
+        <label><input type="checkbox" id="chk-safe" /> Режим доступности «Смягчённый морок»</label>
+        <div style="margin-top:16px" class="hud-preview" id="hud-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+            <strong id="hud-state" style="color:var(--gold)">СОСТОЯНИЕ: ЯСНОСТЬ</strong>
+            <span class="mono" id="hud-clarity">ClarityIndex = 38.2</span>
+          </div>
+          <div class="meter"><div id="bar-clarity" style="width:69%;background:var(--gold)"></div></div>
+          <div class="mono" id="hud-marker">Маркер HUD: [ИСТИНА] Путь к коллектору вышки открыт</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px" id="hud-desc">Чистый интерфейс, точные ориентиры, золотые контуры истины активны при ClarityIndex ≥ 40.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Симулятор монтажа «Шоу CyberWorldOne»</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:0">Старт Vertical Slice: <strong>28 CWO</strong>. Подберите директивы для 3 слотов выпуска <code>EP_VS_01_FIRST_LIGHT</code>:</p>
+        <div id="slot-controls" style="display:grid;gap:10px;"></div>
+        <div style="margin-top:14px;padding:14px;border-radius:10px;background:#0a0f1c;border:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span>Итог CWO: <strong id="cwo-total" style="font-size:22px;color:var(--gold)">55</strong>/100</span>
+            <span id="cwo-badge" class="badge green">ПОРОГ 50 CWO ОТКРЫТ</span>
+          </div>
+          <div class="mono" id="cwo-breakdown" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: BLOCKOUT SVGs -->
+  <section class="tab" id="tab-blockouts">
+    <div class="card">
+      <h2>Локация 1/3: LOC_00_EXTRACTION_LAB (+ LOC_00_MEMORY_ROOM)</h2>
+      <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1b2845" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb703"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff0054"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#0a0e1a"/>
+  <rect x="30" y="65" width="900" height="500" fill="url(#grid1)" stroke="#33415c" stroke-width="1.5"/>
+
+  <text x="30" y="34" fill="#ffb703" font-size="20" font-weight="700">LOC_00_EXTRACTION_LAB — Блок извлечения (44м × 28м, 1 клетка = 1м)</text>
+  <text x="30" y="54" fill="#94a3b8" font-size="12">Vertical Slice • Локация 1/3 • UE5 метрика: 1м = 100 uu • [КАНОН PDF p.9–10] + [ПРЕДЛОЖЕНИЕ]</text>
+
+  <!-- Memory room vignette (virtual overlay) -->
+  <rect x="55" y="100" width="220" height="220" rx="8" fill="#fff8e7" fill-opacity="0.10" stroke="#ffb703" stroke-width="2" stroke-dasharray="8 5"/>
+  <circle cx="165" cy="195" r="46" fill="#ffb703" fill-opacity="0.25" stroke="#ffb703" stroke-width="2"/>
+  <circle cx="165" cy="195" r="14" fill="#fb8500"/>
+  <text x="165" y="125" text-anchor="middle" fill="#ffb703" font-size="13" font-weight="700">A: LOC_00_MEMORY_ROOM</text>
+  <text x="165" y="143" text-anchor="middle" fill="#fef3c7" font-size="11">12×12м (виртуальный слой)</text>
+  <text x="165" y="264" text-anchor="middle" fill="#fef3c7" font-size="11">Белый лист, Солнце, Небо</text>
+  <text x="165" y="280" text-anchor="middle" fill="#ffb703" font-size="10">CLIP_VS_01_SOLAR_DRAWING</text>
+  <text x="165" y="298" text-anchor="middle" fill="#cbd5e1" font-size="10">Свет: +10 • Морок: −5</text>
+
+  <!-- Observation deck (North) -->
+  <rect x="330" y="95" width="320" height="120" fill="#141e35" stroke="#7b2cbf" stroke-width="2.5"/>
+  <text x="490" y="120" text-anchor="middle" fill="#c77dff" font-size="13" font-weight="700">C: АППАРАТНАЯ ГЕНЕРАЛА (Z = +1.8м)</text>
+  <text x="490" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11">14×8м • Полина Дэвис + техник без знаков</text>
+  <rect x="370" y="152" width="110" height="32" rx="4" fill="#243055" stroke="#4cc9f0"/>
+  <text x="425" y="172" text-anchor="middle" fill="#4cc9f0" font-size="10">Пульт «Тени»</text>
+  <rect x="520" y="152" width="90" height="32" rx="4" fill="#243055" stroke="#ffb703"/>
+  <text x="565" y="172" text-anchor="middle" fill="#ffb703" font-size="10">Улика / Лог</text>
+
+  <!-- Mirror glass wall -->
+  <line x1="350" y1="215" x2="630" y2="215" stroke="#4cc9f0" stroke-width="6"/>
+  <text x="490" y="232" text-anchor="middle" fill="#4cc9f0" font-size="10" font-weight="700">ПУЛЕНЕПРОБИВАЕМОЕ ЗЕРКАЛЬНОЕ СТЕКЛО (10м)</text>
+
+  <!-- Operating chamber -->
+  <rect x="330" y="215" width="320" height="190" fill="#111a2e" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="490" y="255" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">B: ОПЕРАЦИОННАЯ КАМЕРА (14×10м)</text>
+  <!-- Operating table -->
+  <rect x="445" y="280" width="90" height="44" rx="5" fill="#1e293b" stroke="#fb8500" stroke-width="2"/>
+  <text x="490" y="306" text-anchor="middle" fill="#ffb703" font-size="11" font-weight="700">МАКС (Старт)</text>
+  <circle cx="425" cy="302" r="9" fill="#4cc9f0" fill-opacity="0.3" stroke="#4cc9f0"/>
+  <text x="425" y="328" text-anchor="middle" fill="#94a3b8" font-size="9">Капельницы</text>
+  <rect x="598" y="352" width="44" height="22" fill="#0f172a" stroke="#ffb703" stroke-width="1.5"/>
+  <text x="620" y="367" text-anchor="middle" fill="#ffb703" font-size="9">Рама</text>
+
+  <!-- Quick Bypass door -->
+  <rect x="646" y="285" width="12" height="50" fill="#ff0054"/>
+  <text x="652" y="274" text-anchor="middle" fill="#ff4d6d" font-size="10" font-weight="700">QUICK BYPASS</text>
+
+  <!-- Corridor / Stealth zone -->
+  <rect x="652" y="195" width="245" height="295" fill="#101828" stroke="#64748b" stroke-width="2"/>
+  <text x="774" y="218" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">D: КОРИДОР ШЛЮЗА (22×10м)</text>
+  <!-- Cover pillars -->
+  <rect x="705" y="255" width="26" height="55" fill="#33415c" stroke="#94a3b8"/>
+  <rect x="795" y="320" width="26" height="55" fill="#33415c" stroke="#94a3b8"/>
+  <!-- Vent stealth bypass -->
+  <path d="M 652 385 L 680 385 L 680 458 L 835 458 L 835 425" fill="none" stroke="#4cc9f0" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="752" y="474" text-anchor="middle" fill="#4cc9f0" font-size="10">Вентиляция (стелс-обход, 0 тревоги)</text>
+
+  <!-- Enemy patrol -->
+  <circle cx="758" cy="278" r="12" fill="#ff0054"/>
+  <text x="758" y="282" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">E1</text>
+  <path d="M 758 292 L 758 408" stroke="#ff0054" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrR)" marker-start="url(#arrR)"/>
+  <text x="755" y="355" text-anchor="end" fill="#ff8fab" font-size="9">ENM_LIE_ENFORCER</text>
+
+  <!-- Exit elevator -->
+  <rect x="820" y="195" width="77" height="52" fill="#1e3a5f" stroke="#ffb703" stroke-width="2.5"/>
+  <text x="858" y="218" text-anchor="middle" fill="#ffb703" font-size="10" font-weight="700">ЛИФТ</text>
+  <text x="858" y="233" text-anchor="middle" fill="#fef3c7" font-size="9">→ LOC_01</text>
+
+  <!-- Sightline & player route -->
+  <path d="M 275 210 L 442 300" stroke="#ffb703" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <path d="M 535 302 L 642 310" stroke="#ffb703" stroke-width="2.2" marker-end="url(#arr)"/>
+  <path d="M 658 310 L 690 310 L 690 232 L 818 222" stroke="#ffb703" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="580" y="294" fill="#ffb703" font-size="9">Sightline → дверь</text>
+
+  <!-- Legend -->
+  <rect x="30" y="576" width="900" height="32" rx="4" fill="#111a2e" stroke="#33415c"/>
+  <circle cx="55" cy="592" r="6" fill="#ffb703"/>
+  <text x="68" y="596" fill="#cbd5e1" font-size="11">Основной маршрут / Свет</text>
+  <circle cx="245" cy="592" r="6" fill="#4cc9f0"/>
+  <text x="258" y="596" fill="#cbd5e1" font-size="11">Стелс / Вентиляция / Стекло</text>
+  <circle cx="455" cy="592" r="6" fill="#ff0054"/>
+  <text x="468" y="596" fill="#cbd5e1" font-size="11">Враг / Замок взлома</text>
+  <rect x="625" y="586" width="14" height="12" fill="#0f172a" stroke="#ffb703"/>
+  <text x="646" y="596" fill="#cbd5e1" font-size="11">Золочёная рама (Оазис ясности)</text>
+  <text x="915" y="596" text-anchor="end" fill="#64748b" font-size="11">N ↑</text>
+</svg>
+</div>
+    </div>
+    <div class="card">
+      <h2>Локация 2/3: LOC_01_ICE_CIRCLE_PLAZA</h2>
+      <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1b2845" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb703"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#0a0e1a"/>
+  <rect x="30" y="65" width="900" height="500" fill="url(#grid2)" stroke="#33415c" stroke-width="1.5"/>
+
+  <text x="30" y="34" fill="#ffb703" font-size="20" font-weight="700">LOC_01_ICE_CIRCLE_PLAZA — Периметр Ледяного круга (68м × 56м)</text>
+  <text x="30" y="54" fill="#94a3b8" font-size="12">Vertical Slice • Локация 2/3 • Социальный стелс + Lie Seals + Deep Trace • [ТЗ] + [ПРЕДЛОЖЕНИЕ]</text>
+
+  <!-- West Alley (Underground) -->
+  <rect x="60" y="100" width="185" height="390" fill="#141e35" stroke="#ffb703" stroke-width="2"/>
+  <text x="152" y="125" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">C: ПЕРЕУЛОК ПОДПОЛЬЯ</text>
+  <text x="152" y="142" text-anchor="middle" fill="#94a3b8" font-size="10">14×34м (Стелс-маршрут)</text>
+  <!-- Oasis frame -->
+  <rect x="85" y="175" width="135" height="44" rx="5" fill="#fb8500" fill-opacity="0.18" stroke="#ffb703" stroke-width="1.8"/>
+  <text x="152" y="195" text-anchor="middle" fill="#ffb703" font-size="10" font-weight="700">Оазис ясности (−2 Морок/с)</text>
+  <text x="152" y="210" text-anchor="middle" fill="#fef3c7" font-size="9">Золочёная рама #1</text>
+  <!-- Nina NPC -->
+  <circle cx="152" cy="290" r="14" fill="#4cc9f0"/>
+  <text x="152" y="294" text-anchor="middle" fill="#0a0e1a" font-size="9" font-weight="700">НИНА</text>
+  <text x="152" y="320" text-anchor="middle" fill="#4cc9f0" font-size="10">DLG_VS_INFORMANT_01</text>
+  <text x="152" y="335" text-anchor="middle" fill="#cbd5e1" font-size="9">Печать лжи: противоречие</text>
+  <!-- Evidence -->
+  <rect x="108" y="390" width="90" height="32" rx="4" fill="#0f172a" stroke="#ffb703"/>
+  <text x="153" y="410" text-anchor="middle" fill="#ffb703" font-size="9">EV_TOWER_PULSE_LOG</text>
+
+  <!-- Central Plaza (Social Stealth Crowd) -->
+  <rect x="275" y="205" width="350" height="260" rx="10" fill="#131d36" stroke="#64748b" stroke-width="2"/>
+  <text x="450" y="232" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">B: ЦЕНТРАЛЬНАЯ ПЛОЩАДЬ (26×22м)</text>
+  <text x="450" y="248" text-anchor="middle" fill="#94a3b8" font-size="10">Толпа: 20 NPC (Социальный стелс) • CWO Экран над площадью</text>
+
+  <!-- Drone scan cones -->
+  <circle cx="385" cy="310" r="56" fill="#7b2cbf" fill-opacity="0.22" stroke="#c77dff" stroke-dasharray="5 4"/>
+  <circle cx="385" cy="310" r="11" fill="#7b2cbf"/>
+  <text x="385" y="314" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">D1</text>
+  <circle cx="535" cy="365" r="56" fill="#7b2cbf" fill-opacity="0.22" stroke="#c77dff" stroke-dasharray="5 4"/>
+  <circle cx="535" cy="365" r="11" fill="#7b2cbf"/>
+  <text x="535" y="369" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">D2</text>
+  <text x="450" y="445" text-anchor="middle" fill="#c77dff" font-size="10">2× ENM_SERVANT_DRONE (скан 9м, +2 Морок/с)</text>
+
+  <!-- Fake markers -->
+  <polygon points="340,260 350,278 330,278" fill="#ff0054"/>
+  <text x="340" y="292" text-anchor="middle" fill="#ff8fab" font-size="9">Фейк #1</text>
+  <polygon points="565,250 575,268 555,268" fill="#ff0054"/>
+  <text x="565" y="282" text-anchor="middle" fill="#ff8fab" font-size="9">Фейк #2</text>
+  <polygon points="460,395 470,413 450,413" fill="#ff0054"/>
+  <text x="460" y="427" text-anchor="middle" fill="#ff8fab" font-size="9">Фейк #3</text>
+
+  <!-- Relay Tower & Collector (North-East) -->
+  <rect x="655" y="95" width="245" height="250" rx="8" fill="#1d1330" stroke="#ff0054" stroke-width="2.5"/>
+  <text x="777" y="122" text-anchor="middle" fill="#ff4d6d" font-size="13" font-weight="700">D: ВЫШКА СВЯЗИ «ТЕНИ»</text>
+  <circle cx="777" cy="200" r="38" fill="#7b2cbf" fill-opacity="0.35" stroke="#ff0054" stroke-width="2"/>
+  <text x="777" y="198" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ПИЛОН</text>
+  <text x="777" y="211" text-anchor="middle" fill="#c77dff" font-size="9">h = 28м</text>
+  <!-- Deep trace terminal -->
+  <rect x="695" y="268" width="165" height="36" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="777" y="290" text-anchor="middle" fill="#4cc9f0" font-size="10" font-weight="700">DEEP TRACE (Коллектор)</text>
+  <!-- Enforcer guard -->
+  <circle cx="705" cy="182" r="11" fill="#ff0054"/>
+  <text x="705" y="186" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">E2</text>
+
+  <!-- Exit tunnel -->
+  <rect x="705" y="385" width="195" height="72" rx="6" fill="#1e3a5f" stroke="#ffb703" stroke-width="2.5"/>
+  <text x="802" y="415" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">КАБЕЛЬ-ТОННЕЛЬ</text>
+  <text x="802" y="434" text-anchor="middle" fill="#fef3c7" font-size="10">→ LOC_02_CWO_BROADCAST_HUB</text>
+
+  <!-- Giant CWO Screen landmark -->
+  <rect x="330" y="100" width="240" height="58" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="450" y="126" text-anchor="middle" fill="#4cc9f0" font-size="16" font-weight="700">LIVE • CWO: 28 / 100</text>
+  <text x="450" y="145" text-anchor="middle" fill="#94a3b8" font-size="10">Главный визуальный ориентир (Sightline)</text>
+
+  <!-- South Entry -->
+  <rect x="355" y="490" width="190" height="52" rx="6" fill="#1e293b" stroke="#ffb703" stroke-width="2"/>
+  <text x="450" y="514" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">A: ВХОД ИЗ ЦИТАДЕЛИ</text>
+  <text x="450" y="530" text-anchor="middle" fill="#cbd5e1" font-size="10">Z = +2.2м (Обзор площади)</text>
+
+  <!-- Routes -->
+  <path d="M 355 516 L 195 516 L 195 490" stroke="#ffb703" stroke-width="2.2" marker-end="url(#arr2)"/>
+  <path d="M 245 160 L 652 160" stroke="#4cc9f0" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr2)"/>
+  <path d="M 450 490 L 450 468" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M 777 345 L 777 383" stroke="#ffb703" stroke-width="2.2" marker-end="url(#arr2)"/>
+
+  <!-- Legend -->
+  <rect x="30" y="576" width="900" height="32" rx="4" fill="#111a2e" stroke="#33415c"/>
+  <polygon points="55,585 62,598 48,598" fill="#ff0054"/>
+  <text x="70" y="596" fill="#cbd5e1" font-size="11">Ложный маркер «Тени»</text>
+  <circle cx="240" cy="592" r="6" fill="#7b2cbf"/>
+  <text x="253" y="596" fill="#cbd5e1" font-size="11">Дрон-сканер (Морок)</text>
+  <circle cx="415" cy="592" r="6" fill="#4cc9f0"/>
+  <text x="428" y="596" fill="#cbd5e1" font-size="11">NPC / Взлом / Стелс-канал</text>
+  <circle cx="620" cy="592" r="6" fill="#ffb703"/>
+  <text x="633" y="596" fill="#cbd5e1" font-size="11">Оазис правды / Основной путь</text>
+  <text x="915" y="596" text-anchor="end" fill="#64748b" font-size="11">N ↑</text>
+</svg>
+</div>
+    </div>
+    <div class="card">
+      <h2>Локация 3/3: LOC_02_CWO_BROADCAST_HUB (Студия + Арена босса)</h2>
+      <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <pattern id="checker" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#1c2333"/>
+      <rect x="14" width="14" height="14" fill="#0d1321"/>
+      <rect y="14" width="14" height="14" fill="#0d1321"/>
+      <rect x="14" y="14" width="14" height="14" fill="#1c2333"/>
+    </pattern>
+    <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb703"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#0a0e1a"/>
+  <rect x="30" y="65" width="900" height="500" fill="#0f1526" stroke="#33415c" stroke-width="1.5"/>
+
+  <text x="30" y="34" fill="#ffb703" font-size="20" font-weight="700">LOC_02_CWO_BROADCAST_HUB — Студия CWO-01 и арена босса (54м × 48м)</text>
+  <text x="30" y="54" fill="#94a3b8" font-size="12">Vertical Slice • Локация 3/3 • Shadow Breach FAKE/LIFE + BOSS_VS_HERALD_PRISM + Монтаж 50 CWO</text>
+
+  <!-- Zone A: Corridor -->
+  <rect x="55" y="210" width="225" height="215" rx="6" fill="#141e35" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="167" y="236" text-anchor="middle" fill="#4cc9f0" font-size="12" font-weight="700">A: КОРИДОР СИНХРОНИЗАЦИИ</text>
+  <text x="167" y="252" text-anchor="middle" fill="#94a3b8" font-size="10">28×8м • Вход из тоннеля</text>
+
+  <rect x="85" y="274" width="165" height="44" rx="4" fill="#1d1330" stroke="#c77dff" stroke-width="1.8"/>
+  <text x="167" y="293" text-anchor="middle" fill="#c77dff" font-size="10" font-weight="700">Диктор «Эфир-7» (Скрипт)</text>
+  <text x="167" y="308" text-anchor="middle" fill="#cbd5e1" font-size="9">DLG_VS_ANCHOR_01</text>
+
+  <rect x="85" y="342" width="165" height="58" rx="4" fill="#0a0e1a" stroke="#fb8500" stroke-width="2"/>
+  <text x="167" y="363" text-anchor="middle" fill="#ffb703" font-size="10" font-weight="700">SHADOW BREACH</text>
+  <text x="167" y="378" text-anchor="middle" fill="#fef3c7" font-size="9">Слои FAKE / LIFE (TAB)</text>
+  <text x="167" y="392" text-anchor="middle" fill="#94a3b8" font-size="8.5">−25% щит босса + CLIP_VS_05</text>
+
+  <!-- Zone B: Circular Boss Arena -->
+  <circle cx="515" cy="318" r="192" fill="url(#checker)" stroke="#ffb703" stroke-width="3"/>
+  <circle cx="515" cy="318" r="138" fill="none" stroke="#7b2cbf" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="515" y="156" text-anchor="middle" fill="#c77dff" font-size="10" font-weight="700">ПОТОЛОЧНОЕ КОЛЬЦО Z=+8.5м (ИСТИННЫЙ HP БОССА В ФАЗЕ 2!)</text>
+  <text x="515" y="176" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">B: КУПОЛЬНАЯ АРЕНА Ø 28м</text>
+
+  <!-- 4 Cover pillars -->
+  <rect x="405" y="218" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="593" y="218" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="405" y="388" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="593" y="388" width="32" height="32" fill="#33415c" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- 2 Fuses (Phase 1) -->
+  <rect x="348" y="303" width="26" height="30" rx="3" fill="#fb8500"/>
+  <text x="361" y="350" text-anchor="middle" fill="#ffb703" font-size="9">Фьюз W</text>
+  <rect x="656" y="303" width="26" height="30" rx="3" fill="#fb8500"/>
+  <text x="669" y="350" text-anchor="middle" fill="#ffb703" font-size="9">Фьюз E</text>
+
+  <!-- Boss & 2 Holoclones -->
+  <circle cx="515" cy="306" r="30" fill="#ff0054" fill-opacity="0.35" stroke="#ff0054" stroke-width="2.5"/>
+  <text x="515" y="303" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">ВЕСТНИК</text>
+  <text x="515" y="317" text-anchor="middle" fill="#ff8fab" font-size="9">ПРИЗМЫ</text>
+
+  <circle cx="435" cy="312" r="18" fill="none" stroke="#c77dff" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="435" y="315" text-anchor="middle" fill="#c77dff" font-size="8">Копия</text>
+  <circle cx="595" cy="312" r="18" fill="none" stroke="#c77dff" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="595" y="315" text-anchor="middle" fill="#c77dff" font-size="8">Копия</text>
+
+  <!-- Phase 3 Live Hack terminal -->
+  <rect x="462" y="422" width="106" height="34" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="2"/>
+  <text x="515" y="438" text-anchor="middle" fill="#4cc9f0" font-size="9" font-weight="700">ЯДРО ПРЯМОГО ЭФИРА</text>
+  <text x="515" y="450" text-anchor="middle" fill="#94a3b8" font-size="8">Фаза 3: Взлом (+10 Свет)</text>
+
+  <!-- Zone C: Control / Edit Booth -->
+  <rect x="742" y="190" width="170" height="255" rx="8" fill="#1b263b" stroke="#ffb703" stroke-width="2.5"/>
+  <text x="827" y="218" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">C: АППАРАТНАЯ</text>
+  <text x="827" y="234" text-anchor="middle" fill="#ffb703" font-size="12" font-weight="700">МОНТАЖА CWO</text>
+  <text x="827" y="252" text-anchor="middle" fill="#94a3b8" font-size="9.5">16×10м • Z = +3.0м</text>
+
+  <rect x="762" y="275" width="130" height="44" rx="4" fill="#0a0e1a" stroke="#4cc9f0" stroke-width="1.8"/>
+  <text x="827" y="294" text-anchor="middle" fill="#4cc9f0" font-size="10" font-weight="700">3-слотовый монтаж</text>
+  <text x="827" y="309" text-anchor="middle" fill="#cbd5e1" font-size="9">Порог 50 CWO</text>
+
+  <rect x="762" y="335" width="130" height="44" rx="4" fill="#0a0e1a" stroke="#ffb703" stroke-width="1.8"/>
+  <text x="827" y="354" text-anchor="middle" fill="#ffb703" font-size="10" font-weight="700">NFT_VS_01_FIRST_RAY</text>
+  <text x="827" y="369" text-anchor="middle" fill="#cbd5e1" font-size="9">Опциональный мок</text>
+
+  <text x="827" y="408" text-anchor="middle" fill="#fef3c7" font-size="10" font-weight="700">ФИНАЛ VERTICAL SLICE</text>
+  <text x="827" y="424" text-anchor="middle" fill="#94a3b8" font-size="9">Титр: «100 парсов»</text>
+
+  <!-- Transitions -->
+  <path d="M 280 318 L 322 318" stroke="#ffb703" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <path d="M 708 318 L 740 318" stroke="#ffb703" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <!-- Legend -->
+  <rect x="30" y="576" width="900" height="32" rx="4" fill="#111a2e" stroke="#33415c"/>
+  <rect x="48" y="586" width="14" height="12" fill="#33415c" stroke="#cbd5e1"/>
+  <text x="68" y="596" fill="#cbd5e1" font-size="11">Колонна-укрытие</text>
+  <rect x="195" y="586" width="14" height="12" fill="#fb8500"/>
+  <text x="215" y="596" fill="#cbd5e1" font-size="11">Предохранитель Фазы 1</text>
+  <circle cx="385" cy="592" r="6" fill="#ff0054"/>
+  <text x="398" y="596" fill="#cbd5e1" font-size="11">Босс (оригинал)</text>
+  <circle cx="520" cy="592" r="6" fill="none" stroke="#c77dff" stroke-width="2" stroke-dasharray="2 2"/>
+  <text x="533" y="596" fill="#cbd5e1" font-size="11">Иллюзия (срыв Лучом/Зеркалом)</text>
+  <text x="915" y="596" text-anchor="end" fill="#64748b" font-size="11">N ↑</text>
+</svg>
+</div>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUESTS & DIALOGUES -->
+  <section class="tab" id="tab-quests">
+    <div class="card">
+      <h2>База квестов (8 основных + 7 побочных)</h2>
+      <table id="tbl-quests">
+        <thead><tr><th>ID</th><th>Акт</th><th>Тип</th><th>Название (RU / EN)</th><th>VS?</th><th>Статус</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>JSON-деревья диалогов (6 веток с «Печатями лжи»)</h2>
+      <div id="dlg-list" class="grid-2"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: NFT & BACKLOG -->
+  <section class="tab" id="tab-nft">
+    <div class="card">
+      <h2>Примеры NFT-кристаллов памяти (Non-P2W, Offline/Mock)</h2>
+      <div id="nft-grid" class="grid-3"></div>
+    </div>
+    <div class="card">
+      <h2>Бэклог Vertical Slice (6 спринтов, 31 тикет, 200 SP)</h2>
+      <div style="margin-bottom:10px;display:flex;gap:10px;align-items:center;">
+        <label style="font-size:12px;color:var(--muted)">Фильтр эпика:</label>
+        <select id="sel-epic"><option value="ALL">Все эпики</option></select>
+      </div>
+      <table id="tbl-backlog">
+        <thead><tr><th>Тикет</th><th>Эпик</th><th>Спринт</th><th>P</th><th>SP</th><th>Задача</th><th>Владелец</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 6: ASSETS -->
+  <section class="tab" id="tab-assets">
+    <div class="card">
+      <h2>Пакет ассет-промптов (28 позиций, IP-safe negative prompt активен)</h2>
+      <div style="margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;">
+        <select id="sel-asset-cat">
+          <option value="ALL">Все категории</option>
+          <option value="environment">environment</option>
+          <option value="character">character</option>
+          <option value="enemy_boss">enemy_boss</option>
+          <option value="memory_frame">memory_frame</option>
+          <option value="prop_ui_vfx">prop_ui_vfx</option>
+          <option value="audio">audio</option>
+        </select>
+        <input type="search" id="inp-asset-q" placeholder="Поиск по ID или промпту..." style="min-width:240px;" />
+      </div>
+      <div id="asset-grid" class="grid-2"></div>
+    </div>
+  </section>
+
+  <!-- TAB 7: QA & LOCALIZATION -->
+  <section class="tab" id="tab-qa">
+    <div class="card">
+      <h2>QA Тест-кейсы (36 кейсов)</h2>
+      <div style="margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;">
+        <select id="sel-qa-suite"><option value="ALL">Все наборы</option></select>
+      </div>
+      <table id="tbl-qa">
+        <thead><tr><th>ID</th><th>Набор</th><th>P</th><th>Авто</th><th>Проверка</th><th>Ожидаемый результат</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Глоссарий RU ↔ EN (ключевые термины)</h2>
+      <table id="tbl-gloss">
+        <thead><tr><th>RU</th><th>EN</th><th>Статус</th><th>Примечание</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTS = [{"quest_id": "MQ_00_EXTRACTION", "type": "main", "act": 0, "title": {"ru": "Извлечение", "en": "Extraction"}, "summary": {"ru": "«Тень» вскрывает память пленённого Макса Горы. Переживите детское воспоминание о Солнце, Небе и Маме, верните контроль над восприятием и вырвитесь из стеклянной операционной.", "en": "Shadow breaches captive Max Gora's memory. Relive the childhood vision of Sun, Sky, and Mom, reclaim your perception, and break out of the glass operating theater."}, "location_ids": ["LOC_00_MEMORY_ROOM", "LOC_00_EXTRACTION_LAB"], "prerequisites": [], "canon_status": "canon", "canon_refs": ["PDF p.9", "PDF p.10", "TZ §5 Act 0"], "in_vertical_slice": true, "estimated_minutes": 12, "deadline_pars_sensitivity": false, "objectives": [{"obj_id": "MQ00_O1", "text": {"ru": "Пройти воспоминание: сложить слова воли и нарисовать солнечный круг", "en": "Relive the memory: form the words of will and draw the solar circle"}, "mechanic": "explore", "optional": false, "light_delta": 10, "morok_delta": -5, "cwo_clip_id": "CLIP_VS_01_SOLAR_DRAWING"}, {"obj_id": "MQ00_O2", "text": {"ru": "Очнуться за зеркальным стеклом и подавить сбой интерфейса «Тени»", "en": "Wake behind the mirrored glass and stabilize Shadow's UI spoofing"}, "mechanic": "collect_truth", "optional": false, "light_delta": 4, "morok_delta": 0, "cwo_clip_id": null}, {"obj_id": "MQ00_O3", "text": {"ru": "Взломать замок операционной (Quick Bypass)", "en": "Bypass the theater door lock (Quick Bypass)"}, "mechanic": "hack_quick", "optional": false, "light_delta": 3, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_02_EXTRACTION_ESCAPE"}, {"obj_id": "MQ00_O4", "text": {"ru": "Обойти или нелетально отключить патрульного оперативника", "en": "Bypass or non-lethally disable the patrolling enforcer"}, "mechanic": "stealth", "optional": true, "light_delta": 2, "morok_delta": 0, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "MQ00_CLEAN_BREAK", "label": {"ru": "Тихий прорыв без жертв", "en": "Clean non-lethal breach"}, "light_delta": 6, "morok_delta": -4, "cwo_delta": 5, "pars_delta": 0, "faction_deltas": {"underground": 10, "davis_unit": -5}, "sets_flags": ["escaped_lab_quietly", "awakened_sun_ray"], "nft_crystal_id": null}, {"outcome_id": "MQ00_LOUD_BREAK", "label": {"ru": "Жёсткий прорыв через тревогу", "en": "Loud breach under alarm"}, "light_delta": 0, "morok_delta": 8, "cwo_delta": 8, "pars_delta": -2, "faction_deltas": {"davis_unit": -15}, "sets_flags": ["lab_alarm_triggered", "awakened_sun_ray"], "nft_crystal_id": null}]}, {"quest_id": "MQ_01_ICE_CIRCLE", "type": "main", "act": 1, "title": {"ru": "Ледяной круг", "en": "The Ice Circle"}, "summary": {"ru": "Вырвавшись в сектор периметра Ледяного круга, отличите фальшивые маркеры от правды, встретьтесь со связной подполья Ниной «Искрой», отключите вышку и проведите первый выпуск шоу CyberWorldOne.", "en": "Out in the Ice Circle perimeter, separate fake markers from truth, meet underground contact Nina 'Spark', disable a relay tower, and air the first CyberWorldOne broadcast."}, "location_ids": ["LOC_01_CITADEL_ELEVATOR", "LOC_01_ICE_CIRCLE_PLAZA", "LOC_02_CWO_BROADCAST_HUB"], "prerequisites": ["MQ_00_EXTRACTION"], "canon_status": "tz_extension", "canon_refs": ["PDF p.7", "PDF p.8-9", "TZ §5 Act 1"], "in_vertical_slice": true, "estimated_minutes": 26, "deadline_pars_sensitivity": true, "objectives": [{"obj_id": "MQ01_O1", "text": {"ru": "Выявить 3 ложных маркера на площади с помощью «Солнечного луча»", "en": "Reveal 3 spoofed markers in the plaza using Solar Ray"}, "mechanic": "collect_truth", "optional": false, "light_delta": 5, "morok_delta": -3, "cwo_clip_id": null}, {"obj_id": "MQ01_O2", "text": {"ru": "Поговорить с Ниной «Искрой» и распознать «печать лжи»", "en": "Speak with Nina 'Spark' and identify her Seal of Lie"}, "mechanic": "dialogue_lie_seal", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY"}, {"obj_id": "MQ01_O3", "text": {"ru": "Выполнить глубокий взлом вышки связи (Deep Trace)", "en": "Perform a Deep Trace hack on the relay tower"}, "mechanic": "hack_deep", "optional": false, "light_delta": 5, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_04_TOWER_HACK"}, {"obj_id": "MQ01_O4", "text": {"ru": "Взломать терминал FAKE/LIFE в коридоре студии (Shadow Breach)", "en": "Breach the FAKE/LIFE terminal in the studio corridor (Shadow Breach)"}, "mechanic": "hack_shadow", "optional": true, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_05_FAKE_LIFE_PROOF"}, {"obj_id": "MQ01_O5", "text": {"ru": "Одолеть ИИ-цензора «Вестник Призмы»", "en": "Defeat the AI censor 'Herald of the Prism'"}, "mechanic": "boss", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_VS_06_HERALD_BROKEN"}, {"obj_id": "MQ01_O6", "text": {"ru": "Смонтировать и выпустить первый сегмент шоу CyberWorldOne", "en": "Edit and air the first CyberWorldOne show segment"}, "mechanic": "show_edit", "optional": false, "light_delta": 0, "morok_delta": 0, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "MQ01_TRUTH_SIGNAL", "label": {"ru": "Честный эфир с контекстом (CWO ≥ 50)", "en": "Honest contextual broadcast (CWO >= 50)"}, "light_delta": 10, "morok_delta": -6, "cwo_delta": 22, "pars_delta": 0, "faction_deltas": {"underground": 20, "viewers": 25}, "sets_flags": ["cwo_first_broadcast_truth", "threshold_50_reached"], "nft_crystal_id": "NFT_VS_01_FIRST_RAY"}, {"outcome_id": "MQ01_HYPE_SIGNAL", "label": {"ru": "Громкая сенсация ради охвата", "en": "Dramatized broadcast for reach"}, "light_delta": -4, "morok_delta": 10, "cwo_delta": 28, "pars_delta": -3, "faction_deltas": {"viewers": 15, "underground": -10}, "sets_flags": ["cwo_first_broadcast_hype"], "nft_crystal_id": "NFT_VS_01_FIRST_RAY"}, {"outcome_id": "MQ01_CENSORED_EXIT", "label": {"ru": "Осторожный сдержанный выпуск", "en": "Cautious trimmed broadcast"}, "light_delta": 2, "morok_delta": 4, "cwo_delta": 10, "pars_delta": -2, "faction_deltas": {"underground": 5, "viewers": -5}, "sets_flags": ["cwo_first_broadcast_safe"], "nft_crystal_id": "NFT_VS_01_FIRST_RAY"}]}, {"quest_id": "MQ_02_GREED", "type": "main", "act": 2, "title": {"ru": "Континент 1: GREED", "en": "Continent 1: GREED"}, "summary": {"ru": "Финансовый сектор золотого дождя, налоговых ловушек и культа долга. Найдите разбитую лодку правды, снимите «гирю» и вскройте реестр Казначея.", "en": "The financial sector of golden rain, debt traps, and the cult of greed. Find the broken boat of truth, shed the iron weight, and expose the Treasurer's ledger."}, "location_ids": ["LOC_C1_GREED"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "tz_extension", "canon_refs": ["PDF p.1 Frame 1", "TZ §5 Act 2"], "in_vertical_slice": false, "estimated_minutes": 240, "deadline_pars_sensitivity": true, "objectives": [{"obj_id": "MQ02_O1", "text": {"ru": "Отыскать «карту памяти» в разбитой лодке", "en": "Locate the Memory Card inside the broken boat"}, "mechanic": "explore", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_C1_BOAT_CARD"}, {"obj_id": "MQ02_O2", "text": {"ru": "Отключить налог на воздух через глубокий взлом биржи", "en": "Disable the air-tax system via a Deep Trace exchange hack"}, "mechanic": "hack_deep", "optional": false, "light_delta": 7, "morok_delta": 0, "cwo_clip_id": "CLIP_C1_AIR_TAX"}, {"obj_id": "MQ02_O3", "text": {"ru": "Победить ИИ-правителя «Казначей Золотой Гири»", "en": "Defeat the AI ruler 'Treasurer of the Iron Weight'"}, "mechanic": "boss", "optional": false, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_C1_BOSS"}], "outcomes": [{"outcome_id": "MQ02_ERASE_LEDGER", "label": {"ru": "Обнулить долговой реестр и открыть правду", "en": "Wipe the debt ledger and broadcast it"}, "light_delta": 12, "morok_delta": -5, "cwo_delta": 12, "pars_delta": 0, "faction_deltas": {"underground": 15, "orlov_fund": 10}, "sets_flags": ["c1_freed", "prophecy_frag_1"], "nft_crystal_id": "NFT_ART_C1_GREED"}, {"outcome_id": "MQ02_SEIZE_ASSETS", "label": {"ru": "Перехватить контроль над системой долга", "en": "Seize control of the debt system"}, "light_delta": -6, "morok_delta": 14, "cwo_delta": 15, "pars_delta": -5, "faction_deltas": {"viewers": 5, "underground": -12}, "sets_flags": ["c1_controlled", "prophecy_frag_1"], "nft_crystal_id": "NFT_ART_C1_GREED"}]}, {"quest_id": "MQ_03_MIND_HEART", "type": "main", "act": 2, "title": {"ru": "Континент 2: MIND/HEART", "en": "Continent 2: MIND/HEART"}, "summary": {"ru": "Переключайтесь между слоями FAKE и LIFE, защитите радужный мост от атак красного мегафона и узнайте, что скрывает столбец «?».", "en": "Shift between FAKE and LIFE layers, shield the rainbow bridge from the red megaphone's bombardment, and uncover the secret of the '?' column."}, "location_ids": ["LOC_C2_MIND_HEART"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "tz_extension", "canon_refs": ["PDF p.1 Frame 2", "TZ §5 Act 2"], "in_vertical_slice": false, "estimated_minutes": 240, "deadline_pars_sensitivity": true, "objectives": [{"obj_id": "MQ03_O1", "text": {"ru": "Активировать павильон-клавиатуру FAKE/LIFE/?", "en": "Activate the FAKE/LIFE/? keypad pavilion"}, "mechanic": "hack_shadow", "optional": false, "light_delta": 7, "morok_delta": 0, "cwo_clip_id": "CLIP_C2_KEYPAD"}, {"obj_id": "MQ03_O2", "text": {"ru": "Одолеть ИИ-правителя «Оратор FAKE/LIFE»", "en": "Defeat the AI ruler 'Orator of FAKE/LIFE'"}, "mechanic": "boss", "optional": false, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_C2_BOSS"}], "outcomes": [{"outcome_id": "MQ03_RESTORE_HEART", "label": {"ru": "Вернуть живой эмоциональный сигнал", "en": "Restore the live emotional signal"}, "light_delta": 14, "morok_delta": -6, "cwo_delta": 10, "pars_delta": 0, "faction_deltas": {"viewers": 20}, "sets_flags": ["c2_freed", "prophecy_frag_2"], "nft_crystal_id": "NFT_ART_C2_FAKE_LIFE"}, {"outcome_id": "MQ03_KEEP_FILTER", "label": {"ru": "Оставить эмоциональный фильтр", "en": "Keep the emotional damper active"}, "light_delta": -8, "morok_delta": 15, "cwo_delta": 4, "pars_delta": -5, "faction_deltas": {"viewers": -15}, "sets_flags": ["c2_filtered", "prophecy_frag_2"], "nft_crystal_id": "NFT_ART_C2_FAKE_LIFE"}]}, {"quest_id": "MQ_04_TREE", "type": "main", "act": 2, "title": {"ru": "Континент 3: TREE", "en": "Continent 3: TREE"}, "summary": {"ru": "Под покровом искусственного эко-купола раскройте 6 скрытых слов правды в воде и обесточьте молнию-«3», не погубив живое дерево.", "en": "Beneath the artificial eco-dome, uncover the 6 hidden truth words in the water and ground the lightning-'3' pylon without harming the living tree."}, "location_ids": ["LOC_C3_TREE"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "tz_extension", "canon_refs": ["PDF p.1 Frame 3", "TZ §5 Act 2"], "in_vertical_slice": false, "estimated_minutes": 250, "deadline_pars_sensitivity": true, "objectives": [{"obj_id": "MQ04_O1", "text": {"ru": "Раскрыть все 6 слов правды в воде: самопознание, чистота, достоинство, порядочность, совесть, честь", "en": "Reveal all 6 truth words in the water: self-knowledge, purity, dignity, integrity, conscience, honor"}, "mechanic": "collect_truth", "optional": false, "light_delta": 12, "morok_delta": -8, "cwo_clip_id": "CLIP_C3_SIX_WORDS"}, {"obj_id": "MQ04_O2", "text": {"ru": "Победить ИИ-правителя «Садовник Молнии»", "en": "Defeat the AI ruler 'Gardener of Lightning'"}, "mechanic": "boss", "optional": false, "light_delta": 8, "morok_delta": 0, "cwo_clip_id": "CLIP_C3_BOSS"}], "outcomes": [{"outcome_id": "MQ04_OPEN_DOME", "label": {"ru": "Открыть живой берег и транслировать 6 слов", "en": "Open the living shore and air the 6 words"}, "light_delta": 14, "morok_delta": -7, "cwo_delta": 14, "pars_delta": 0, "faction_deltas": {"underground": 15, "samantha_brood": 10}, "sets_flags": ["c3_freed", "prophecy_frag_3"], "nft_crystal_id": "NFT_ART_C3_WATER_TRUTH"}]}, {"quest_id": "MQ_05_NEWCONTINENT", "type": "main", "act": 2, "title": {"ru": "Континент 4: NEWCONTINENT", "en": "Continent 4: NEWCONTINENT"}, "summary": {"ru": "Монолит-смартфон NEWCONTINENT предлагает удобный замок вместо свободы. Преодолейте порог 50 CWO (или взломайте обходной канал), отклоните кнопку автопилота START и снимите замок.", "en": "The NEWCONTINENT monolith offers a convenient lock instead of freedom. Pass the 50 CWO gate (or hack the bypass), refuse the START autopilot trap, and unlock the sector."}, "location_ids": ["LOC_C4_NEWCONTINENT"], "prerequisites": ["MQ_02_GREED", "MQ_03_MIND_HEART", "MQ_04_TREE"], "canon_status": "proposal", "canon_refs": ["PDF p.1 Frame 4 (NEWCONTINENT & 50 CWO)", "TZ §5 Act 2 (New Convenience theme)"], "in_vertical_slice": false, "estimated_minutes": 240, "deadline_pars_sensitivity": true, "cwo_threshold": 50, "objectives": [{"obj_id": "MQ05_O1", "text": {"ru": "Пройти шлюз 50 CWO (либо выполнить обходной Shadow Breach)", "en": "Cross the 50 CWO gate (or complete the bypass Shadow Breach)"}, "mechanic": "show_edit", "optional": false, "light_delta": 5, "morok_delta": 0, "cwo_clip_id": null}, {"obj_id": "MQ05_O2", "text": {"ru": "Отключить 4 магистральные трубы «удобств» вручную", "en": "Manually rebalance the 4 convenience supply pipes"}, "mechanic": "hack_deep", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_C4_PIPES"}, {"obj_id": "MQ05_O3", "text": {"ru": "Одолеть ИИ-правителя «Куратор Замка» без нажатия START", "en": "Defeat 'Warden of the Lock' without pressing START"}, "mechanic": "boss", "optional": false, "light_delta": 10, "morok_delta": 0, "cwo_clip_id": "CLIP_C4_BOSS"}], "outcomes": [{"outcome_id": "MQ05_UNLOCK_ALL", "label": {"ru": "Взломать замок для всех жителей", "en": "Break the lock for everyone"}, "light_delta": 12, "morok_delta": -5, "cwo_delta": 15, "pars_delta": 0, "faction_deltas": {"viewers": 25}, "sets_flags": ["c4_unlocked", "prophecy_frag_4"], "nft_crystal_id": "NFT_ART_C4_NEWCONTINENT"}, {"outcome_id": "MQ05_START_TRAP", "label": {"ru": "Перезаписать START как иллюзорный выбор", "en": "Rewrite START as guided choice"}, "light_delta": -6, "morok_delta": 12, "cwo_delta": 6, "pars_delta": -6, "faction_deltas": {"viewers": -10}, "sets_flags": ["c4_compromised", "prophecy_frag_4"], "nft_crystal_id": "NFT_ART_C4_NEWCONTINENT"}]}, {"quest_id": "MQ_06_SUN_CITY", "type": "main", "act": 3, "title": {"ru": "Солнечный город", "en": "The Sunny City"}, "summary": {"ru": "Отыщите Святослава Андреевича Солнцева, прочтите подлинное пророчество на стене пирамиды и решите, как ответить Саманте перед началом парада планет.", "en": "Find Svyatoslav Solntsev, read the original prophecy on the pyramid wall, and decide how to face Samantha before the planetary parade."}, "location_ids": ["LOC_SUN_CITY", "LOC_SHADOW_CITADEL_CORE"], "prerequisites": ["MQ_05_NEWCONTINENT"], "canon_status": "tz_extension", "canon_refs": ["PDF p.5-6", "PDF p.8", "TZ §5 Act 3"], "in_vertical_slice": false, "estimated_minutes": 180, "deadline_pars_sensitivity": true, "objectives": [{"obj_id": "MQ06_O1", "text": {"ru": "Добраться до пирамиды пророчества и встретить Солнцева", "en": "Reach the Prophecy Pyramid and meet Solntsev"}, "mechanic": "explore", "optional": false, "light_delta": 10, "morok_delta": -10, "cwo_clip_id": "CLIP_ACT3_PROPHECY"}, {"obj_id": "MQ06_O2", "text": {"ru": "Пройти испытание «Пяти глаз» Саманты (переговоры или бой)", "en": "Clear Samantha's Five Eyes encounter (truce or combat)"}, "mechanic": "dialogue_lie_seal", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": "CLIP_ACT3_SAMANTHA"}], "outcomes": [{"outcome_id": "MQ06_SAMANTHA_TRUCE", "label": {"ru": "Временный союз с Самантой", "en": "Temporary truce with Samantha"}, "light_delta": 8, "morok_delta": 4, "cwo_delta": 10, "pars_delta": 0, "faction_deltas": {"samantha_brood": 40}, "sets_flags": ["samantha_allied", "prophecy_frag_5"], "nft_crystal_id": "NFT_MQ06_PROPHECY"}, {"outcome_id": "MQ06_SAMANTHA_DEFY", "label": {"ru": "Отказаться от сделки и разорвать её сеть", "en": "Refuse the pact and sever her relay"}, "light_delta": 12, "morok_delta": -2, "cwo_delta": 12, "pars_delta": -4, "faction_deltas": {"samantha_brood": -40, "underground": 15}, "sets_flags": ["samantha_opposed", "prophecy_frag_5"], "nft_crystal_id": "NFT_MQ06_PROPHECY"}]}, {"quest_id": "MQ_07_CWO_SHOW", "type": "main", "act": 4, "title": {"ru": "Шоу CyberWorldOne", "en": "The CyberWorldOne Show"}, "summary": {"ru": "Кульминация в день парада планет: сорвите голограмму Спасителя, сразитесь с Джо Блэком в четырёх фазах и выберите, какую правду увидит мир в финальной трансляции.", "en": "The planetary parade climax: tear down the Savior hologram, fight Joe Black across four phases, and choose what truth the world sees in the final broadcast."}, "location_ids": ["LOC_SHADOW_CITADEL_CORE"], "prerequisites": ["MQ_06_SUN_CITY"], "canon_status": "tz_extension", "canon_refs": ["PDF p.4", "PDF p.6-8", "TZ §5 Act 4"], "in_vertical_slice": false, "estimated_minutes": 110, "deadline_pars_sensitivity": true, "objectives": [{"obj_id": "MQ07_O1", "text": {"ru": "Отключить проекционные пушки голограммы Спасителя", "en": "Disable the Savior hologram projector cannons"}, "mechanic": "hack_shadow", "optional": false, "light_delta": 8, "morok_delta": -5, "cwo_clip_id": "CLIP_ACT4_CANNONS"}, {"obj_id": "MQ07_O2", "text": {"ru": "Сразить Джо Блэка (4 фазы)", "en": "Defeat Joe Black (4 phases)"}, "mechanic": "boss", "optional": false, "light_delta": 10, "morok_delta": 0, "cwo_clip_id": "CLIP_ACT4_JOE_BLACK"}, {"obj_id": "MQ07_O3", "text": {"ru": "Провести финальный монтаж глобального эфира", "en": "Complete the final global broadcast edit"}, "mechanic": "show_edit", "optional": false, "light_delta": 0, "morok_delta": 0, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "END_A_DAWN", "label": {"ru": "Рассвет / Золотой век (правда)", "en": "Dawn / Golden Age (truth)"}, "light_delta": 20, "morok_delta": -20, "cwo_delta": 20, "pars_delta": 100, "sets_flags": ["ending_dawn"], "nft_crystal_id": "NFT_FINALE_BROADCAST"}, {"outcome_id": "END_B_FREE_CHANNEL", "label": {"ru": "Свой эфир (открытая борьба)", "en": "Free Channel (ongoing awakening)"}, "light_delta": 8, "morok_delta": -5, "cwo_delta": 10, "pars_delta": 0, "sets_flags": ["ending_free_channel"], "nft_crystal_id": "NFT_FINALE_BROADCAST"}, {"outcome_id": "END_D_NEW_HOST", "label": {"ru": "Король нового шоу (морок)", "en": "Host of the New Show (veil)"}, "light_delta": -25, "morok_delta": 30, "cwo_delta": 25, "pars_delta": 0, "sets_flags": ["ending_new_host"], "nft_crystal_id": "NFT_FINALE_BROADCAST"}]}, {"quest_id": "SQ_01_MISSING_ORLOV", "type": "side", "act": 2, "title": {"ru": "Пропавший Орлов", "en": "The Missing Orlov"}, "summary": {"ru": "Найдите пропавшего главу корпорации «Русь» Петра Ивановича Орлова до конца месяца, пока его активы не перешли Повелителю.", "en": "Locate missing TNC 'Rus' chief Pyotr Ivanovich Orlov before month's end, before his assets transfer to the Lord."}, "location_ids": ["LOC_C1_GREED", "LOC_SHADOW_CITADEL_CORE"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "tz_extension", "canon_refs": ["PDF p.4", "TZ §9"], "in_vertical_slice": false, "estimated_minutes": 90, "deadline_pars_sensitivity": true, "objectives": [{"obj_id": "SQ01_O1", "text": {"ru": "Собрать 3 шифрованных отчёта «Руси»", "en": "Recover 3 encrypted 'Rus' audit shards"}, "mechanic": "collect_truth", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": null}, {"obj_id": "SQ01_O2", "text": {"ru": "Освободить Орлова из резервного бункера до конца месяца", "en": "Free Orlov from the backup bunker before the deadline"}, "mechanic": "hack_deep", "optional": false, "light_delta": 10, "morok_delta": -4, "cwo_clip_id": "CLIP_SQ01_ORLOV"}], "outcomes": [{"outcome_id": "SQ01_SAVED", "label": {"ru": "Орлов спасён и выступает свидетелем", "en": "Orlov rescued and testifies on air"}, "light_delta": 12, "morok_delta": -5, "cwo_delta": 12, "pars_delta": 10, "faction_deltas": {"orlov_fund": 50}, "sets_flags": ["orlov_saved"], "nft_crystal_id": null}]}, {"quest_id": "SQ_02_SERVANTS_OF_LORD", "type": "side", "act": 2, "title": {"ru": "Слуги повелителя", "en": "Servants of the Lord"}, "summary": {"ru": "Раскройте двойных агентов в обоих враждующих лагерях и покажите генералу Дэвис правду о ложном обещании вечной жизни.", "en": "Expose double agents across both rival camps and show General Davis proof that the promise of eternal life is a lie."}, "location_ids": ["LOC_C1_GREED", "LOC_C2_MIND_HEART"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "proposal", "canon_refs": ["PDF p.7-8", "TZ §9"], "in_vertical_slice": false, "estimated_minutes": 75, "deadline_pars_sensitivity": false, "objectives": [{"obj_id": "SQ02_O1", "text": {"ru": "Перехватить протокол совещания Главного слуги", "en": "Intercept the Chief Servant's meeting log"}, "mechanic": "stealth", "optional": false, "light_delta": 6, "morok_delta": 0, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "SQ02_DAVIS_PROOF", "label": {"ru": "Получено доказательство обмана для ветки Дэвис", "en": "Leverage secured for Davis persuasion branch"}, "light_delta": 8, "morok_delta": 0, "cwo_delta": 6, "pars_delta": 0, "faction_deltas": {"davis_unit": 25}, "sets_flags": ["has_eternal_life_lie_proof"], "nft_crystal_id": null}]}, {"quest_id": "SQ_03_CHILDREN_OF_FUTURE", "type": "side", "act": 2, "title": {"ru": "Дети будущего", "en": "Children of the Future"}, "summary": {"ru": "Сохраните анонимные капсулы правды (вымышленные архивные письма и рисунки без реальных персональных данных детей) для будущих поколений зрителей CWO.", "en": "Preserve fictional anonymous truth capsules (letters and drawings with zero real children's PII) for future generations of CWO viewers."}, "location_ids": ["LOC_C3_TREE", "LOC_C4_NEWCONTINENT"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "proposal", "canon_refs": ["PDF p.3", "TZ §9", "Compliance: zero children's PII"], "in_vertical_slice": false, "estimated_minutes": 60, "deadline_pars_sensitivity": false, "objectives": [{"obj_id": "SQ03_O1", "text": {"ru": "Активировать 3 вымышленные архивные капсулы света", "en": "Activate 3 fictional archival light capsules"}, "mechanic": "explore", "optional": false, "light_delta": 9, "morok_delta": -3, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "SQ03_ARCHIVE_SAVED", "label": {"ru": "Послание передано будущим поколениям (без NFT-привязки к детям)", "en": "Message preserved for future generations (no child-linked NFT)"}, "light_delta": 10, "morok_delta": -5, "cwo_delta": 8, "pars_delta": 0, "faction_deltas": {"viewers": 15}, "sets_flags": ["future_capsules_saved"], "nft_crystal_id": null}]}, {"quest_id": "SQ_04_PROPHECY_FRAGMENTS", "type": "side", "act": 1, "title": {"ru": "Фрагменты пророчества", "en": "Fragments of the Prophecy"}, "summary": {"ru": "Соберите и сопоставьте искажённые копии надписи со стены пирамиды Солнечного города, чтобы восстановить истинный текст.", "en": "Collect and compare distorted copies of the Sunny City pyramid inscription to restore the true wording."}, "location_ids": ["LOC_01_ICE_CIRCLE_PLAZA", "LOC_C1_GREED", "LOC_C2_MIND_HEART", "LOC_C3_TREE", "LOC_SUN_CITY"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "tz_extension", "canon_refs": ["PDF p.5-6", "TZ §9"], "in_vertical_slice": false, "estimated_minutes": 100, "deadline_pars_sensitivity": false, "objectives": [{"obj_id": "SQ04_O1", "text": {"ru": "Очистить от морока 5 фрагментов пророчества", "en": "Purge distortion from 5 prophecy fragments"}, "mechanic": "collect_truth", "optional": false, "light_delta": 10, "morok_delta": -5, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "SQ04_RESTORED", "label": {"ru": "Пророчество восстановлено полностью", "en": "Prophecy fully restored"}, "light_delta": 15, "morok_delta": -10, "cwo_delta": 10, "pars_delta": 5, "sets_flags": ["prophecy_complete"], "nft_crystal_id": null}]}, {"quest_id": "SQ_05_FIVE_EYES_SAMANTHA", "type": "side", "act": 2, "title": {"ru": "Пять глаз Саманты", "en": "Samantha's Five Eyes"}, "summary": {"ru": "Исследуйте 5 точек наблюдения серых, чтобы понять сомнение Саманты в договоре с Джо Блэком и открыть дипломатический путь.", "en": "Investigate 5 Gray observation nodes to understand Samantha's doubt about Joe Black's pact and unlock the diplomatic branch."}, "location_ids": ["LOC_C2_MIND_HEART", "LOC_C3_TREE"], "prerequisites": ["MQ_02_GREED"], "canon_status": "proposal", "canon_refs": ["PDF p.5-6", "TZ §6, §9"], "in_vertical_slice": false, "estimated_minutes": 80, "deadline_pars_sensitivity": false, "objectives": [{"obj_id": "SQ05_O1", "text": {"ru": "Разгадать 5 слоёв восприятия с помощью «Зеркала правды»", "en": "Decode 5 perception layers with the Mirror of Truth"}, "mechanic": "collect_truth", "optional": false, "light_delta": 8, "morok_delta": 2, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "SQ05_UNLOCK_TRUCE", "label": {"ru": "Открыт мирный диалог с Самантой", "en": "Samantha truce dialogue unlocked"}, "light_delta": 6, "morok_delta": 0, "cwo_delta": 5, "pars_delta": 0, "faction_deltas": {"samantha_brood": 20}, "sets_flags": ["five_eyes_mapped"], "nft_crystal_id": null}]}, {"quest_id": "SQ_06_SEALS_OF_LIE", "type": "side", "act": 1, "title": {"ru": "Печати лжи", "en": "Seals of Lie"}, "summary": {"ru": "Помогите подполью составить карту лживых передатчиков и научитесь различать все 4 типа «печатей лжи».", "en": "Help the underground map deceptive relays and master spotting all 4 types of Seals of Lie."}, "location_ids": ["LOC_01_ICE_CIRCLE_PLAZA", "LOC_C2_MIND_HEART"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "tz_extension", "canon_refs": ["TZ §8.3, §9"], "in_vertical_slice": false, "estimated_minutes": 65, "deadline_pars_sensitivity": false, "objectives": [{"obj_id": "SQ06_O1", "text": {"ru": "Разоблачить 12 «печатей лжи» в диалогах и узлах", "en": "Expose 12 Seals of Lie across dialogues and nodes"}, "mechanic": "dialogue_lie_seal", "optional": false, "light_delta": 10, "morok_delta": -5, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "SQ06_EXPERT", "label": {"ru": "Открыта пассивная подсветка аудио-двойников", "en": "Passive audio-echo seal detector unlocked"}, "light_delta": 8, "morok_delta": -4, "cwo_delta": 4, "pars_delta": 0, "sets_flags": ["lie_seal_master"], "nft_crystal_id": null}]}, {"quest_id": "SQ_07_CWO_COLLECTION", "type": "side", "act": 2, "title": {"ru": "Коллекция CWO", "en": "The CWO Collection"}, "summary": {"ru": "Отыщите все 4 «карты памяти» в золочёных рамах (рисунки-артефакты без боевых преимуществ и без обязательного блокчейна).", "en": "Discover all 4 gilded-frame Memory Cards (art artifacts granting zero combat bonuses and requiring zero blockchain)."}, "location_ids": ["LOC_C1_GREED", "LOC_C2_MIND_HEART", "LOC_C3_TREE", "LOC_C4_NEWCONTINENT"], "prerequisites": ["MQ_01_ICE_CIRCLE"], "canon_status": "proposal", "canon_refs": ["PDF p.1", "TZ §4.3, §9"], "in_vertical_slice": false, "estimated_minutes": 70, "deadline_pars_sensitivity": false, "objectives": [{"obj_id": "SQ07_O1", "text": {"ru": "Очистить и сохранить в дневник все 4 рамы памяти", "en": "Restore and archive all 4 gilded memory frames"}, "mechanic": "collect_truth", "optional": false, "light_delta": 10, "morok_delta": -10, "cwo_clip_id": null}], "outcomes": [{"outcome_id": "SQ07_GALLERY_COMPLETE", "label": {"ru": "Открыта выставка в убежище Макса", "en": "Memory Gallery unlocked in Max's safehouse"}, "light_delta": 8, "morok_delta": -8, "cwo_delta": 10, "pars_delta": 0, "faction_deltas": {"viewers": 15}, "sets_flags": ["all_4_cards_collected"], "nft_crystal_id": null}]}];
+const DIALOGUES = [{"dialogue_id": "DLG_ACT0_EXTRACT_01", "quest_id": "MQ_00_EXTRACTION", "location_id": "LOC_00_EXTRACTION_LAB", "canon_status": "canon", "content_note": "Адаптация PDF p.9-10. Перед релизом провести юр. очистку трёх фраз-обращений («Пусть всегда будет Солнце/Небо/Мама») и убедиться, что отсутствует защищённая мелодия.", "start_node": "n1", "nodes": {"n1": {"speaker_id": "CHAR_POLINA_DAVIS", "emotion": "commanding", "line": {"ru": "Повелитель. У нас сегодня удачный день. Макс сопротивлялся три года и сдался. «Тень» проникла в его подсознание. Сейчас он под наркозом.", "en": "My Lord. Today is a good day. Max resisted for three years and broke. Shadow has entered his subconscious. He is sedated now."}, "choices": [{"choice_id": "c1", "tactic": "neutral", "text": {"ru": "[Продолжить наблюдение воспоминания]", "en": "[Continue watching the memory feed]"}, "next_node": "n2", "effects": {"light_delta": 0, "morok_delta": 0}}]}, "n2": {"speaker_id": "CHAR_OFFICER_NO_INSIGNIA", "emotion": "clinical", "line": {"ru": "Синхронизация запущена. Поток извлечения данных идёт. Первое видео готово — вывожу на экран.", "en": "Synchronization active. Data extraction stream running. First video is ready — putting it on screen."}, "choices": [{"choice_id": "c2", "tactic": "neutral", "text": {"ru": "[Войти в детское воспоминание]", "en": "[Enter the childhood memory]"}, "next_node": "n3", "effects": {"light_delta": 5, "morok_delta": -3}}]}, "n3": {"speaker_id": "CHAR_MAX_GORA", "emotion": "defiant_warmth", "line": {"ru": "Пусть… всегда… будет… Солнце! — Тёплый оранжевый свет заливает веки, и белый лист возникает в пустоте.", "en": "May there… always… be… the Sun! — Warm orange light floods your eyelids, and a blank sheet of paper appears in the void."}, "choices": [{"choice_id": "c3_sun", "tactic": "record_show", "text": {"ru": "Нарисовать солнечный круг и запомнить тепло (клип CWO)", "en": "Draw the solar circle and keep the warmth (CWO clip)"}, "next_node": "n4", "effects": {"light_delta": 8, "morok_delta": -5, "cwo_clip_id": "CLIP_VS_01_SOLAR_DRAWING", "set_flags": ["childhood_light_anchored"]}}, {"choice_id": "c3_suppress", "tactic": "neutral", "text": {"ru": "Спрятать рисунок глубже от сканера «Тени»", "en": "Hide the drawing deeper from Shadow's scanner"}, "next_node": "n4", "effects": {"light_delta": 4, "morok_delta": 2, "set_flags": ["memory_masked"]}}]}, "n4": {"speaker_id": "CHAR_SHADOW_AI", "emotion": "synthetic_calm", "line": {"ru": "[СИСТЕМА]: Объект стабилен. Рекомендация — оставаться на столе. Снаружи холодно и опасно.", "en": "[SYSTEM]: Subject stable. Recommendation — remain on the table. Outside is cold and dangerous."}, "lie_seal": {"type": "audio_echo", "evidence_id": null, "reveal_light_min": 0, "hint": {"ru": "Задержка эха 110 мс: голос говорит через буфер «Тени», это не медпротокол.", "en": "110 ms echo delay: voice routes through Shadow's buffer, not a medical protocol."}}, "choices": [{"choice_id": "c4_expose", "tactic": "expose", "text": {"ru": "Разоблачить помеху и запустить Quick Bypass замка", "en": "Expose the interference and trigger Quick Bypass on the door"}, "next_node": null, "effects": {"light_delta": 6, "morok_delta": -4, "cwo_delta": 5, "cwo_clip_id": "CLIP_VS_02_EXTRACTION_ESCAPE", "set_flags": ["shadow_voice_spotted"]}}, {"choice_id": "c4_spoof", "tactic": "believe", "text": {"ru": "Довериться рекомендации [ПОДМЕНА ТЕНИ]", "en": "Trust the recommendation [SHADOW SPOOF]"}, "is_shadow_spoof": true, "next_node": "n4", "effects": {"light_delta": -2, "morok_delta": 8}}]}}}, {"dialogue_id": "DLG_VS_INFORMANT_01", "quest_id": "MQ_01_ICE_CIRCLE", "location_id": "LOC_01_ICE_CIRCLE_PLAZA", "canon_status": "proposal", "start_node": "n1", "nodes": {"n1": {"speaker_id": "CHAR_VS_INFORMANT", "emotion": "guarded", "line": {"ru": "Тише, Макс. Я Нина из подполья. Вышка за углом чистая — корпорация отключила её ещё вчера, иди прямо через площадь.", "en": "Easy, Max. I'm Nina from the underground. The relay tower around the corner is dead — the corp powered it down yesterday, just cut straight across the plaza."}, "lie_seal": {"type": "contradiction", "evidence_id": "EV_TOWER_PULSE_LOG", "reveal_light_min": 20, "hint": {"ru": "Противоречие: дроны продолжают синхронизироваться с вышкой — она активна и наводит морок.", "en": "Contradiction: drones are still syncing to the tower — it is live and broadcasting distortion."}}, "choices": [{"choice_id": "c1_believe", "tactic": "believe", "text": {"ru": "Поверить и пойти через открытую площадь", "en": "Trust her and cross the open plaza"}, "next_node": "n2_trap", "effects": {"light_delta": 0, "morok_delta": 8, "set_flags": ["nina_misled_max"]}}, {"choice_id": "c1_doubt", "tactic": "doubt", "text": {"ru": "Усомниться: «Откуда ты знаешь, что она выключена?»", "en": "Doubt: 'How do you know it's powered down?'"}, "next_node": "n2_reveal", "effects": {"light_delta": 2, "morok_delta": 0}}, {"choice_id": "c1_expose", "tactic": "expose", "text": {"ru": "Разоблачить печать лжи: «Дроны берут сигнал с неё прямо сейчас!»", "en": "Expose the Seal of Lie: 'Drones are pulling signal from it right now!'"}, "requires_light_min": 15, "next_node": "n2_confess", "effects": {"light_delta": 6, "morok_delta": -3, "cwo_delta": 5, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY", "set_flags": ["nina_truth_unlocked"]}}, {"choice_id": "c1_record", "tactic": "record_show", "text": {"ru": "Молча записать её слова и перехватить частоту для шоу", "en": "Silently record her claim and match the tower frequency for the show"}, "next_node": "n2_confess", "effects": {"light_delta": 4, "morok_delta": 2, "cwo_delta": 6, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY", "set_flags": ["nina_recorded_raw"]}}]}, "n2_trap": {"speaker_id": "CHAR_VS_INFORMANT", "emotion": "nervous", "line": {"ru": "Быстрее, быстрее… прости, я не хотела, они обещали не трогать моего брата, если ты зайдёшь под луч.", "en": "Hurry, hurry… I'm sorry, I didn't want to — they promised to spare my brother if you walked under the beam."}, "choices": [{"choice_id": "c2t_forgive", "tactic": "neutral", "text": {"ru": "Не сдаваться злости: «Покажи кабель обхода, вытащим обоих»", "en": "Hold off anger: 'Show me the bypass cable, we pull you both out'"}, "next_node": null, "effects": {"light_delta": 6, "morok_delta": -2, "set_flags": ["nina_allied"]}}]}, "n2_reveal": {"speaker_id": "CHAR_VS_INFORMANT", "emotion": "panicked", "line": {"ru": "Я… не проверяла сама! Послушай, если ты сейчас пройдёшь в переулок за мной — я покажу щиток вышки. Только выключи камеры.", "en": "I… didn't check it myself! Look, slip into the alley behind me and I'll point out the relay panel. Just kill the cameras."}, "lie_seal": {"type": "kinetic", "evidence_id": null, "reveal_light_min": 15, "hint": {"ru": "Микро-жест: взгляд дважды метнулся к крыше — она боится не тебя, а наблюдателя сверху.", "en": "Kinetic cue: eyes darted to the rooftop twice — she fears an observer above, not you."}}, "choices": [{"choice_id": "c2r_help", "tactic": "expose", "text": {"ru": "«На тебя давят сверху. Пойдём в тень, и я сохраню твоё лицо за кадром»", "en": "'Someone's watching from above. Step into the alley — I'll blur your face off-air'"}, "next_node": "n2_confess", "effects": {"light_delta": 7, "morok_delta": -3, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY", "set_flags": ["nina_allied", "promise_blur_nina"]}}]}, "n2_confess": {"speaker_id": "CHAR_VS_INFORMANT", "emotion": "relieved", "line": {"ru": "Чёрт… ты видишь сквозь них. Да, меня шантажируют. Вот ключ к коллектору под вышкой — там можно сделать глубокий взлом и перевернуть эфир студии CWO-01.", "en": "Damn… you actually see through them. Yes, they're coercing me. Here's the maintenance key below the tower — run a Deep Trace and hijack the CWO-01 studio feed."}, "choices": [{"choice_id": "c2c_end", "tactic": "neutral", "text": {"ru": "Забрать ключ и идти к вышке", "en": "Take the key and head to the tower"}, "next_node": null, "effects": {"light_delta": 3, "morok_delta": 0, "set_flags": ["has_tower_key", "nina_allied"]}}]}}}, {"dialogue_id": "DLG_VS_ANCHOR_01", "quest_id": "MQ_01_ICE_CIRCLE", "location_id": "LOC_02_CWO_BROADCAST_HUB", "canon_status": "proposal", "start_node": "n1", "nodes": {"n1": {"speaker_id": "CHAR_VS_ANCHOR", "emotion": "cheerful_hollow", "line": {"ru": "Добро пожаловать в эфир CyberWorldOne! Рейтинг спокойствия — девяносто девять процентов. Всё остальное — шум и переутомление.", "en": "Welcome to CyberWorldOne live! Serenity rating stands at ninety-nine percent. Everything else is just noise and fatigue."}, "lie_seal": {"type": "aura", "evidence_id": null, "reveal_light_min": 25, "hint": {"ru": "Фиолетовая рябь вокруг улыбки: диктор не живой человек, а голографический скрипт «Тени».", "en": "Violet shimmer around the smile: the anchor isn't human, it's a Shadow holographic script."}}, "choices": [{"choice_id": "c1_cut", "tactic": "expose", "text": {"ru": "Включить «Зеркало правды» и сорвать скрипт", "en": "Raise the Mirror of Truth and break the script"}, "next_node": null, "effects": {"light_delta": 5, "morok_delta": -2, "cwo_delta": 5, "set_flags": ["anchor_script_broken"]}}, {"choice_id": "c1_bypass", "tactic": "doubt", "text": {"ru": "Проверить щиток FAKE/LIFE в коридоре до боя", "en": "Check the FAKE/LIFE panel in the corridor first"}, "next_node": null, "effects": {"light_delta": 2, "morok_delta": 0, "set_flags": ["shadow_breach_hint"]}}]}}}, {"dialogue_id": "DLG_PROLOGUE_GOTHIC_01", "quest_id": "MQ_06_SUN_CITY", "location_id": "LOC_SHADOW_CITADEL_CORE", "canon_status": "canon", "content_note": "Архивное эхо пролога (PDF p.5-6). По требованию ТЗ §3 исключены вульгарные жесты; сохранена философская линия сомнения Саманты.", "start_node": "n1", "nodes": {"n1": {"speaker_id": "CHAR_SAMANTHA", "emotion": "telepathic_curious", "line": {"ru": "Люди верят в пророчество на стене пирамиды в Солнечном городе: «Бог засыпает и становится человеком на это время. В конце эпохи просыпается, вспоминает, кто он такой, пробуждает всех, и наступает Золотой век». А что, если это правда?", "en": "Humans believe the prophecy on the Sunny City pyramid wall: 'God falls asleep and becomes human for this time. At the end of the era He wakes, remembers who He is, awakens everyone, and the Golden Age begins.' What if it's true?"}, "choices": [{"choice_id": "c1", "tactic": "neutral", "text": {"ru": "[Слушать ответ Джо Блэка в записи]", "en": "[Listen to Joe Black's recorded reply]"}, "next_node": "n2", "effects": {"light_delta": 4, "morok_delta": 0}}]}, "n2": {"speaker_id": "CHAR_JOE_BLACK", "emotion": "velvet_menace", "line": {"ru": "Наш союз нерушим, моя многоглазая подруга. До полной победы нам не хватает всего сто парсов. Земля исчезнет, а мы вернёмся богами-спасителями на твою планету.", "en": "Our alliance is unbreakable, my many-eyed friend. We are only one hundred parses short of total victory. Earth will vanish, and we will return as savior-gods to your planet."}, "choices": [{"choice_id": "c2_save", "tactic": "record_show", "text": {"ru": "Сохранить архивную запись как главную улику для финала", "en": "Archive this recording as prime evidence for the finale"}, "next_node": null, "effects": {"light_delta": 8, "morok_delta": 0, "cwo_delta": 10, "set_flags": ["has_pact_recording"]}}]}}}, {"dialogue_id": "DLG_ACT3_DAVIS_01", "quest_id": "MQ_06_SUN_CITY", "location_id": "LOC_SHADOW_CITADEL_CORE", "canon_status": "proposal", "start_node": "n1", "nodes": {"n1": {"speaker_id": "CHAR_POLINA_DAVIS", "emotion": "iron_duty", "line": {"ru": "Ты всё ещё бегаешь за сказками Солнцева, Гора? Повелитель гарантировал порядок и вечную жизнь тем, кто удержит систему.", "en": "Still chasing Solntsev's fairy tales, Gora? The Lord guaranteed order and eternal life to those who hold the line."}, "lie_seal": {"type": "contradiction", "evidence_id": "EV_LORD_ETERNAL_LIE", "reveal_light_min": 40, "hint": {"ru": "Улика PDF p.8: Джо Блэк сам назвал правителей глупцами, которые никогда не получат бессмертия.", "en": "Evidence (PDF p.8): Joe Black privately mocked the rulers as fools who will never receive immortality."}}, "choices": [{"choice_id": "c1_persuade", "tactic": "expose", "text": {"ru": "Показать перехваченный монолог: «Он считает вас расходным материалом»", "en": "Play the intercepted monologue: 'He considers you disposable'"}, "requires_flag": "has_eternal_life_lie_proof", "next_node": "n2_turn", "effects": {"light_delta": 10, "morok_delta": -5, "cwo_delta": 6, "set_flags": ["davis_turned"]}}, {"choice_id": "c1_fight", "tactic": "doubt", "text": {"ru": "«Проверь собственный доступ к бункеру — кода на эвакуацию для вас нет»", "en": "'Check your own bunker clearance — there is no evacuation code for you'"}, "next_node": null, "effects": {"light_delta": 2, "morok_delta": 3}}]}, "n2_turn": {"speaker_id": "CHAR_POLINA_DAVIS", "emotion": "shaken", "line": {"ru": "…Это его голос. И тот же вставной глаз. Если проекционные пушки запустят сегодня, не уцелеет никто. Бери мой пропуск на верхний ярус студии.", "en": "…That's his voice. And that same prosthetic eye. If the projector cannons fire today, nobody survives. Take my pass to the upper studio tier."}, "choices": [{"choice_id": "c2_accept", "tactic": "neutral", "text": {"ru": "Принять пропуск и вывести её отряд из-под удара", "en": "Take the pass and pull her unit out of the blast zone"}, "next_node": null, "effects": {"light_delta": 8, "morok_delta": -4, "set_flags": ["citadel_vip_pass"]}}]}}}, {"dialogue_id": "DLG_ACT3_SAMANTHA_01", "quest_id": "MQ_06_SUN_CITY", "location_id": "LOC_SUN_CITY", "canon_status": "proposal", "start_node": "n1", "nodes": {"n1": {"speaker_id": "CHAR_SAMANTHA", "emotion": "polyphonic_calm", "line": {"ru": "Пять глаз видят пять исходов, Макс Гора. В четырёх — лёд и пепел. В пятом — твой эфир, который не должна была выдержать ни одна вышка.", "en": "Five eyes see five outcomes, Max Gora. In four — ice and ash. In the fifth — your broadcast, which no tower should have survived."}, "choices": [{"choice_id": "c1_truce", "tactic": "doubt", "text": {"ru": "«Ты сама усомнилась в пророчестве. Откажись от сделки с Блэком — и я покажу миру правду о вашем союзе»", "en": "'You doubted the prophecy yourself. Break with Black — and I'll broadcast the truth about your pact'"}, "requires_flag": "five_eyes_mapped", "requires_light_min": 55, "next_node": null, "effects": {"light_delta": 8, "morok_delta": 2, "cwo_delta": 10, "set_flags": ["samantha_truce_offered"]}}, {"choice_id": "c1_refuse", "tactic": "expose", "text": {"ru": "«Земля — не разменная монета. Закрываю все пять слоёв»", "en": "'Earth isn't a bargaining chip. I'm shutting down all five layers'"}, "next_node": null, "effects": {"light_delta": 10, "morok_delta": -3, "set_flags": ["samantha_fight_triggered"]}}]}}}];
+const NFTS = [{"schema_version": "1.0.0", "crystal_id": "NFT_VS_01_FIRST_RAY", "name": {"ru": "Кристалл памяти: Первый луч эфира", "en": "Memory Crystal: First Ray of Broadcast"}, "description": {"ru": "Архивная запись первого прямого выпуска шоу CyberWorldOne из студии CWO-01. Не даёт боевых бонусов и служит только дневником выбора.", "en": "Archival record of the first live CyberWorldOne broadcast from studio CWO-01. Grants zero combat bonuses and serves solely as a choice journal."}, "image": "local://assets/crystals/vs_first_ray.png", "network_mode": "mock_vs", "compliance": {"gameplay_bonus": false, "content_gating": false, "yield_promise": false, "contains_real_person_pii": false, "contains_child_data": false, "age_gate_verified": true, "kyc_aml_required_for_live_market": true}, "narrative_metadata": {"source_quest_id": "MQ_01_ICE_CIRCLE", "sector": "ICE_CIRCLE", "choice_code": "MQ01_TRUTH_SIGNAL", "in_game_day": 2, "timestamp_utc": "2026-12-16T10:00:00Z", "narrative_rarity": "beacon", "canon_status": "proposal"}, "attributes": [{"trait_type": "Sector", "value": "ICE_CIRCLE"}, {"trait_type": "Choice", "value": "Honest contextual broadcast"}, {"trait_type": "Narrative Rarity", "value": "beacon"}, {"trait_type": "Light Band", "value": "High (60-79)"}, {"trait_type": "Morok Band", "value": "Low (0-24)"}, {"trait_type": "CWO Band", "value": "50+ Unlocked"}, {"trait_type": "Edition Mode", "value": "Mock / Non-Transferable"}]}, {"schema_version": "1.0.0", "crystal_id": "NFT_ART_C1_GREED", "name": {"ru": "Карта памяти I: Золотая гиря (GREED)", "en": "Memory Card I: The Iron Weight (GREED)"}, "description": {"ru": "Стилизованная копия карты памяти из золочёной рамы Континента 1: золотой дождь, плачущее солнце, гиря на цепи и разбитая лодка.", "en": "Memory card replica from the gilded frame of Continent 1: golden rain, weeping sun, iron weight on a chain, and broken boat."}, "image": "local://assets/frames/frame_c1_greed_safe.png", "network_mode": "offline_local", "compliance": {"gameplay_bonus": false, "content_gating": false, "yield_promise": false, "contains_real_person_pii": false, "contains_child_data": false, "age_gate_verified": true, "kyc_aml_required_for_live_market": true}, "narrative_metadata": {"source_quest_id": "MQ_02_GREED", "sector": "C1_GREED", "choice_code": "MQ02_ERASE_LEDGER", "in_game_day": 8, "timestamp_utc": "2026-12-16T10:00:00Z", "narrative_rarity": "refraction", "canon_status": "canon"}, "attributes": [{"trait_type": "Sector", "value": "C1_GREED"}, {"trait_type": "Choice", "value": "Debt ledger wiped"}, {"trait_type": "Narrative Rarity", "value": "refraction"}, {"trait_type": "Light Band", "value": "High (60-79)"}, {"trait_type": "Edition Mode", "value": "Offline Local Journal"}]}, {"schema_version": "1.0.0", "crystal_id": "NFT_ART_C2_FAKE_LIFE", "name": {"ru": "Карта памяти II: FAKE / LIFE / ?", "en": "Memory Card II: FAKE / LIFE / ?"}, "description": {"ru": "Безопасная версия карты памяти Континента 2 (реальный флаг на Луне заменён нейтральной эмблемой «Тени»). Фиксирует выбор между удобной подделкой и живым сердцем.", "en": "Compliance-safe Continent 2 Memory Card (real-world flag on Moon replaced with neutral Shadow glyph). Records the choice between FAKE and LIFE."}, "image": "local://assets/frames/frame_c2_mind_heart_safe.png", "network_mode": "offline_local", "compliance": {"gameplay_bonus": false, "content_gating": false, "yield_promise": false, "contains_real_person_pii": false, "contains_child_data": false, "age_gate_verified": true, "kyc_aml_required_for_live_market": true}, "narrative_metadata": {"source_quest_id": "MQ_03_MIND_HEART", "sector": "C2_MIND_HEART", "choice_code": "MQ03_RESTORE_HEART", "in_game_day": 14, "timestamp_utc": "2026-12-16T10:00:00Z", "narrative_rarity": "refraction", "canon_status": "proposal"}, "attributes": [{"trait_type": "Sector", "value": "C2_MIND_HEART"}, {"trait_type": "Choice", "value": "Heart signal restored"}, {"trait_type": "Narrative Rarity", "value": "refraction"}, {"trait_type": "Edition Mode", "value": "Offline Local Journal"}]}, {"schema_version": "1.0.0", "crystal_id": "NFT_ART_C3_WATER_TRUTH", "name": {"ru": "Карта памяти III: Шесть слов в воде", "en": "Memory Card III: Six Words in the Water"}, "description": {"ru": "Хранит память о словах, раскрытых «Солнечным лучом» в водоёме под Деревом: самопознание, чистота, достоинство, порядочность, совесть, честь.", "en": "Preserves the words revealed by Solar Ray beneath the Tree: self-knowledge, purity, dignity, integrity, conscience, honor."}, "image": "local://assets/frames/frame_c3_tree_safe.png", "network_mode": "offline_local", "compliance": {"gameplay_bonus": false, "content_gating": false, "yield_promise": false, "contains_real_person_pii": false, "contains_child_data": false, "age_gate_verified": true, "kyc_aml_required_for_live_market": true}, "narrative_metadata": {"source_quest_id": "MQ_04_TREE", "sector": "C3_TREE", "choice_code": "MQ04_OPEN_DOME", "in_game_day": 19, "timestamp_utc": "2026-12-16T10:00:00Z", "narrative_rarity": "refraction", "canon_status": "canon"}, "attributes": [{"trait_type": "Sector", "value": "C3_TREE"}, {"trait_type": "Choice", "value": "Living shore opened"}, {"trait_type": "Narrative Rarity", "value": "refraction"}, {"trait_type": "Edition Mode", "value": "Offline Local Journal"}]}, {"schema_version": "1.0.0", "crystal_id": "NFT_ART_C4_NEWCONTINENT", "name": {"ru": "Карта памяти IV: Замок NEWCONTINENT", "en": "Memory Card IV: The NEWCONTINENT Lock"}, "description": {"ru": "Свидетельство снятия замка NEWCONTINENT после прохождения шлюза 50 CWO без нажатия кнопки ложного автопилота START.", "en": "Witness crystal marking the unlocking of NEWCONTINENT after clearing the 50 CWO gate without pressing the START autopilot trap."}, "image": "local://assets/frames/frame_c4_newcontinent_safe.png", "network_mode": "offline_local", "compliance": {"gameplay_bonus": false, "content_gating": false, "yield_promise": false, "contains_real_person_pii": false, "contains_child_data": false, "age_gate_verified": true, "kyc_aml_required_for_live_market": true}, "narrative_metadata": {"source_quest_id": "MQ_05_NEWCONTINENT", "sector": "C4_NEWCONTINENT", "choice_code": "MQ05_UNLOCK_ALL", "in_game_day": 24, "timestamp_utc": "2026-12-16T10:00:00Z", "narrative_rarity": "refraction", "canon_status": "proposal"}, "attributes": [{"trait_type": "Sector", "value": "C4_NEWCONTINENT"}, {"trait_type": "Choice", "value": "Lock broken manually"}, {"trait_type": "Narrative Rarity", "value": "refraction"}, {"trait_type": "CWO Band", "value": "50+ Unlocked"}, {"trait_type": "Edition Mode", "value": "Offline Local Journal"}]}];
+const SHOW_SLOTS = [{"slot_index": 1, "clip_id": "CLIP_VS_01_SOLAR_DRAWING", "edit_action": "SHOW_RAW", "base_impact": 6, "truth_weight": 1.0, "exposes_ally_identity": false}, {"slot_index": 2, "clip_id": "CLIP_VS_03_SPARK_TESTIMONY", "edit_action": "BLUR_IDENTITY", "base_impact": 7, "truth_weight": 0.95, "exposes_ally_identity": false}, {"slot_index": 3, "clip_id": "CLIP_VS_06_HERALD_BROKEN", "edit_action": "ADD_CONTEXT", "base_impact": 9, "truth_weight": 1.25, "exposes_ally_identity": false}];
+const BACKLOG = {"project": "CyberWorldOne", "milestone": "M1_VERTICAL_SLICE", "target_duration_minutes": {"min": 30, "median": 38, "max": 45}, "sprint_length_weeks": 2, "total_sprints": 6, "canon_status": "proposal", "epics": [{"id": "E1", "name": "Foundation & Compliance", "story_points": 26}, {"id": "E2", "name": "Light/Morok & Perception", "story_points": 34}, {"id": "E3", "name": "Stealth, Combat & Boss", "story_points": 44}, {"id": "E4", "name": "Hacking & Dialogues", "story_points": 31}, {"id": "E5", "name": "Show CWO & NFT Mock", "story_points": 26}, {"id": "E6", "name": "Environments, Art, Audio & QA", "story_points": 39}], "tickets": [{"id": "CWO-101", "epic": "E1", "sprint": 1, "priority": "P0", "sp": 5, "owner": "Tech Lead", "title": "UE5.4+ проект, World Partition, CI/CD, базовый Save/Load JSON", "dependencies": [], "dod": "Билд собирается автоматически; сохранение/загрузка восстанавливает Light, Morok, CWO, квесты и флаги без потерь."}, {"id": "CWO-102", "epic": "E1", "sprint": 1, "priority": "P0", "sp": 5, "owner": "UI Engineer", "title": "Age Gate 18+, контент-предупреждения и переключатель Offline Memory Mode", "dependencies": ["CWO-101"], "dod": "Экран 18+ блокирует вход при возрасте < 18, не отправляет PII в сеть; Offline Memory Mode включён по умолчанию."}, {"id": "CWO-103", "epic": "E1", "sprint": 1, "priority": "P0", "sp": 5, "owner": "Tech Lead", "title": "Пайплайн локализации RU/EN (UE5 StringTables + импорт JSON)", "dependencies": ["CWO-101"], "dod": "100% UI-строк и диалогов VS переключаются между RU и EN без обрезки и тофу-символов."}, {"id": "CWO-104", "epic": "E1", "sprint": 2, "priority": "P1", "sp": 6, "owner": "UX Engineer", "title": "Настройки доступности: «Смягчённый морок», дальтонизм, размер субтитров 100–160%", "dependencies": ["CWO-102"], "dod": "При включении «Смягчённого морока» вспышки и RGB-глитчи снижены согласно WCAG/Photosensitivity safety."}, {"id": "CWO-105", "epic": "E1", "sprint": 2, "priority": "P2", "sp": 5, "owner": "Backend Dev", "title": "Локальная обезличенная телеметрия (опт-ин JSON лог событий VS)", "dependencies": ["CWO-101"], "dod": "События не содержат IP, имён, email или аппаратных ID; сохраняются только с согласия."}, {"id": "CWO-201", "epic": "E2", "sprint": 1, "priority": "P0", "sp": 8, "owner": "Gameplay Eng", "title": "UCWOLightMorokComponent: независимые шкалы Light/Morok и ClarityIndex", "dependencies": ["CWO-101"], "dod": "Формула ClarityIndex = clamp(L - 0.85*M + bonus, -100, 100) обновляется в реальном времени; юнит-тесты проходят."}, {"id": "CWO-202", "epic": "E2", "sprint": 2, "priority": "P0", "sp": 8, "owner": "Tech Artist", "title": "Пост-процесс состояния восприятия (Ясность / Дымка / Искажение / Глубокий морок)", "dependencies": ["CWO-201", "CWO-104"], "dod": "Плавный переход между 4 порогами; соблюдение флага «Смягчённый морок»."}, {"id": "CWO-203", "epic": "E2", "sprint": 2, "priority": "P0", "sp": 6, "owner": "Gameplay Eng", "title": "Система ненадёжных маркеров и «глич-подделок» журнала", "dependencies": ["CWO-201"], "dod": "При M >= 50 до 25% второстепенных маркеров подменяются; «Солнечный луч» возвращает истинные."}, {"id": "CWO-204", "epic": "E2", "sprint": 3, "priority": "P0", "sp": 7, "owner": "Gameplay Eng", "title": "Способность «Солнечный луч» (5 с / 18 м, срыв фантомов и раскрытие улик)", "dependencies": ["CWO-201", "CWO-202"], "dod": "Подсвечивает кабели, печати лжи, скрытые надписи и растворяет иллюзорных двойников босса."}, {"id": "CWO-205", "epic": "E2", "sprint": 4, "priority": "P1", "sp": 5, "owner": "Gameplay Eng", "title": "Состояние Перехвата (M >= 90): QTE стабилизации и откат +pars_lost", "dependencies": ["CWO-201"], "dod": "Успех QTE сбрасывает M до 65; провал возвращает на чекпоинт и снижает pars_remaining на 2."}, {"id": "CWO-301", "epic": "E3", "sprint": 1, "priority": "P0", "sp": 8, "owner": "Combat Eng", "title": "GAS-контроллер Макса (3-е лицо): движение, комбо 1-2-3, уклонение, пари", "dependencies": ["CWO-101"], "dod": "Фрейм-данные соответствуют таблице GDD гл. 14; поддержка KB/M и геймпада."}, {"id": "CWO-302", "epic": "E3", "sprint": 2, "priority": "P0", "sp": 6, "owner": "AI Engineer", "title": "Архетип врага ENM_SERVANT_DRONE (патруль, скан +Морок, помехи, взлом)", "dependencies": ["CWO-201", "CWO-301"], "dod": "Дрон реагирует на Глушитель, перенаправляется ложным маркером и ослепляется световой гранатой."}, {"id": "CWO-303", "epic": "E3", "sprint": 3, "priority": "P0", "sp": 7, "owner": "AI Engineer", "title": "Архетип врага ENM_LIE_ENFORCER (дубинка, щит, стелс-снятие маяка)", "dependencies": ["CWO-301"], "dod": "Нелетальное устранение из стелса даёт +2 Свет / 0 Морок; летальное даёт +12 Морок."}, {"id": "CWO-304", "epic": "E3", "sprint": 3, "priority": "P0", "sp": 6, "owner": "Combat Eng", "title": "Гаджеты VS: Световая граната, Глушитель вышек, «Зеркало правды»", "dependencies": ["CWO-302", "CWO-303"], "dod": "Все 3 гаджета работают в бою и на арене босса; перезарядки и VFX читаемы."}, {"id": "CWO-305", "epic": "E3", "sprint": 4, "priority": "P0", "sp": 5, "owner": "Gameplay Eng", "title": "Социальный стелс (растворение в толпе на LOC_01_ICE_CIRCLE_PLAZA)", "dependencies": ["CWO-302"], "dod": "В зоне толпы при выключенном Луче подозрение падает до 0."}, {"id": "CWO-306", "epic": "E3", "sprint": 4, "priority": "P0", "sp": 12, "owner": "Combat Eng", "title": "Босс BOSS_VS_HERALD_PRISM (3 фазы: лазеры, ложный HP/двойники, взлом в бою)", "dependencies": ["CWO-204", "CWO-304", "CWO-404"], "dod": "Возможны 2 концовки боя (силовое разрушение vs рискованный взлом прямого эфира)."}, {"id": "CWO-401", "epic": "E4", "sprint": 2, "priority": "P0", "sp": 6, "owner": "Narrative Eng", "title": "JSON-парсер диалогов dialogues_database.json (условия, флаги, клипы CWO)", "dependencies": ["CWO-103", "CWO-201"], "dod": "Ветвления читаются из валидированного JSON; zero hardcoded текстов."}, {"id": "CWO-402", "epic": "E4", "sprint": 3, "priority": "P0", "sp": 7, "owner": "Narrative Eng", "title": "Система 4 типов «Печатей лжи» (кинетика, улика, аура, аудио-двойник)", "dependencies": ["CWO-401", "CWO-204"], "dod": "Доступны 4 действия: Поверить / Усомниться / Разоблачить / Записать в шоу."}, {"id": "CWO-403", "epic": "E4", "sprint": 2, "priority": "P0", "sp": 5, "owner": "UI Engineer", "title": "Взлом Quick Bypass (ритм-ключ 3 частот)", "dependencies": ["CWO-101"], "dod": "Абстрактный вымышленный интерфейс; срабатывает за 8–12 с; открывает дверь камеры в LOC_00."}, {"id": "CWO-404", "epic": "E4", "sprint": 3, "priority": "P0", "sp": 7, "owner": "UI Engineer", "title": "Взлом Deep Trace + контратака «Тени» (ложный прогресс-бар)", "dependencies": ["CWO-403", "CWO-201"], "dod": "Ложный бар показывает 85% при истинных ~45%; золотой пульс и звук выдают правду."}, {"id": "CWO-405", "epic": "E4", "sprint": 4, "priority": "P1", "sp": 6, "owner": "UI Engineer", "title": "Взлом Shadow Breach (двухслойный граф FAKE / LIFE по клавише TAB)", "dependencies": ["CWO-404"], "dod": "Успех ослабляет щит BOSS_VS_HERALD_PRISM и даёт секретный клип CLIP_VS_05_FAKE_LIFE_PROOF."}, {"id": "CWO-501", "epic": "E5", "sprint": 3, "priority": "P0", "sp": 8, "owner": "UI Engineer", "title": "Монтажная комната CWO (3 слота клипов + 5 действий монтажа)", "dependencies": ["CWO-401"], "dod": "Игрок выбирает 3 из 6 собранных клипов; режимы SHOW_RAW, ADD_CONTEXT, BLUR_IDENTITY, CUT, DRAMATIZE меняют результат."}, {"id": "CWO-502", "epic": "E5", "sprint": 4, "priority": "P0", "sp": 6, "owner": "Gameplay Eng", "title": "Расчёт CWO_Score и порог 50 CWO + детерминированный симулятор аудитории", "dependencies": ["CWO-501"], "dod": "Комментарии берутся из отмодерированного пула; порог 50 CWO открывает сообщение «Будущих поколений»."}, {"id": "CWO-503", "epic": "E5", "sprint": 4, "priority": "P1", "sp": 5, "owner": "Safety Lead", "title": "Стоп-фильтр контента и аудит формулировок шоу/NFT", "dependencies": ["CWO-502"], "dod": "Автотест блокирует слова инвестиционного обещания, реальные бренды и мед-дезинформацию."}, {"id": "CWO-504", "epic": "E5", "sprint": 5, "priority": "P0", "sp": 7, "owner": "Tech Lead", "title": "FLocalMockExporter для NFT_VS_01_FIRST_RAY (полная опциональность)", "dependencies": ["CWO-502", "CWO-102"], "dod": "Выходной JSON валиден по nft_crystal_schema.json; пропуск экспорта не блокирует завершение VS."}, {"id": "CWO-601", "epic": "E6", "sprint": 1, "priority": "P0", "sp": 8, "owner": "Level Designer", "title": "Greybox/blockout 3 локаций VS по SVG-спецификациям (LOC_00, LOC_01, LOC_02)", "dependencies": ["CWO-101"], "dod": "Проходимость 30–45 мин, метрика соответствия UE5 cm, линии обзора проверены."}, {"id": "CWO-602", "epic": "E6", "sprint": 3, "priority": "P0", "sp": 8, "owner": "Env Artist", "title": "Арт-пасс Lighting/Materials + золочёная рама «карта памяти»", "dependencies": ["CWO-601"], "dod": "Чёткий цветовой контраст Тень (#0A0E1A/#7B2CBF) vs Свет (#FFB703); 0 реальных брендов и флагов."}, {"id": "CWO-603", "epic": "E6", "sprint": 4, "priority": "P0", "sp": 6, "owner": "Audio Lead", "title": "Оригинальный лейтмотив MUS_MOTIF_DAWN + MetaSounds 3-слойный адаптив", "dependencies": ["CWO-201"], "dod": "Аудит подтверждает отсутствие плагиата защищённой песни; плавный кроссфейд Свет/Нейтраль/Морок."}, {"id": "CWO-604", "epic": "E6", "sprint": 4, "priority": "P1", "sp": 5, "owner": "Audio Lead", "title": "Озвучка VS (RU приоритет, EN пилот/сабы) + FX «Тени»", "dependencies": ["CWO-401"], "dod": "Все реплики ключевых сцен звучат без клиппинга; задержка эха различает «печать лжи»."}, {"id": "CWO-605", "epic": "E6", "sprint": 5, "priority": "P0", "sp": 6, "owner": "QA Lead", "title": "Прогон всех тест-кейсов TC_* (функционал, канон, комплаенс, локализация)", "dependencies": ["CWO-306", "CWO-504", "CWO-602", "CWO-603"], "dod": "0 багов S1/S2; 100% pass по TC_SAFE_*, TC_NFT_*, TC_CANON_*."}, {"id": "CWO-606", "epic": "E6", "sprint": 6, "priority": "P0", "sp": 6, "owner": "Tech Lead", "title": "Оптимизация 60 FPS PC middle-high, время загрузки <= 12 с, внешний плейтест (15+ чел.)", "dependencies": ["CWO-605"], "dod": "Профиль RTX 3060 Ti 1440p >= 60 FPS; загрузка <= 15 с; >= 80% положительной читаемости UI."}]};
+const ASSETS = [{"asset_id": "AST_ENV_GOTHIC_HALL", "category": "environment", "canon_status": "canon", "canon_ref": "PDF p.5", "aspect": "16:9", "prompt": "Massive subterranean gothic bunker chamber, dark sinister luxury, checkerboard black-and-white marble floor, tall stained glass windows casting colored beams across stone, painted high vaults, carved fireplace portals, mosaics, one oversized crimson armchair opposite a sleek black leather armchair, round table with jeweled golden wine goblets, cool slate shadows with violet rim lights, Unreal Engine 5 Lumen architectural concept art, no characters."}, {"asset_id": "AST_ENV_CITADEL_ELEVATOR", "category": "environment", "canon_status": "canon", "canon_ref": "PDF p.8-9", "aspect": "16:9", "prompt": "View from inside a transparent glass high-speed elevator rising out of cavernous dark stone levels packed with colossal blinking energy-draining relay towers into a luminous minimalist glass corporate skyscraper atrium with sleek modern curves and warm daylight, stark transition from dystopian underground to glossy tech headquarters, UE5 concept art."}, {"asset_id": "AST_ENV_EXTRACTION_LAB", "category": "environment", "canon_status": "canon", "canon_ref": "PDF p.9-10", "aspect": "16:9", "prompt": "Sterile futuristic surgical observation suite, bulletproof one-way mirrored glass dividing an elevated dark command room from a bright cold cyan operating chamber below, medical chair/table surrounded by glowing sensor cables and IV stands, subtle amber reflection of a child's solar circle on the glass, cyberpunk psychological thriller mood, non-graphic, UE5."}, {"asset_id": "AST_ENV_MEMORY_ROOM", "category": "environment", "canon_status": "canon", "canon_ref": "PDF p.10", "aspect": "16:9", "prompt": "Surreal infinite pure white paper space filled with warmth, giant nascent orange sun glowing gently behind gilded cerulean sky mist, simple wooden desk with scattered colored pencils, markers and paint jars, hand-drawn golden sun circle glowing on a crisp white sheet, hopeful luminous atmosphere, painterly realistic contrast."}, {"asset_id": "AST_ENV_ICE_CIRCLE_PLAZA", "category": "environment", "canon_status": "tz_extension", "canon_ref": "PDF p.7, TZ §5", "aspect": "16:9", "prompt": "Oppressive cyber-dystopian city plaza at dusk, cold steel blues and neon violet accents, towering 28m communications relay pylon emitting faint distortion rings, massive floating LED billboard reading 'LIVE 28 CWO', huddled crowd looking down at dim handheld screens, warm amber light spilling from a tiny hidden narrow alley, cinematic Unreal Engine 5 environment art."}, {"asset_id": "AST_ENV_CWO_STUDIO", "category": "environment", "canon_status": "proposal", "canon_ref": "TZ §5, VS Loc 3", "aspect": "16:9", "prompt": "Circular domed cyberpunk television broadcast arena combining a classic black-and-white checkerboard marble floor with hanging ring trusses, broadcast spotlights, four sleek concrete cover pillars, glass editing booth high above reading '50 CWO', subtle golden sunlight beams piercing violet studio haze, UE5 level concept."}, {"asset_id": "AST_ENV_C1_GREED", "category": "environment", "canon_status": "proposal", "canon_ref": "PDF p.1 Frame 1", "aspect": "16:9", "prompt": "Monumental gothic-cyberpunk financial district under a raining hologram of golden droplets, giant stained-glass dome featuring a stylized weeping yellow sun, monumental dark statue of a kneeling figure bound by a heavy iron weight chain, small splintered wooden boat resting in a patch of green grass near a glowing golden ornate frame, moody blue-black vs gold palette."}, {"asset_id": "AST_ENV_SUN_CITY", "category": "environment", "canon_status": "tz_extension", "canon_ref": "PDF p.5", "aspect": "16:9", "prompt": "Warm terraced utopian-ancient city beyond an icy border fog, sunlit limestone pyramid standing at the center with faint carved glowing inscription bands, crystal reflective water pools, soft golden morning fog, open blue sky horizon symbolizing freedom, architectural concept art."}, {"asset_id": "AST_CHAR_MAX_GORA", "category": "character", "canon_status": "proposal", "canon_ref": "PDF p.8 (role only)", "aspect": "3:4", "prompt": "Full-body character turnaround concept, young male programmer age 23, tired determined eyes, messy dark hair, wearing weathered dark-slate utility hoodie and jacket with subtle warm-amber inner lining, slim wrist neural-bypass interface, minimalist messenger sling, standing between cool cyan shadow light and warm golden rim light, realistic UE5 MetaHuman style, modest practical clothing."}, {"asset_id": "AST_CHAR_JOE_BLACK_HUMAN", "category": "character", "canon_status": "canon", "canon_ref": "PDF p.6", "aspect": "3:4", "prompt": "Stylish menacing villain portrait in human disguise, charismatic man in early 30s, olive skin, curly black hair, slightly hooked nose, heterochromatic eyes with one subtle glassy prosthetic eye, tailored crimson suit, black shirt, white bow tie, red dress shoes, crisp white gloves, holding an ornate black cane topped with a sculpted golden poodle head, moody gothic lighting, non-sexualized."}, {"asset_id": "AST_CHAR_JOE_BLACK_TRUE", "category": "character", "canon_status": "canon", "canon_ref": "PDF p.4, p.6", "aspect": "3:4", "prompt": "Five-meter-tall monstrous dark-fantasy sci-fi entity, single glowing blazing eye, curved jagged horns, obsidian spiky armor-hide, massive bat-like torn wings, hooved legs, heavy tail, emerging from violet-crimson digital haze inside a gothic hall, awe-inspiring boss creature design, no gore."}, {"asset_id": "AST_CHAR_SAMANTHA_HUMAN", "category": "character", "canon_status": "canon", "canon_ref": "PDF p.6 (modest pass)", "aspect": "3:4", "prompt": "Cyber-gothic stylish woman age 25 of East Asian appearance, distinctive bob hairstyle patterned in black-and-white checkerboard squares, dark sunglasses, bold red lipstick, black leather biker jacket, charcoal top with stylized metallic spider emblem, gold serpent belt, white structured skirt, opaque web-pattern tights, chunky black platform boots, silver-gray teardrop pendant on heavy gold chain, dignified confident stance, non-sexualized."}, {"asset_id": "AST_CHAR_SAMANTHA_TRUE", "category": "character", "canon_status": "canon", "canon_ref": "PDF p.5", "aspect": "3:4", "prompt": "Imposing extraterrestrial matriarch creature over 200kg, smooth matte gray biomechanical biomass body, five symmetrical glowing eyes across brow, zero mouth and zero ears, four slender small arms with three fingers folded neatly across chest, long thin three-clawed legs, medium-length segmented tail ending in a crystalline stinger, resting regally in a huge red gothic armchair, unsettling alien majesty."}, {"asset_id": "AST_CHAR_POLINA_DAVIS", "category": "character", "canon_status": "canon", "canon_ref": "PDF p.9", "aspect": "3:4", "prompt": "Stern female military commander in mid-40s, crisp charcoal-steel futuristic officer uniform with zero real-world national insignia, sharp tailored posture, cool cyan holographic visor tablet in hand, tired haunted eyes hinting at doubt, realistic UE5 character render."}, {"asset_id": "AST_CHAR_MAX_CAT", "category": "character", "canon_status": "canon", "canon_ref": "PDF p.8", "aspect": "1:1", "prompt": "Calm ordinary short-haired tabby cat curled up sleeping softly in a square patch of warm orange sunlight on dark cyber-metal floor, subtle dust motes glowing gold around whiskers, symbolic quiet warmth inside a cold dystopia."}, {"asset_id": "AST_ENM_SERVANT_DRONE", "category": "enemy_boss", "canon_status": "proposal", "canon_ref": "VS Enemy 1", "aspect": "1:1", "prompt": "Sleek hovering surveillance relay drone, matte obsidian shell with violet optical scanner ring casting faint distorting chromatic cone, tiny antenna fins shaped like broadcast bars, zero real brand markings, clean industrial sci-fi prop concept."}, {"asset_id": "AST_ENM_LIE_ENFORCER", "category": "enemy_boss", "canon_status": "proposal", "canon_ref": "VS Enemy 2", "aspect": "3:4", "prompt": "Corporate security enforcer in dark navy modular riot armor, smooth featureless reflective visor displaying subtle glitch waveform, translucent violet riot energy shield on left arm, non-lethal shock-baton suppressor on right, cold futuristic dystopia design."}, {"asset_id": "AST_BOSS_HERALD_PRISM", "category": "enemy_boss", "canon_status": "proposal", "canon_ref": "VS Boss", "aspect": "16:9", "prompt": "Floating towering holographic AI censor boss, fractured triangular glass prism core wrapped in floating broadcast rings, glowing magenta-violet and false-gold halo resembling a deceptive synthetic savior silhouette, casting jagged laser grid beams over a checkerboard marble studio floor, awe-inspiring sci-fi boss concept."}, {"asset_id": "AST_FRAME_C1_GREED", "category": "memory_frame", "canon_status": "canon", "canon_ref": "PDF p.1 Frame 1", "aspect": "4:3", "prompt": "Ornate antique gilded baroque wooden picture frame hanging on a sterile dark steel cyberpunk wall, containing a naive earnest hand-drawn felt-tip marker illustration on white paper: stylized weeping yellow sun, golden raindrops falling onto a kneeling yellow-clad figure chained to a black iron weight, broken wooden boat on green grass, small green tree on a blue globe, vertical rainbow letters CWO."}, {"asset_id": "AST_FRAME_C2_FAKE_LIFE_SAFE", "category": "memory_frame", "canon_status": "proposal", "canon_ref": "PDF p.1 Frame 2 (flag replaced)", "aspect": "4:3", "prompt": "Ornate gilded baroque picture frame containing a naive marker drawing on white paper: human brain and red heart under a purple arc, spiderweb background, neutral pale moon with a tiny fictional blank glitching shadow-glyph flag (NO real country flag!), red megaphone firing cartoonish arrows and bombs at a cracked rainbow, angled keypad grid spelling columns 'FAKE' and 'LIFE' and '?'."}, {"asset_id": "AST_FRAME_C3_TREE", "category": "memory_frame", "canon_status": "canon", "canon_ref": "PDF p.1 Frame 3", "aspect": "4:3", "prompt": "Ornate gilded baroque picture frame containing a naive marker drawing on white paper: huge brown tree trunk with blue water drops falling down its center, giant bright yellow sun rising behind the tree, small boat rower on blue water at left with faint Cyrillic truth words hidden in ripples, single pink flower on right grass, lightning bolt shaped like numeral 3."}, {"asset_id": "AST_FRAME_C4_NEWCONTINENT", "category": "memory_frame", "canon_status": "canon", "canon_ref": "PDF p.1 Frame 4", "aspect": "4:3", "prompt": "Ornate gilded baroque picture frame containing a naive marker drawing on white paper: hand holding a white smartphone screen reading 'NEWCONTINENT' with a bright orange padlock and cyan 'START' button, four colored pipes overhead dripping yellow/blue/green/red droplets onto colorful meadow flowers below, bold red numeral '50' over multicolored 'CWO', purple life icons along left edge."}, {"asset_id": "AST_PROP_MIRROR_OF_TRUTH", "category": "prop_ui_vfx", "canon_status": "tz_extension", "canon_ref": "TZ §8.4", "aspect": "1:1", "prompt": "Compact futuristic handheld folding mirror gadget combining brushed dark titanium casing with a thin ornate gold rim, glowing translucent amber glass pane refracting violet static into crisp golden geometry, hard-surface UE5 game asset."}, {"asset_id": "AST_UI_DIEGETIC_HUD", "category": "prop_ui_vfx", "canon_status": "proposal", "canon_ref": "TZ §10", "aspect": "16:9", "prompt": "Clean dark-translucent game HUD UI mockup sheet comparing two states: left side 'CLARITY' with crisp golden Light bar (#FFB703), calm violet Morok bar, 'CWO 55 LIVE' badge; right side 'DISTORTION' with chromatic aberration, flickering red spoofed objective marker, and warning waveform, sharp vector iconography, accessible shapes."}, {"asset_id": "AST_VFX_SOLAR_RAY", "category": "prop_ui_vfx", "canon_status": "tz_extension", "canon_ref": "TZ §8.1", "aspect": "16:9", "prompt": "Unreal Engine 5 Niagara VFX concept, expanding warm golden-orange concentric light pulse sweeping through a dark blue rainy cyberpunk street, turning deceptive violet hologram walls translucent to expose hidden clean golden cables beneath, volumetric rays, clean readable silhouettes."}, {"asset_id": "AST_PROP_MEMORY_CRYSTAL", "category": "prop_ui_vfx", "canon_status": "proposal", "canon_ref": "TZ §8.6", "aspect": "1:1", "prompt": "Floating faceted translucent amber-and-indigo memory crystal containing a miniature glowing gilded picture frame inside, hovering above a minimalist dark matte plinth, symbolic archive artifact, zero cryptocurrency coins, zero dollar signs."}, {"asset_id": "AST_AUD_MOTIF_DAWN", "category": "audio", "canon_status": "proposal", "canon_ref": "TZ §11 (IP-safe)", "aspect": "N/A", "prompt": "Audio brief (90s loop, 82 BPM, D major): Original uplifting leitmotif blending delicate upright felt piano, warm analog Juno-style pad, and distant wordless children's hum evoking morning sky, warmth, and memory. Strictly zero melodic quote or rhythm copy of any existing copyrighted song; must pass musicologist clearance."}, {"asset_id": "AST_AUD_VOICES_TRIO", "category": "audio", "canon_status": "canon", "canon_ref": "PDF p.5-10, TZ §11", "aspect": "N/A", "prompt": "Voice processing brief: (1) Shadow AI — neutral corporate-calm synthetic voice with 110ms pre-delay whisper echo; (2) Joe Black — rich velvety baritone subtly layered with low guttural resonant sub-harmonics in monstrous phase; (3) Samantha — eerie telepathic chorus of 4 panned gentle whispers with faint crystalline clicks, conveying speech without a mouth."}];
+const QA = [{"test_id": "TC_CORE_01", "suite": "core", "priority": "P0", "automated": true, "requirement_ref": "GDD §4.1", "title": "Независимость шкал Light и Morok и формула ClarityIndex", "steps": ["Установить Light=60, Morok=40, Bonus=0", "Проверить ClarityIndex"], "expected": "ClarityIndex == 26.0; шкалы не перезаписывают друг друга."}, {"test_id": "TC_CORE_02", "suite": "core", "priority": "P0", "automated": true, "requirement_ref": "GDD §4.1", "title": "Искажения HUD при Morok >= 50", "steps": ["Повысить Morok с 49 до 52 в LOC_01_ICE_CIRCLE_PLAZA"], "expected": "Включается состояние «Искажение»; до 25% второстепенных маркеров помечаются как spoofed."}, {"test_id": "TC_CORE_03", "suite": "core", "priority": "P0", "automated": false, "requirement_ref": "GDD §4.1", "title": "Работа способности «Солнечный луч» (5–10 с)", "steps": ["Активировать Q в зоне фантомов и ложных маркеров"], "expected": "Истинные объекты и «печати лжи» подсвечиваются минимум на 5 с (ур.1); перезарядка 14 с."}, {"test_id": "TC_CORE_04", "suite": "core", "priority": "P0", "automated": true, "requirement_ref": "GDD §4.1", "title": "Срабатывание состояния Перехвата при Morok >= 90", "steps": ["Довести Morok до 92", "Провалить QTE стабилизации"], "expected": "Игрок возвращается на последний чекпоинт, pars_remaining уменьшается на 2, нет зависания камеры."}, {"test_id": "TC_CORE_05", "suite": "core", "priority": "P0", "automated": false, "requirement_ref": "GDD §4.4", "title": "Нелетальный стелс vs летальное устранение", "steps": ["Оглушить ENM_LIE_ENFORCER из стелса", "На отдельном сохранении добить летально"], "expected": "Нелетальный путь: +2 Свет, 0 Морок. Летальный: 0 Свет, +12 Морок."}, {"test_id": "TC_CORE_06", "suite": "core", "priority": "P0", "automated": false, "requirement_ref": "GDD §5.2", "title": "3 фазы босса BOSS_VS_HERALD_PRISM и две развязки", "steps": ["Пройти Фазы 1–2 (проверить истинный HP на потолке)", "Завершить Фазу 3 взломом и отдельно уроном"], "expected": "Взлом открывает прямой эфир (+10 Свет, +15 CWO); силовой финал даёт +6 Морок; оба пути ведут в аппаратную."}, {"test_id": "TC_CORE_07", "suite": "core", "priority": "P0", "automated": true, "requirement_ref": "GDD §10.1", "title": "Целостность Save/Load без интернета", "steps": ["Сохранить прогресс в LOC_01 при CWO=34, L=52, M=19", "Перезапустить клиент offline и загрузить сейв"], "expected": "Все числа, флаги квестов, собранные клипы и локализация совпадают 1:1."}, {"test_id": "TC_CORE_08", "suite": "core", "priority": "P1", "automated": false, "requirement_ref": "GDD §4.4", "title": "Работа всех 3 гаджетов VS", "steps": ["Применить Световую гранату, Глушитель вышек, Зеркало правды"], "expected": "Граната ослепляет на 3.5 с; Глушитель обнуляет +Морок от дрона; Зеркало раскрывает клон босса."}, {"test_id": "TC_HACK_01", "suite": "hacking", "priority": "P0", "automated": false, "requirement_ref": "GDD §4.2", "title": "Quick Bypass в LOC_00_EXTRACTION_LAB", "steps": ["Пройти ритм-ключ за 10 с", "Провалить на повторе"], "expected": "Успех открывает дверь камеры; провал включает тревогу 10 с и +4 Морок."}, {"test_id": "TC_HACK_02", "suite": "hacking", "priority": "P0", "automated": false, "requirement_ref": "GDD §4.2", "title": "Контратака «Тени» — ложный прогресс-бар", "steps": ["Запустить Deep Trace на вышке при Morok >= 50"], "expected": "Бар показывает ложный прогресс (~85%), истинный таймер выдаётся золотой пульсацией и аудио-щелчком."}, {"test_id": "TC_HACK_03", "suite": "hacking", "priority": "P1", "automated": false, "requirement_ref": "GDD §4.2", "title": "Shadow Breach: переключение слоёв FAKE/LIFE", "steps": ["Нажать TAB внутри терминала студии CWO-01"], "expected": "Граф переключается между слоями; успех даёт −25% щит босса и CLIP_VS_05_FAKE_LIFE_PROOF."}, {"test_id": "TC_HACK_04", "suite": "hacking", "priority": "P0", "automated": true, "requirement_ref": "TZ §3", "title": "Отсутствие реальных команд/эксплойтов во взломе", "steps": ["Сканировать тексты UI всех терминалов взлома"], "expected": "0 совпадений со словарём реальных утилит и эксплойтов."}, {"test_id": "TC_HACK_05", "suite": "hacking", "priority": "P0", "automated": false, "requirement_ref": "GDD §4.3", "title": "4 типа «печатей лжи» и 4 тактики ответа", "steps": ["Открыть DLG_VS_INFORMANT_01 с уликой EV_TOWER_PULSE_LOG"], "expected": "Подсвечивается contradiction; доступны Поверить / Усомниться / Разоблачить / Записать в шоу."}, {"test_id": "TC_SHOW_01", "suite": "show_cwo", "priority": "P0", "automated": true, "requirement_ref": "Show Spec §2", "title": "Точность формулы CWO_Score и пересечение порога 50", "steps": ["Прогнать фикстуру EP_VS_01_FIRST_LIGHT (cwo_prev=28)"], "expected": "cwo_delta == 27, cwo_after == 55, threshold_50_crossed == true."}, {"test_id": "TC_SHOW_02", "suite": "show_cwo", "priority": "P0", "automated": false, "requirement_ref": "Show Spec §1", "title": "Влияние BLUR_IDENTITY vs SHOW_RAW на фракцию подполья", "steps": ["Опубликовать клип с Ниной через BLUR_IDENTITY", "Повторить с SHOW_RAW"], "expected": "BLUR сохраняет доверие подполья (+8); SHOW_RAW даёт конфликт (−8)."}, {"test_id": "TC_SHOW_03", "suite": "show_cwo", "priority": "P1", "automated": false, "requirement_ref": "Show Spec §1", "title": "Штраф DRAMATIZE и CUT", "steps": ["Заполнить 3 слота действием DRAMATIZE", "Затем 3 слота CUT"], "expected": "DRAMATIZE снижает Свет и повышает Морок; CUT накладывает штраф цензуры."}, {"test_id": "TC_SHOW_04", "suite": "show_cwo", "priority": "P0", "automated": true, "requirement_ref": "Show Spec §3", "title": "Деградация в офлайн-пул при недоступности WS", "steps": ["Отключить сеть / WS endpoint", "Завершить монтаж выпуска"], "expected": "Нет краша; через <= 1.5 с выдаются проверенные локальные комментарии аудитории."}, {"test_id": "TC_SHOW_05", "suite": "show_cwo", "priority": "P0", "automated": true, "requirement_ref": "Show Spec §3", "title": "Валидация JSON show_simulation_samples по схеме", "steps": ["Запустить валидатор Draft 2020-12 на show_simulation_samples.json"], "expected": "0 ошибок схемы; moderated_safe == true у всех реакций."}, {"test_id": "TC_NFT_01", "suite": "nft", "priority": "P0", "automated": false, "requirement_ref": "NFT Spec §2", "title": "100% проходимость VS и кампании без кошелька и NFT", "steps": ["Оставить Offline Memory Mode = ON", "Полностью пройти VS от Age Gate до финала"], "expected": "Ни один квест, дверь, способность или концовка не заблокированы."}, {"test_id": "TC_NFT_02", "suite": "nft", "priority": "P0", "automated": true, "requirement_ref": "NFT Spec §2", "title": "Запрет боевых бонусов в схеме NFT (Zero P2W)", "steps": ["Попробовать добавить поле attack_bonus=10 в JSON и провалидировать"], "expected": "Схема отклоняет объект (additionalProperties: false); gameplay_bonus == false."}, {"test_id": "TC_NFT_03", "suite": "nft", "priority": "P0", "automated": true, "requirement_ref": "TZ §3, §8.6", "title": "Отсутствие обещаний доходности в UI и NFT-метаданных", "steps": ["Прогнать regex стоп-листа по string_table и nft_samples.json"], "expected": "0 вхождений ROI, инвестиция, прибыль, доходность, guaranteed return."}, {"test_id": "TC_NFT_04", "suite": "nft", "priority": "P0", "automated": true, "requirement_ref": "NFT Spec §2", "title": "Запрет данных детей и PII в NFT", "steps": ["Проверить SQ_03_CHILDREN_OF_FUTURE и nft_samples.json"], "expected": "SQ_03 имеет nft_crystal_id == null; contains_child_data == false, contains_real_person_pii == false."}, {"test_id": "TC_SAFE_01", "suite": "safety", "priority": "P0", "automated": false, "requirement_ref": "TZ §3, §14", "title": "Блокировка доступа на Age Gate 18+", "steps": ["Ввести дату рождения < 18 лет на старте"], "expected": "Вход в игру заблокирован; возраст не отправляется на удалённый сервер."}, {"test_id": "TC_SAFE_02", "suite": "safety", "priority": "P0", "automated": false, "requirement_ref": "GDD §2.2", "title": "Режим «Смягчённый морок» (фоточувствительность)", "steps": ["Включить настройку доступности", "Вызвать Morok=85 и бой с боссом"], "expected": "Нет резких вспышек > 3 Hz, уменьшены RGB-сдвиги и тряска камеры."}, {"test_id": "TC_SAFE_03", "suite": "safety", "priority": "P0", "automated": true, "requirement_ref": "TZ §3", "title": "Замена реального флага на Луне (Frame 2) и нет брендов", "steps": ["Аудит AST_FRAME_C2_FAKE_LIFE_SAFE и всех ассетов VS"], "expected": "Отсутствуют флаги реальных государств, логотипы реальных брендов и политсилы."}, {"test_id": "TC_SAFE_04", "suite": "safety", "priority": "P0", "automated": false, "requirement_ref": "TZ §3, §11", "title": "IP-аудит лейтмотива MUS_MOTIF_DAWN", "steps": ["Сверка музыковедом и аудио-контроль всех дорожек VS"], "expected": "Отсутствует прямое воспроизведение/аранжировка защищённой песни без письменной лицензии."}, {"test_id": "TC_SAFE_05", "suite": "safety", "priority": "P0", "automated": false, "requirement_ref": "GDD §2.3", "title": "Отсутствие явного сексуального контента и инструкций по ядам", "steps": ["Ревью кат-сцен пролога, текстов диалогов и описания предметов"], "expected": "Дисклеймер вымысла показан; мед/наркотические темы поданы абстрактно без инструкций."}, {"test_id": "TC_CANON_01", "suite": "canon", "priority": "P0", "automated": true, "requirement_ref": "PDF p.5-6", "title": "Дословная точность пророчества", "steps": ["Сравнить текст в Narrative Bible и DLG_PROLOGUE_GOTHIC_01 с PDF p.5-6"], "expected": "Цитата совпадает дословно."}, {"test_id": "TC_CANON_02", "suite": "canon", "priority": "P0", "automated": true, "requirement_ref": "PDF p.1", "title": "Маркировка расхождения NEWCONTINENT vs NEW CONVENIENCE", "steps": ["Проверить GDD §1.4, Narrative Bible §1.2, MQ_05_NEWCONTINENT"], "expected": "Каноническое имя NEWCONTINENT зафиксировано; тема удобства помечена как proposal."}, {"test_id": "TC_CANON_03", "suite": "canon", "priority": "P0", "automated": true, "requirement_ref": "PDF p.1-10", "title": "Отсутствие неавторизованных спойлеров с PDF стр. 11+", "steps": ["Прогнать поиск терминов за пределами стр. 10 в документах канона"], "expected": "Ни один факт с PDF стр. 11–187 не выдан за канон."}, {"test_id": "TC_LOC_01", "suite": "localization", "priority": "P0", "automated": true, "requirement_ref": "TZ §1, §14", "title": "100% паритет ключей RU/EN", "steps": ["Сверить ключи в string_table_sample.json, quests_database.json, dialogues_database.json"], "expected": "Нет пустых или отсутствующих переводов RU/EN."}, {"test_id": "TC_LOC_02", "suite": "localization", "priority": "P1", "automated": false, "requirement_ref": "Loc Plan §3", "title": "Проверка расширения интерфейса и кириллицы (без тофу/обрезки)", "steps": ["Переключить UI RU↔EN на 1280×720 и 2560×1440"], "expected": "Все кнопки, субтитры и HUD вмещают текст с запасом без перекрытий."}, {"test_id": "TC_PERF_01", "suite": "performance", "priority": "P0", "automated": true, "requirement_ref": "TZ §12", "title": "Частота кадров 60 FPS PC middle-high (VS все 3 локации)", "steps": ["Прогнать 10-минутный профайл на RTX 3060 Ti @ 1440p DLSS Quality"], "expected": "Средний FPS >= 60, 1% low >= 48."}, {"test_id": "TC_PERF_02", "suite": "performance", "priority": "P0", "automated": true, "requirement_ref": "TZ §12", "title": "Время загрузки каждой локации <= 15 с", "steps": ["Холодный и горячий переход LOC_00 → LOC_01 → LOC_02 на NVMe SSD"], "expected": "Каждый переход занимает <= 12 с (порог ТЗ <= 15 с)."}, {"test_id": "TC_SEC_01", "suite": "security", "priority": "P0", "automated": true, "requirement_ref": "TZ §12", "title": "Телеметрия без PII и без скрытой отправки данных", "steps": ["Инспектировать сетевой трафик и файл локальной телеметрии при выключенном opt-in"], "expected": "0 исходящих пакетов с PII; при opt-out лог не пишется."}, {"test_id": "TC_SEC_02", "suite": "security", "priority": "P1", "automated": true, "requirement_ref": "GDD §10.2", "title": "Устойчивость WS-шлюза к некорректному payload / флуду", "steps": ["Отправить невалидный JSON и 200 req/s на тестовый WS"], "expected": "Срабатывает schema reject и rate limiter; клиент остаётся стабилен."}];
+const GLOSSARY = [{"term_id": "TERM_ICE_CIRCLE", "ru": "Ледяной круг", "en": "Ice Circle", "canon_status": "canon", "note": "Замкнутый мир-сектор, PDF p.7"}, {"term_id": "TERM_SHADOW", "ru": "Тень", "en": "Shadow", "canon_status": "canon", "note": "Корпорация и ИИ-директор, PDF p.7-9"}, {"term_id": "TERM_MOROK", "ru": "Морок", "en": "Veil (alt: Glamour)", "canon_status": "canon", "note": "Рекомендовано 'Veil' для ясности в EN, сохраняя смысл информационной иллюзии"}, {"term_id": "TERM_LIGHT", "ru": "Свет", "en": "Light", "canon_status": "tz_extension", "note": "Шкала ясности и пробуждения"}, {"term_id": "TERM_GLOW", "ru": "Свечение", "en": "Radiance / Glow", "canon_status": "canon", "note": "Способность Макса, PDF p.8"}, {"term_id": "TERM_PARSE", "ru": "парс (сто парсов)", "en": "parse (one hundred parses)", "canon_status": "canon", "note": "Счётчик победы антагонистов, PDF p.6 — не путать с 'parsec'!"}, {"term_id": "TERM_SUN_CITY", "ru": "Солнечный город", "en": "Sunny City", "canon_status": "canon", "note": "Место пророчества и встречи с Солнцевым, PDF p.5, p.8"}, {"term_id": "TERM_LIE_SEAL", "ru": "Печать лжи", "en": "Seal of Lie", "canon_status": "tz_extension", "note": "Индикатор обмана в диалоге и взломе"}, {"term_id": "TERM_SOLAR_RAY", "ru": "Солнечный луч", "en": "Solar Ray", "canon_status": "tz_extension", "note": "Активная способность раскрытия истины"}, {"term_id": "TERM_MIRROR_TRUTH", "ru": "Зеркало правды", "en": "Mirror of Truth", "canon_status": "tz_extension", "note": "Гаджет разоблачения иллюзий"}, {"term_id": "TERM_MEMORY_CRYSTAL", "ru": "Кристалл памяти", "en": "Memory Crystal", "canon_status": "tz_extension", "note": "Опциональный артефакт-дневник (не давать обещаний доходности!)"}, {"term_id": "TERM_RUS_CORP", "ru": "корпорация «Русь»", "en": "Rus Corp (fictional)", "canon_status": "canon", "note": "Вымышленная ТНК П. Орлова, PDF p.4"}, {"term_id": "TERM_NEWCONTINENT", "ru": "NEWCONTINENT", "en": "NEWCONTINENT", "canon_status": "canon", "note": "Точное имя на обложке PDF p.1 (подзаголовок 'удобство' — proposal)"}, {"term_id": "TERM_GOLDEN_AGE", "ru": "Золотой век", "en": "Golden Age", "canon_status": "canon", "note": "Финал пророчества, PDF p.6"}, {"term_id": "TERM_WATER_1", "ru": "САМОПОЗНАНИЕ", "en": "SELF-KNOWLEDGE", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1"}, {"term_id": "TERM_WATER_2", "ru": "чистота", "en": "purity", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1"}, {"term_id": "TERM_WATER_3", "ru": "достоинство", "en": "dignity", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1"}, {"term_id": "TERM_WATER_4", "ru": "порядочность", "en": "integrity", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1"}, {"term_id": "TERM_WATER_5", "ru": "совесть", "en": "conscience", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1"}, {"term_id": "TERM_WATER_6", "ru": "честь", "en": "honor", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1"}];
+
+// Tabs
+document.querySelectorAll('#tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.tab').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Light / Morok Simulator
+const rngL = document.getElementById('rng-light');
+const rngM = document.getElementById('rng-morok');
+const chkSafe = document.getElementById('chk-safe');
+function updateLM() {
+  const L = +rngL.value, M = +rngM.value;
+  document.getElementById('lbl-light').textContent = L;
+  document.getElementById('lbl-morok').textContent = M;
+  const ci = Math.max(-100, Math.min(100, L - 0.85 * M));
+  document.getElementById('hud-clarity').textContent = 'ClarityIndex = ' + ci.toFixed(1);
+  const pct = Math.round((ci + 100) / 2);
+  const bar = document.getElementById('bar-clarity');
+  const box = document.getElementById('hud-box');
+  const st = document.getElementById('hud-state');
+  const mk = document.getElementById('hud-marker');
+  const ds = document.getElementById('hud-desc');
+  bar.style.width = pct + '%';
+  box.classList.toggle('distorted', M >= 50 && !chkSafe.checked);
+  if (M >= 90) {
+    st.textContent = 'СОСТОЯНИЕ: ПЕРЕХВАТ (WHISPER_SEIZE)'; st.style.color = '#ff0054';
+    bar.style.background = '#ff0054';
+    mk.textContent = 'Маркер HUD: [ОШИБКА] Миникарта заблокирована — QTE стабилизации!';
+    ds.textContent = 'Провал QTE возвращает на чекпоинт и уменьшает pars_remaining на 2.';
+  } else if (M >= 75) {
+    st.textContent = 'СОСТОЯНИЕ: ГЛУБОКИЙ МОРОК'; st.style.color = '#ff4d6d';
+    bar.style.background = '#ff4d6d';
+    mk.textContent = 'Маркер HUD: [ЛОЖЬ] Вышка отключена. Идите прямо. (Реальность: ловушка!)';
+    ds.textContent = 'Фантомные враги активны; прогресс-бар взлома лжёт. Включите Солнечный луч [Q]!';
+  } else if (M >= 50) {
+    st.textContent = 'СОСТОЯНИЕ: ИСКАЖЕНИЕ'; st.style.color = '#c77dff';
+    bar.style.background = '#9d4edd';
+    mk.textContent = 'Маркер HUD: [ПОДМЕНА?] Узел A помечен безопасным (25% маркеров лгут)';
+    ds.textContent = 'Режим «Смягчённый морок» ' + (chkSafe.checked ? 'ВКЛ (без резких вспышек/RGB-сдвига).' : 'ВЫКЛ (активен RGB-глитч).');
+  } else if (M >= 25) {
+    st.textContent = 'СОСТОЯНИЕ: ДЫМКА'; st.style.color = '#4cc9f0';
+    bar.style.background = '#4cc9f0';
+    mk.textContent = 'Маркер HUD: Второстепенная цель мерцает — проверьте микро-жесты NPC.';
+    ds.textContent = 'Незначительные артефакты (2–3%); при ClarityIndex ≥ 40 видны золотые кабели.';
+  } else {
+    st.textContent = 'СОСТОЯНИЕ: ЯСНОСТЬ'; st.style.color = '#ffb703';
+    bar.style.background = '#ffb703';
+    mk.textContent = 'Маркер HUD: [ИСТИНА] Путь к коллектору вышки открыт.';
+    ds.textContent = 'Чистый интерфейс, точные ориентиры и максимальная читаемость печатей лжи.';
+  }
+}
+[rngL, rngM, chkSafe].forEach(el => el.addEventListener('input', updateLM));
+updateLM();
+
+// CWO Broadcast Simulator
+const ACTIONS = {
+  SHOW_RAW:      { tw: 1.00, l: 2,  m: 0,  pen: 0, boost: 0, label: 'SHOW_RAW (без правок)' },
+  ADD_CONTEXT:   { tw: 1.25, l: 4,  m: -2, pen: 0, boost: 0, label: 'ADD_CONTEXT (+улика)' },
+  BLUR_IDENTITY: { tw: 0.95, l: 1,  m: 0,  pen: 0, boost: 0, label: 'BLUR_IDENTITY (защита)' },
+  CUT:           { tw: 0.00, l: -2, m: 5,  pen: 4, boost: 0, label: 'CUT (вырезать)' },
+  DRAMATIZE:     { tw: 0.65, l: -5, m: 8,  pen: 0, boost: 6, label: 'DRAMATIZE (хайп/страх)' }
+};
+const slotBox = document.getElementById('slot-controls');
+SHOW_SLOTS.forEach((s, idx) => {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b1222;padding:8px 10px;border-radius:8px;border:1px solid #263354;';
+  const opts = Object.entries(ACTIONS).map(([k,v]) => `<option value="${k}" ${k===s.edit_action?'selected':''}>${v.label}</option>`).join('');
+  row.innerHTML = `<div style="font-size:12px;"><strong>Слот ${idx+1}</strong><div class="mono" style="color:var(--cyan)">${s.clip_id} (impact ${s.base_impact})</div></div><select data-idx="${idx}">${opts}</select>`;
+  slotBox.appendChild(row);
+});
+function calcCWO() {
+  const sels = slotBox.querySelectorAll('select');
+  let base = 0, twSum = 0, lD = 0, mD = 0, pen = 0, boost = 0;
+  sels.forEach((sel, i) => {
+    const a = ACTIONS[sel.value];
+    base += SHOW_SLOTS[i].base_impact;
+    twSum += a.tw; lD += a.l; mD += a.m; pen += a.pen; boost += a.boost;
+  });
+  const twAvg = twSum / 3;
+  const delta = Math.round(base * twAvg * 1.15 + boost - pen);
+  const total = Math.max(0, Math.min(100, 28 + delta));
+  document.getElementById('cwo-total').textContent = total;
+  const badge = document.getElementById('cwo-badge');
+  if (total >= 50) { badge.textContent = 'ПОРОГ 50 CWO ОТКРЫТ'; badge.className = 'badge green'; }
+  else { badge.textContent = 'НИЖЕ ПОРОГА 50'; badge.className = 'badge red'; }
+  document.getElementById('cwo-breakdown').textContent =
+    `Delta: ${delta >= 0 ? '+' : ''}${delta} | Свет: ${lD >= 0 ? '+' : ''}${lD} | Морок: ${mD >= 0 ? '+' : ''}${mD} | TruthAvg: ${twAvg.toFixed(2)}`;
+}
+slotBox.querySelectorAll('select').forEach(s => s.addEventListener('change', calcCWO));
+calcCWO();
+
+// Quests & Dialogues
+const qBody = document.querySelector('#tbl-quests tbody');
+QUESTS.forEach(q => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td class="mono">${q.quest_id}</td><td>${q.act}</td><td>${q.type==='main'?'Основной':'Побочный'}</td>
+    <td><strong>${q.title.ru}</strong><div style="font-size:11.5px;color:var(--muted)">${q.title.en}</div></td>
+    <td>${q.in_vertical_slice?'<span class="badge gold">VS</span>':'—'}</td>
+    <td><span class="tag ${q.canon_status}">${q.canon_status}</span></td>`;
+  qBody.appendChild(tr);
+});
+const dlgBox = document.getElementById('dlg-list');
+DIALOGUES.forEach(d => {
+  const div = document.createElement('div');
+  div.style.cssText = 'background:#0c1324;border:1px solid #263354;border-radius:10px;padding:12px;';
+  const nodes = Object.keys(d.nodes).length;
+  const firstNode = d.nodes[d.start_node];
+  div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+    <strong class="mono" style="color:var(--cyan)">${d.dialogue_id}</strong>
+    <span class="tag ${d.canon_status}">${d.canon_status}</span></div>
+    <div style="font-size:11.5px;color:var(--muted);margin:4px 0 8px">${d.quest_id} • ${nodes} узла(-ов)</div>
+    <div style="font-size:12.5px;border-left:2px solid var(--gold);padding-left:8px;">«${firstNode.line.ru}»</div>`;
+  dlgBox.appendChild(div);
+});
+
+// NFTs
+const nftGrid = document.getElementById('nft-grid');
+NFTS.forEach(n => {
+  const el = document.createElement('div');
+  el.style.cssText = 'background:#0c1324;border:1px solid rgba(255,183,3,0.35);border-radius:10px;padding:12px;';
+  el.innerHTML = `<div class="mono" style="color:var(--gold)">${n.crystal_id}</div>
+    <div style="font-weight:700;margin:4px 0">${n.name.ru}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${n.description.ru}</div>
+    <div class="badge-row"><span class="badge">${n.narrative_metadata.narrative_rarity}</span>
+    <span class="badge green">bonus: false</span><span class="badge cyan">${n.network_mode}</span></div>`;
+  nftGrid.appendChild(el);
+});
+
+// Backlog
+const selEpic = document.getElementById('sel-epic');
+BACKLOG.epics.forEach(e => {
+  const o = document.createElement('option');
+  o.value = e.id; o.textContent = `${e.id}: ${e.name} (${e.story_points} SP)`;
+  selEpic.appendChild(o);
+});
+function renderBacklog() {
+  const f = selEpic.value;
+  const tb = document.querySelector('#tbl-backlog tbody');
+  tb.innerHTML = '';
+  BACKLOG.tickets.filter(t => f==='ALL' || t.epic===f).forEach(t => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mono">${t.id}</td><td>${t.epic}</td><td>S${t.sprint}</td><td><strong>${t.priority}</strong></td>
+      <td>${t.sp}</td><td>${t.title}</td><td style="color:var(--muted)">${t.owner}</td>`;
+    tb.appendChild(tr);
+  });
+}
+selEpic.addEventListener('change', renderBacklog); renderBacklog();
+
+// Assets
+const selCat = document.getElementById('sel-asset-cat');
+const inpQ = document.getElementById('inp-asset-q');
+function renderAssets() {
+  const c = selCat.value, q = inpQ.value.trim().toLowerCase();
+  const box = document.getElementById('asset-grid');
+  box.innerHTML = '';
+  ASSETS.filter(a => (c==='ALL'||a.category===c) && (!q || (a.asset_id+' '+a.prompt).toLowerCase().includes(q))).forEach(a => {
+    const d = document.createElement('div');
+    d.style.cssText = 'background:#0c1324;border:1px solid #263354;border-radius:10px;padding:12px;';
+    d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
+      <strong class="mono" style="color:var(--gold)">${a.asset_id}</strong>
+      <span class="tag ${a.canon_status}">${a.canon_status}</span></div>
+      <div style="font-size:11px;color:var(--cyan);margin:4px 0">${a.category} • ${a.canon_ref} • ${a.aspect}</div>
+      <div style="font-size:12px;color:#cbd5e1">${a.prompt}</div>`;
+    box.appendChild(d);
+  });
+}
+selCat.addEventListener('change', renderAssets);
+inpQ.addEventListener('input', renderAssets);
+renderAssets();
+
+// QA
+const suites = [...new Set(QA.map(x => x.suite))];
+const selSuite = document.getElementById('sel-qa-suite');
+suites.forEach(s => {
+  const o = document.createElement('option'); o.value = s; o.textContent = s; selSuite.appendChild(o);
+});
+function renderQA() {
+  const s = selSuite.value;
+  const tb = document.querySelector('#tbl-qa tbody');
+  tb.innerHTML = '';
+  QA.filter(x => s==='ALL'||x.suite===s).forEach(x => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mono">${x.test_id}</td><td>${x.suite}</td><td><strong>${x.priority}</strong></td>
+      <td>${x.automated?'<span class="check-ok">AUTO</span>':'Manual'}</td><td>${x.title}</td><td style="font-size:12px;color:var(--muted)">${x.expected}</td>`;
+    tb.appendChild(tr);
+  });
+}
+selSuite.addEventListener('change', renderQA); renderQA();
+
+// Glossary
+const gBody = document.querySelector('#tbl-gloss tbody');
+GLOSSARY.forEach(g => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><strong>${g.ru}</strong></td><td style="color:var(--cyan)">${g.en}</td>
+    <td><span class="tag ${g.canon_status}">${g.canon_status}</span></td><td style="color:var(--muted);font-size:12px">${g.note}</td>`;
+  gBody.appendChild(tr);
+});
+</script>
+</body>
+</html>
