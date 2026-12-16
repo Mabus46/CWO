@@ -1,0 +1,36 @@
+name: CI Checks (Canon, Data Bundle, Syntax)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check Web JS syntax
+        run: |
+          node --check web/campaign.js
+          node --check web/data_bundle.js
+          node --check web/game.js
+      - name: Check Python syntax
+        run: python3 -m py_compile web/serve_game.py scripts/sync_media.py scripts/build_data_bundle.py scripts/verify_build_kit.py scripts/synth_dawn_motif.py
+      - name: Check data bundle sync
+        run: python3 scripts/build_data_bundle.py --check
+      - name: Run canon & schema validator
+        run: python3 scripts/verify_build_kit.py
