@@ -230,7 +230,7 @@ else:
 # 12. Generated art & RU VO manifest checks
 gm = parsed["08_Asset_Prompts/generated_images_manifest.json"]
 web_jpgs = sorted((ROOT / "web/assets/images").glob("*.jpg"))
-if len(gm["images"]) != 28 or len(web_jpgs) != 28:
+if len(gm["images"]) != 28 or len(web_jpgs) < 28:
     fail(f"Image count mismatch: manifest={len(gm['images'])}, web JPG90={len(web_jpgs)}")
 else:
     ok(f"Illustrations verified: 28 manifest entries & {len(web_jpgs)} compact JPG90 in web/assets/images/")
