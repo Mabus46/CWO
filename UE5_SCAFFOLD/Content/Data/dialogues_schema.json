@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberworldone.local/schemas/dialogues_schema.json",
+  "title": "CyberWorldOne Branching Dialogues Database",
+  "type": "object",
+  "required": ["schema_version", "project", "dialogues"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "project": { "const": "CyberWorldOne" },
+    "dialogues": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/dialogue" }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "required": ["ru", "en"],
+      "properties": {
+        "ru": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "lie_seal": {
+      "type": "object",
+      "required": ["type", "hint"],
+      "properties": {
+        "type": { "type": "string", "enum": ["kinetic", "contradiction", "aura", "audio_echo"] },
+        "evidence_id": { "type": ["string", "null"] },
+        "hint": { "$ref": "#/$defs/localized" },
+        "reveal_light_min": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["choice_id", "tactic", "text", "next_node", "effects"],
+      "properties": {
+        "choice_id": { "type": "string" },
+        "tactic": { "type": "string", "enum": ["believe", "doubt", "expose", "record_show", "neutral"] },
+        "text": { "$ref": "#/$defs/localized" },
+        "requires_flag": { "type": ["string", "null"] },
+        "requires_light_min": { "type": "integer", "minimum": 0 },
+        "is_shadow_spoof": { "type": "boolean" },
+        "next_node": { "type": ["string", "null"] },
+        "effects": {
+          "type": "object",
+          "properties": {
+            "light_delta": { "type": "integer" },
+            "morok_delta": { "type": "integer" },
+            "cwo_delta": { "type": "integer" },
+            "cwo_clip_id": { "type": ["string", "null"] },
+            "set_flags": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "dialogue": {
+      "type": "object",
+      "required": ["dialogue_id", "quest_id", "location_id", "canon_status", "start_node", "nodes"],
+      "properties": {
+        "dialogue_id": { "type": "string", "pattern": "^DLG_[A-Z0-9_]+$" },
+        "quest_id": { "type": "string" },
+        "location_id": { "type": "string" },
+        "canon_status": { "type": "string", "enum": ["canon", "tz_extension", "proposal"] },
+        "start_node": { "type": "string" },
+        "content_note": { "type": "string" },
+        "nodes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["speaker_id", "line", "choices"],
+            "properties": {
+              "speaker_id": { "type": "string" },
+              "emotion": { "type": "string" },
+              "line": { "$ref": "#/$defs/localized" },
+              "lie_seal": { "$ref": "#/$defs/lie_seal" },
+              "choices": { "type": "array", "items": { "$ref": "#/$defs/choice" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

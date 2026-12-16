@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CyberWorldOne",
+  "table_id": "ST_CWO_CORE_VS",
+  "entries": [
+    { "key": "STR_LEGAL_AGE_GATE_TITLE", "context": "Age Gate 18+ modal title", "max_chars": 48, "ru": "Подтверждение возраста (18+)", "en": "Age Verification (18+)" },
+    { "key": "STR_LEGAL_AGE_GATE_DESC", "context": "Age Gate warning text", "max_chars": 260, "ru": "CyberWorldOne содержит темы психологического давления, манипуляций, угроз и мрачных мистических аллегорий. Все события, корпорации и системы вымышлены.", "en": "CyberWorldOne contains themes of psychological manipulation, threats, surveillance, and dark mythic allegory. All events, corporations, and systems are fictional." },
+    { "key": "STR_LEGAL_NFT_DISCLAIMER", "context": "Offline/NFT toggle tooltip", "max_chars": 200, "ru": "Кристаллы памяти работают полностью офлайн по умолчанию. Опциональный NFT-экспорт не даёт игровых бонусов и не является финансовым инструментом.", "en": "Memory Crystals work fully offline by default. Optional NFT export grants zero gameplay bonuses and is not a financial instrument." },
+    { "key": "STR_OPT_REDUCED_VEIL", "context": "Accessibility toggle", "max_chars": 40, "ru": "Смягчённый морок", "en": "Reduced Veil FX" },
+    { "key": "STR_OPT_OFFLINE_MEMORY", "context": "Blockchain off toggle", "max_chars": 40, "ru": "Офлайн-режим памяти", "en": "Offline Memory Mode" },
+    { "key": "STR_HUD_LIGHT", "context": "HUD meter label", "max_chars": 16, "ru": "СВЕТ", "en": "LIGHT" },
+    { "key": "STR_HUD_MOROK", "context": "HUD meter label", "max_chars": 16, "ru": "МОРОК", "en": "VEIL" },
+    { "key": "STR_HUD_CWO_LIVE", "context": "HUD top-left rating", "max_chars": 24, "ru": "CWO: {0} • ЭФИР", "en": "CWO: {0} • LIVE" },
+    { "key": "STR_HUD_PARSES", "context": "HUD top countdown", "max_chars": 24, "ru": "ПАРСОВ: {0}", "en": "PARSES: {0}" },
+    { "key": "STR_ACT_SOLAR_RAY", "context": "Ability prompt", "max_chars": 24, "ru": "Солнечный луч [Q]", "en": "Solar Ray [Q]" },
+    { "key": "STR_ACT_MIRROR", "context": "Gadget prompt", "max_chars": 28, "ru": "Зеркало правды [E]", "en": "Mirror of Truth [E]" },
+    { "key": "STR_DLG_TAC_BELIEVE", "context": "Dialogue choice tag", "max_chars": 20, "ru": "Поверить", "en": "Believe" },
+    { "key": "STR_DLG_TAC_DOUBT", "context": "Dialogue choice tag", "max_chars": 20, "ru": "Усомниться", "en": "Doubt" },
+    { "key": "STR_DLG_TAC_EXPOSE", "context": "Dialogue choice tag", "max_chars": 20, "ru": "Разоблачить", "en": "Expose" },
+    { "key": "STR_DLG_TAC_RECORD", "context": "Dialogue choice tag", "max_chars": 24, "ru": "Записать в шоу", "en": "Record for Show" },
+    { "key": "STR_HACK_SPOOF_ALERT", "context": "Deep Trace spoof warning hint", "max_chars": 52, "ru": "ВНИМАНИЕ: ПРОВЕРЬТЕ ЗОЛОТУЮ ПУЛЬСАЦИЮ СИГНАЛА", "en": "ALERT: CHECK GOLDEN PULSE FOR TRUE PROGRESS" },
+    { "key": "STR_SHOW_EDIT_TITLE", "context": "Control booth header", "max_chars": 40, "ru": "МОНТАЖ ВЫПУСКА CWO-01", "en": "EDIT BROADCAST: CWO-01" },
+    { "key": "STR_SHOW_GATE_50", "context": "Threshold badge", "max_chars": 40, "ru": "ПОРОГ 50 CWO ОТКРЫТ", "en": "50 CWO THRESHOLD REACHED" },
+    { "key": "STR_NFT_SKIP", "context": "Optional skip button", "max_chars": 32, "ru": "Пропустить экспорт", "en": "Skip Export" },
+    { "key": "STR_VS_END_SUBTITLE", "context": "Vertical slice outro card", "max_chars": 72, "ru": "Парад планет через 30 дней. До финала — 100 парсов.", "en": "Planetary parade in 30 days. 100 parses remain." }
+  ]
+}

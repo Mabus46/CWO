@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CyberWorldOne",
+  "terms": [
+    { "term_id": "TERM_ICE_CIRCLE", "ru": "Ледяной круг", "en": "Ice Circle", "canon_status": "canon", "note": "Замкнутый мир-сектор, PDF p.7" },
+    { "term_id": "TERM_SHADOW", "ru": "Тень", "en": "Shadow", "canon_status": "canon", "note": "Корпорация и ИИ-директор, PDF p.7-9" },
+    { "term_id": "TERM_MOROK", "ru": "Морок", "en": "Veil (alt: Glamour)", "canon_status": "canon", "note": "Рекомендовано 'Veil' для ясности в EN, сохраняя смысл информационной иллюзии" },
+    { "term_id": "TERM_LIGHT", "ru": "Свет", "en": "Light", "canon_status": "tz_extension", "note": "Шкала ясности и пробуждения" },
+    { "term_id": "TERM_GLOW", "ru": "Свечение", "en": "Radiance / Glow", "canon_status": "canon", "note": "Способность Макса, PDF p.8" },
+    { "term_id": "TERM_PARSE", "ru": "парс (сто парсов)", "en": "parse (one hundred parses)", "canon_status": "canon", "note": "Счётчик победы антагонистов, PDF p.6 — не путать с 'parsec'!" },
+    { "term_id": "TERM_SUN_CITY", "ru": "Солнечный город", "en": "Sunny City", "canon_status": "canon", "note": "Место пророчества и встречи с Солнцевым, PDF p.5, p.8" },
+    { "term_id": "TERM_LIE_SEAL", "ru": "Печать лжи", "en": "Seal of Lie", "canon_status": "tz_extension", "note": "Индикатор обмана в диалоге и взломе" },
+    { "term_id": "TERM_SOLAR_RAY", "ru": "Солнечный луч", "en": "Solar Ray", "canon_status": "tz_extension", "note": "Активная способность раскрытия истины" },
+    { "term_id": "TERM_MIRROR_TRUTH", "ru": "Зеркало правды", "en": "Mirror of Truth", "canon_status": "tz_extension", "note": "Гаджет разоблачения иллюзий" },
+    { "term_id": "TERM_MEMORY_CRYSTAL", "ru": "Кристалл памяти", "en": "Memory Crystal", "canon_status": "tz_extension", "note": "Опциональный артефакт-дневник (не давать обещаний доходности!)" },
+    { "term_id": "TERM_RUS_CORP", "ru": "корпорация «Русь»", "en": "Rus Corp (fictional)", "canon_status": "canon", "note": "Вымышленная ТНК П. Орлова, PDF p.4" },
+    { "term_id": "TERM_NEWCONTINENT", "ru": "NEWCONTINENT", "en": "NEWCONTINENT", "canon_status": "canon", "note": "Точное имя на обложке PDF p.1 (подзаголовок 'удобство' — proposal)" },
+    { "term_id": "TERM_GOLDEN_AGE", "ru": "Золотой век", "en": "Golden Age", "canon_status": "canon", "note": "Финал пророчества, PDF p.6" },
+    { "term_id": "TERM_WATER_1", "ru": "САМОПОЗНАНИЕ", "en": "SELF-KNOWLEDGE", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1" },
+    { "term_id": "TERM_WATER_2", "ru": "чистота", "en": "purity", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1" },
+    { "term_id": "TERM_WATER_3", "ru": "достоинство", "en": "dignity", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1" },
+    { "term_id": "TERM_WATER_4", "ru": "порядочность", "en": "integrity", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1" },
+    { "term_id": "TERM_WATER_5", "ru": "совесть", "en": "conscience", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1" },
+    { "term_id": "TERM_WATER_6", "ru": "честь", "en": "honor", "canon_status": "canon", "note": "Слово в воде Frame 3, PDF p.1" }
+  ]
+}

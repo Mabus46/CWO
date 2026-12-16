@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cyberworldone.local/schemas/show_events_schema.json",
+  "title": "CyberWorldOne Show Broadcast & WebSocket Events",
+  "type": "object",
+  "required": ["schema_version", "episode_id", "source_quest_id", "cwo_prev", "slots", "cwo_delta", "cwo_after", "threshold_50_crossed", "audience_reactions"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "episode_id": { "type": "string", "pattern": "^EP_[A-Z0-9_]+$" },
+    "source_quest_id": { "type": "string" },
+    "mode": { "type": "string", "enum": ["offline_sim", "online_aggregated"] },
+    "cwo_prev": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "slots": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["slot_index", "clip_id", "edit_action", "base_impact", "truth_weight"],
+        "properties": {
+          "slot_index": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "clip_id": { "type": "string" },
+          "edit_action": { "type": "string", "enum": ["SHOW_RAW", "ADD_CONTEXT", "BLUR_IDENTITY", "CUT", "DRAMATIZE"] },
+          "base_impact": { "type": "integer", "minimum": 0, "maximum": 30 },
+          "truth_weight": { "type": "number", "minimum": 0, "maximum": 1.5 },
+          "exposes_ally_identity": { "type": "boolean" }
+        }
+      }
+    },
+    "cwo_delta": { "type": "integer" },
+    "cwo_after": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "light_delta": { "type": "integer" },
+    "morok_delta": { "type": "integer" },
+    "threshold_50_crossed": { "type": "boolean" },
+    "audience_reactions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["reaction_id", "persona", "sentiment", "moderated_safe", "text"],
+        "properties": {
+          "reaction_id": { "type": "string" },
+          "persona": { "type": "string", "enum": ["citizen", "skeptic", "shadow_bot", "future_echo", "underground"] },
+          "sentiment": { "type": "string", "enum": ["awakened", "curious", "fearful", "hostile", "suspicious"] },
+          "moderated_safe": { "const": true },
+          "text": {
+            "type": "object",
+            "required": ["ru", "en"],
+            "properties": {
+              "ru": { "type": "string", "minLength": 1 },
+              "en": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

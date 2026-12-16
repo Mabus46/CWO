@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CyberWorldOne",
+  "dialogues": [
+    {
+      "dialogue_id": "DLG_ACT0_EXTRACT_01",
+      "quest_id": "MQ_00_EXTRACTION",
+      "location_id": "LOC_00_EXTRACTION_LAB",
+      "canon_status": "canon",
+      "content_note": "Адаптация PDF p.9-10. Перед релизом провести юр. очистку трёх фраз-обращений («Пусть всегда будет Солнце/Небо/Мама») и убедиться, что отсутствует защищённая мелодия.",
+      "start_node": "n1",
+      "nodes": {
+        "n1": {
+          "speaker_id": "CHAR_POLINA_DAVIS",
+          "emotion": "commanding",
+          "line": {
+            "ru": "Повелитель. У нас сегодня удачный день. Макс сопротивлялся три года и сдался. «Тень» проникла в его подсознание. Сейчас он под наркозом.",
+            "en": "My Lord. Today is a good day. Max resisted for three years and broke. Shadow has entered his subconscious. He is sedated now."
+          },
+          "choices": [
+            { "choice_id": "c1", "tactic": "neutral", "text": { "ru": "[Продолжить наблюдение воспоминания]", "en": "[Continue watching the memory feed]" }, "next_node": "n2", "effects": { "light_delta": 0, "morok_delta": 0 } }
+          ]
+        },
+        "n2": {
+          "speaker_id": "CHAR_OFFICER_NO_INSIGNIA",
+          "emotion": "clinical",
+          "line": {
+            "ru": "Синхронизация запущена. Поток извлечения данных идёт. Первое видео готово — вывожу на экран.",
+            "en": "Synchronization active. Data extraction stream running. First video is ready — putting it on screen."
+          },
+          "choices": [
+            { "choice_id": "c2", "tactic": "neutral", "text": { "ru": "[Войти в детское воспоминание]", "en": "[Enter the childhood memory]" }, "next_node": "n3", "effects": { "light_delta": 5, "morok_delta": -3 } }
+          ]
+        },
+        "n3": {
+          "speaker_id": "CHAR_MAX_GORA",
+          "emotion": "defiant_warmth",
+          "line": {
+            "ru": "Пусть… всегда… будет… Солнце! — Тёплый оранжевый свет заливает веки, и белый лист возникает в пустоте.",
+            "en": "May there… always… be… the Sun! — Warm orange light floods your eyelids, and a blank sheet of paper appears in the void."
+          },
+          "choices": [
+            { "choice_id": "c3_sun", "tactic": "record_show", "text": { "ru": "Нарисовать солнечный круг и запомнить тепло (клип CWO)", "en": "Draw the solar circle and keep the warmth (CWO clip)" }, "next_node": "n4", "effects": { "light_delta": 8, "morok_delta": -5, "cwo_clip_id": "CLIP_VS_01_SOLAR_DRAWING", "set_flags": ["childhood_light_anchored"] } },
+            { "choice_id": "c3_suppress", "tactic": "neutral", "text": { "ru": "Спрятать рисунок глубже от сканера «Тени»", "en": "Hide the drawing deeper from Shadow's scanner" }, "next_node": "n4", "effects": { "light_delta": 4, "morok_delta": 2, "set_flags": ["memory_masked"] } }
+          ]
+        },
+        "n4": {
+          "speaker_id": "CHAR_SHADOW_AI",
+          "emotion": "synthetic_calm",
+          "line": {
+            "ru": "[СИСТЕМА]: Объект стабилен. Рекомендация — оставаться на столе. Снаружи холодно и опасно.",
+            "en": "[SYSTEM]: Subject stable. Recommendation — remain on the table. Outside is cold and dangerous."
+          },
+          "lie_seal": {
+            "type": "audio_echo",
+            "evidence_id": null,
+            "reveal_light_min": 0,
+            "hint": { "ru": "Задержка эха 110 мс: голос говорит через буфер «Тени», это не медпротокол.", "en": "110 ms echo delay: voice routes through Shadow's buffer, not a medical protocol." }
+          },
+          "choices": [
+            { "choice_id": "c4_expose", "tactic": "expose", "text": { "ru": "Разоблачить помеху и запустить Quick Bypass замка", "en": "Expose the interference and trigger Quick Bypass on the door" }, "next_node": null, "effects": { "light_delta": 6, "morok_delta": -4, "cwo_delta": 5, "cwo_clip_id": "CLIP_VS_02_EXTRACTION_ESCAPE", "set_flags": ["shadow_voice_spotted"] } },
+            { "choice_id": "c4_spoof", "tactic": "believe", "text": { "ru": "Довериться рекомендации [ПОДМЕНА ТЕНИ]", "en": "Trust the recommendation [SHADOW SPOOF]" }, "is_shadow_spoof": true, "next_node": "n4", "effects": { "light_delta": -2, "morok_delta": 8 } }
+          ]
+        }
+      }
+    },
+    {
+      "dialogue_id": "DLG_VS_INFORMANT_01",
+      "quest_id": "MQ_01_ICE_CIRCLE",
+      "location_id": "LOC_01_ICE_CIRCLE_PLAZA",
+      "canon_status": "proposal",
+      "start_node": "n1",
+      "nodes": {
+        "n1": {
+          "speaker_id": "CHAR_VS_INFORMANT",
+          "emotion": "guarded",
+          "line": {
+            "ru": "Тише, Макс. Я Нина из подполья. Вышка за углом чистая — корпорация отключила её ещё вчера, иди прямо через площадь.",
+            "en": "Easy, Max. I'm Nina from the underground. The relay tower around the corner is dead — the corp powered it down yesterday, just cut straight across the plaza."
+          },
+          "lie_seal": {
+            "type": "contradiction",
+            "evidence_id": "EV_TOWER_PULSE_LOG",
+            "reveal_light_min": 20,
+            "hint": { "ru": "Противоречие: дроны продолжают синхронизироваться с вышкой — она активна и наводит морок.", "en": "Contradiction: drones are still syncing to the tower — it is live and broadcasting distortion." }
+          },
+          "choices": [
+            { "choice_id": "c1_believe", "tactic": "believe", "text": { "ru": "Поверить и пойти через открытую площадь", "en": "Trust her and cross the open plaza" }, "next_node": "n2_trap", "effects": { "light_delta": 0, "morok_delta": 8, "set_flags": ["nina_misled_max"] } },
+            { "choice_id": "c1_doubt", "tactic": "doubt", "text": { "ru": "Усомниться: «Откуда ты знаешь, что она выключена?»", "en": "Doubt: 'How do you know it's powered down?'" }, "next_node": "n2_reveal", "effects": { "light_delta": 2, "morok_delta": 0 } },
+            { "choice_id": "c1_expose", "tactic": "expose", "text": { "ru": "Разоблачить печать лжи: «Дроны берут сигнал с неё прямо сейчас!»", "en": "Expose the Seal of Lie: 'Drones are pulling signal from it right now!'" }, "requires_light_min": 15, "next_node": "n2_confess", "effects": { "light_delta": 6, "morok_delta": -3, "cwo_delta": 5, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY", "set_flags": ["nina_truth_unlocked"] } },
+            { "choice_id": "c1_record", "tactic": "record_show", "text": { "ru": "Молча записать её слова и перехватить частоту для шоу", "en": "Silently record her claim and match the tower frequency for the show" }, "next_node": "n2_confess", "effects": { "light_delta": 4, "morok_delta": 2, "cwo_delta": 6, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY", "set_flags": ["nina_recorded_raw"] } }
+          ]
+        },
+        "n2_trap": {
+          "speaker_id": "CHAR_VS_INFORMANT",
+          "emotion": "nervous",
+          "line": {
+            "ru": "Быстрее, быстрее… прости, я не хотела, они обещали не трогать моего брата, если ты зайдёшь под луч.",
+            "en": "Hurry, hurry… I'm sorry, I didn't want to — they promised to spare my brother if you walked under the beam."
+          },
+          "choices": [
+            { "choice_id": "c2t_forgive", "tactic": "neutral", "text": { "ru": "Не сдаваться злости: «Покажи кабель обхода, вытащим обоих»", "en": "Hold off anger: 'Show me the bypass cable, we pull you both out'" }, "next_node": null, "effects": { "light_delta": 6, "morok_delta": -2, "set_flags": ["nina_allied"] } }
+          ]
+        },
+        "n2_reveal": {
+          "speaker_id": "CHAR_VS_INFORMANT",
+          "emotion": "panicked",
+          "line": {
+            "ru": "Я… не проверяла сама! Послушай, если ты сейчас пройдёшь в переулок за мной — я покажу щиток вышки. Только выключи камеры.",
+            "en": "I… didn't check it myself! Look, slip into the alley behind me and I'll point out the relay panel. Just kill the cameras."
+          },
+          "lie_seal": {
+            "type": "kinetic",
+            "evidence_id": null,
+            "reveal_light_min": 15,
+            "hint": { "ru": "Микро-жест: взгляд дважды метнулся к крыше — она боится не тебя, а наблюдателя сверху.", "en": "Kinetic cue: eyes darted to the rooftop twice — she fears an observer above, not you." }
+          },
+          "choices": [
+            { "choice_id": "c2r_help", "tactic": "expose", "text": { "ru": "«На тебя давят сверху. Пойдём в тень, и я сохраню твоё лицо за кадром»", "en": "'Someone's watching from above. Step into the alley — I'll blur your face off-air'" }, "next_node": "n2_confess", "effects": { "light_delta": 7, "morok_delta": -3, "cwo_clip_id": "CLIP_VS_03_SPARK_TESTIMONY", "set_flags": ["nina_allied", "promise_blur_nina"] } }
+          ]
+        },
+        "n2_confess": {
+          "speaker_id": "CHAR_VS_INFORMANT",
+          "emotion": "relieved",
+          "line": {
+            "ru": "Чёрт… ты видишь сквозь них. Да, меня шантажируют. Вот ключ к коллектору под вышкой — там можно сделать глубокий взлом и перевернуть эфир студии CWO-01.",
+            "en": "Damn… you actually see through them. Yes, they're coercing me. Here's the maintenance key below the tower — run a Deep Trace and hijack the CWO-01 studio feed."
+          },
+          "choices": [
+            { "choice_id": "c2c_end", "tactic": "neutral", "text": { "ru": "Забрать ключ и идти к вышке", "en": "Take the key and head to the tower" }, "next_node": null, "effects": { "light_delta": 3, "morok_delta": 0, "set_flags": ["has_tower_key", "nina_allied"] } }
+          ]
+        }
+      }
+    },
+    {
+      "dialogue_id": "DLG_VS_ANCHOR_01",
+      "quest_id": "MQ_01_ICE_CIRCLE",
+      "location_id": "LOC_02_CWO_BROADCAST_HUB",
+      "canon_status": "proposal",
+      "start_node": "n1",
+      "nodes": {
+        "n1": {
+          "speaker_id": "CHAR_VS_ANCHOR",
+          "emotion": "cheerful_hollow",
+          "line": {
+            "ru": "Добро пожаловать в эфир CyberWorldOne! Рейтинг спокойствия — девяносто девять процентов. Всё остальное — шум и переутомление.",
+            "en": "Welcome to CyberWorldOne live! Serenity rating stands at ninety-nine percent. Everything else is just noise and fatigue."
+          },
+          "lie_seal": {
+            "type": "aura",
+            "evidence_id": null,
+            "reveal_light_min": 25,
+            "hint": { "ru": "Фиолетовая рябь вокруг улыбки: диктор не живой человек, а голографический скрипт «Тени».", "en": "Violet shimmer around the smile: the anchor isn't human, it's a Shadow holographic script." }
+          },
+          "choices": [
+            { "choice_id": "c1_cut", "tactic": "expose", "text": { "ru": "Включить «Зеркало правды» и сорвать скрипт", "en": "Raise the Mirror of Truth and break the script" }, "next_node": null, "effects": { "light_delta": 5, "morok_delta": -2, "cwo_delta": 5, "set_flags": ["anchor_script_broken"] } },
+            { "choice_id": "c1_bypass", "tactic": "doubt", "text": { "ru": "Проверить щиток FAKE/LIFE в коридоре до боя", "en": "Check the FAKE/LIFE panel in the corridor first" }, "next_node": null, "effects": { "light_delta": 2, "morok_delta": 0, "set_flags": ["shadow_breach_hint"] } }
+          ]
+        }
+      }
+    },
+    {
+      "dialogue_id": "DLG_PROLOGUE_GOTHIC_01",
+      "quest_id": "MQ_06_SUN_CITY",
+      "location_id": "LOC_SHADOW_CITADEL_CORE",
+      "canon_status": "canon",
+      "content_note": "Архивное эхо пролога (PDF p.5-6). По требованию ТЗ §3 исключены вульгарные жесты; сохранена философская линия сомнения Саманты.",
+      "start_node": "n1",
+      "nodes": {
+        "n1": {
+          "speaker_id": "CHAR_SAMANTHA",
+          "emotion": "telepathic_curious",
+          "line": {
+            "ru": "Люди верят в пророчество на стене пирамиды в Солнечном городе: «Бог засыпает и становится человеком на это время. В конце эпохи просыпается, вспоминает, кто он такой, пробуждает всех, и наступает Золотой век». А что, если это правда?",
+            "en": "Humans believe the prophecy on the Sunny City pyramid wall: 'God falls asleep and becomes human for this time. At the end of the era He wakes, remembers who He is, awakens everyone, and the Golden Age begins.' What if it's true?"
+          },
+          "choices": [
+            { "choice_id": "c1", "tactic": "neutral", "text": { "ru": "[Слушать ответ Джо Блэка в записи]", "en": "[Listen to Joe Black's recorded reply]" }, "next_node": "n2", "effects": { "light_delta": 4, "morok_delta": 0 } }
+          ]
+        },
+        "n2": {
+          "speaker_id": "CHAR_JOE_BLACK",
+          "emotion": "velvet_menace",
+          "line": {
+            "ru": "Наш союз нерушим, моя многоглазая подруга. До полной победы нам не хватает всего сто парсов. Земля исчезнет, а мы вернёмся богами-спасителями на твою планету.",
+            "en": "Our alliance is unbreakable, my many-eyed friend. We are only one hundred parses short of total victory. Earth will vanish, and we will return as savior-gods to your planet."
+          },
+          "choices": [
+            { "choice_id": "c2_save", "tactic": "record_show", "text": { "ru": "Сохранить архивную запись как главную улику для финала", "en": "Archive this recording as prime evidence for the finale" }, "next_node": null, "effects": { "light_delta": 8, "morok_delta": 0, "cwo_delta": 10, "set_flags": ["has_pact_recording"] } }
+          ]
+        }
+      }
+    },
+    {
+      "dialogue_id": "DLG_ACT3_DAVIS_01",
+      "quest_id": "MQ_06_SUN_CITY",
+      "location_id": "LOC_SHADOW_CITADEL_CORE",
+      "canon_status": "proposal",
+      "start_node": "n1",
+      "nodes": {
+        "n1": {
+          "speaker_id": "CHAR_POLINA_DAVIS",
+          "emotion": "iron_duty",
+          "line": {
+            "ru": "Ты всё ещё бегаешь за сказками Солнцева, Гора? Повелитель гарантировал порядок и вечную жизнь тем, кто удержит систему.",
+            "en": "Still chasing Solntsev's fairy tales, Gora? The Lord guaranteed order and eternal life to those who hold the line."
+          },
+          "lie_seal": {
+            "type": "contradiction",
+            "evidence_id": "EV_LORD_ETERNAL_LIE",
+            "reveal_light_min": 40,
+            "hint": { "ru": "Улика PDF p.8: Джо Блэк сам назвал правителей глупцами, которые никогда не получат бессмертия.", "en": "Evidence (PDF p.8): Joe Black privately mocked the rulers as fools who will never receive immortality." }
+          },
+          "choices": [
+            { "choice_id": "c1_persuade", "tactic": "expose", "text": { "ru": "Показать перехваченный монолог: «Он считает вас расходным материалом»", "en": "Play the intercepted monologue: 'He considers you disposable'" }, "requires_flag": "has_eternal_life_lie_proof", "next_node": "n2_turn", "effects": { "light_delta": 10, "morok_delta": -5, "cwo_delta": 6, "set_flags": ["davis_turned"] } },
+            { "choice_id": "c1_fight", "tactic": "doubt", "text": { "ru": "«Проверь собственный доступ к бункеру — кода на эвакуацию для вас нет»", "en": "'Check your own bunker clearance — there is no evacuation code for you'" }, "next_node": null, "effects": { "light_delta": 2, "morok_delta": 3 } }
+          ]
+        },
+        "n2_turn": {
+          "speaker_id": "CHAR_POLINA_DAVIS",
+          "emotion": "shaken",
+          "line": {
+            "ru": "…Это его голос. И тот же вставной глаз. Если проекционные пушки запустят сегодня, не уцелеет никто. Бери мой пропуск на верхний ярус студии.",
+            "en": "…That's his voice. And that same prosthetic eye. If the projector cannons fire today, nobody survives. Take my pass to the upper studio tier."
+          },
+          "choices": [
+            { "choice_id": "c2_accept", "tactic": "neutral", "text": { "ru": "Принять пропуск и вывести её отряд из-под удара", "en": "Take the pass and pull her unit out of the blast zone" }, "next_node": null, "effects": { "light_delta": 8, "morok_delta": -4, "set_flags": ["citadel_vip_pass"] } }
+          ]
+        }
+      }
+    },
+    {
+      "dialogue_id": "DLG_ACT3_SAMANTHA_01",
+      "quest_id": "MQ_06_SUN_CITY",
+      "location_id": "LOC_SUN_CITY",
+      "canon_status": "proposal",
+      "start_node": "n1",
+      "nodes": {
+        "n1": {
+          "speaker_id": "CHAR_SAMANTHA",
+          "emotion": "polyphonic_calm",
+          "line": {
+            "ru": "Пять глаз видят пять исходов, Макс Гора. В четырёх — лёд и пепел. В пятом — твой эфир, который не должна была выдержать ни одна вышка.",
+            "en": "Five eyes see five outcomes, Max Gora. In four — ice and ash. In the fifth — your broadcast, which no tower should have survived."
+          },
+          "choices": [
+            { "choice_id": "c1_truce", "tactic": "doubt", "text": { "ru": "«Ты сама усомнилась в пророчестве. Откажись от сделки с Блэком — и я покажу миру правду о вашем союзе»", "en": "'You doubted the prophecy yourself. Break with Black — and I'll broadcast the truth about your pact'" }, "requires_flag": "five_eyes_mapped", "requires_light_min": 55, "next_node": null, "effects": { "light_delta": 8, "morok_delta": 2, "cwo_delta": 10, "set_flags": ["samantha_truce_offered"] } },
+            { "choice_id": "c1_refuse", "tactic": "expose", "text": { "ru": "«Земля — не разменная монета. Закрываю все пять слоёв»", "en": "'Earth isn't a bargaining chip. I'm shutting down all five layers'" }, "next_node": null, "effects": { "light_delta": 10, "morok_delta": -3, "set_flags": ["samantha_fight_triggered"] } }
+          ]
+        }
+      }
+    }
+  ]
+}

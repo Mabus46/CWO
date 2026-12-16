@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "EP_VS_01_FIRST_LIGHT",
+  "source_quest_id": "MQ_01_ICE_CIRCLE",
+  "mode": "offline_sim",
+  "cwo_prev": 28,
+  "slots": [
+    {
+      "slot_index": 1,
+      "clip_id": "CLIP_VS_01_SOLAR_DRAWING",
+      "edit_action": "SHOW_RAW",
+      "base_impact": 6,
+      "truth_weight": 1.0,
+      "exposes_ally_identity": false
+    },
+    {
+      "slot_index": 2,
+      "clip_id": "CLIP_VS_03_SPARK_TESTIMONY",
+      "edit_action": "BLUR_IDENTITY",
+      "base_impact": 7,
+      "truth_weight": 0.95,
+      "exposes_ally_identity": false
+    },
+    {
+      "slot_index": 3,
+      "clip_id": "CLIP_VS_06_HERALD_BROKEN",
+      "edit_action": "ADD_CONTEXT",
+      "base_impact": 9,
+      "truth_weight": 1.25,
+      "exposes_ally_identity": false
+    }
+  ],
+  "cwo_delta": 27,
+  "cwo_after": 55,
+  "light_delta": 7,
+  "morok_delta": -2,
+  "threshold_50_crossed": true,
+  "audience_reactions": [
+    {
+      "reaction_id": "RX_VS_001",
+      "persona": "citizen",
+      "sentiment": "awakened",
+      "moderated_safe": true,
+      "text": {
+        "ru": "Подождите… на моей карте эта вышка тоже помечена как «неактивная». Почему она светится на записи?",
+        "en": "Wait… my map marks that relay tower as 'offline' too. Why is it glowing in the footage?"
+      }
+    },
+    {
+      "reaction_id": "RX_VS_002",
+      "persona": "shadow_bot",
+      "sentiment": "hostile",
+      "moderated_safe": true,
+      "text": {
+        "ru": "[АВТО-МЕТКА]: Оптическое искажение любительского видео. Возвращайтесь к рекомендуемому каналу спокойствия.",
+        "en": "[AUTO-TAG]: Optical distortion in amateur footage. Please return to your recommended serenity feed."
+      }
+    },
+    {
+      "reaction_id": "RX_VS_003",
+      "persona": "underground",
+      "sentiment": "curious",
+      "moderated_safe": true,
+      "text": {
+        "ru": "Спасибо, что скрыл её лицо. Теперь мы знаем — с тобой можно работать.",
+        "en": "Thanks for blurring her face. Now we know we can trust you."
+      }
+    },
+    {
+      "reaction_id": "RX_VS_004",
+      "persona": "future_echo",
+      "sentiment": "awakened",
+      "moderated_safe": true,
+      "text": {
+        "ru": "[АРХИВ 50 CWO]: Этот кадр сохранили как точку отсчёта. Не гасите частоту — мы смотрим сквозь время.",
+        "en": "[ARCHIVE 50 CWO]: This frame was saved as the starting point. Keep the frequency lit — we are watching across time."
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.1.0",
+  "project": "CyberWorldOne",
+  "language": "ru",
+  "status": "complete_prototype_vo_pack",
+  "voice_casting_note": "All 4 voice_ids (voice-00..voice-03) were automatically assigned after audition battles were skipped (not manually selected by the user). Secondary NPCs temporarily share these 4 prototype voices; cast dedicated actors and split Samantha into a 4-layer telepathic whisper chorus for production.",
+  "voices": [
+    {
+      "voice_id": "voice-00",
+      "role": "Макс Гора (протагонист, 23 года) + временно: Счетовод C1",
+      "language": "ru",
+      "gender": "masculine",
+      "use_case": "narration",
+      "selection_status": "auto_assigned_skipped",
+      "production_dsp_note": "Dry close-mic intimate tone; subtle room verb in Memory Room (PDF p.10)."
+    },
+    {
+      "voice_id": "voice-01",
+      "role": "ИИ «Тень» / диктор «Эфир-7» + временно: Садовник C3, Смотритель C4",
+      "language": "ru",
+      "gender": "feminine",
+      "use_case": "conversational",
+      "selection_status": "auto_assigned_skipped",
+      "production_dsp_note": "Per AST_AUD_VOICES_TRIO: apply 110ms pre-delay whisper echo and gentle corporate bandpass."
+    },
+    {
+      "voice_id": "voice-02",
+      "role": "Джо Блэк / Повелитель + временно: Казначей C1, Оратор C2, Орлов",
+      "language": "ru",
+      "gender": "masculine",
+      "use_case": "characters",
+      "selection_status": "auto_assigned_skipped",
+      "production_dsp_note": "Per AST_AUD_VOICES_TRIO: layer low guttural sub-harmonics (-12st, -14dB) during monstrous Boss Phase 4."
+    },
+    {
+      "voice_id": "voice-03",
+      "role": "Полина Дэвис / Саманта + временно: Нина «Искра»",
+      "language": "ru",
+      "gender": "feminine",
+      "use_case": "characters",
+      "selection_status": "auto_assigned_skipped",
+      "production_dsp_note": "In full production split Samantha into a dedicated telepathic 4-layer panned whisper chorus with faint crystalline clicks (no mouth)."
+    }
+  ],
+  "music_cue": {
+    "cue_id": "MUS_MOTIF_DAWN_PROTO",
+    "file": "music/mus_motif_dawn_ambient_proto.wav",
+    "bpm": 82,
+    "key": "D major",
+    "progression": "Dmaj9 - Bm11 - Gmaj7 - A6sus4 (2 loops, ~23.4s)",
+    "origin": "100% original procedural synthesis via Python math/wave (zero copyrighted samples or melody quotes).",
+    "clearance_status": "prototype_placeholder_requires_musicologist_review_for_release"
+  },
+  "clips": [
+    { "clip_id": "VO_RU_01", "file": "vo_ru/vo_01_davis_extraction.mp3", "voice_id": "voice-03", "speaker_id": "CHAR_POLINA_DAVIS", "dialogue_ref": "DLG_ACT0_EXTRACT_01:n1", "canon_status": "canon", "canon_ref": "PDF p.9-10", "text_ru": "Повелитель. У нас сегодня удачный день. Макс сопротивлялся три года и сдался. Тень проникла в его подсознание. Сейчас он под наркозом." },
+    { "clip_id": "VO_RU_02", "file": "vo_ru/vo_02_max_sun_memory.mp3", "voice_id": "voice-00", "speaker_id": "CHAR_MAX_GORA", "dialogue_ref": "DLG_ACT0_EXTRACT_01:n3", "canon_status": "canon", "canon_ref": "PDF p.10", "compliance_note": "Spoken line only; zero copyrighted melody.", "text_ru": "Пусть всегда будет Солнце! Тёплый оранжевый свет заливает веки, и белый лист возникает в пустоте." },
+    { "clip_id": "VO_RU_03", "file": "vo_ru/vo_03_shadow_ai_warning.mp3", "voice_id": "voice-01", "speaker_id": "CHAR_SHADOW_AI", "dialogue_ref": "DLG_ACT0_EXTRACT_01:n4", "canon_status": "proposal", "canon_ref": "VS Act 0", "text_ru": "Система. Объект стабилен. Рекомендация — оставаться на столе. Снаружи холодно и опасно." },
+    { "clip_id": "VO_RU_04", "file": "vo_ru/vo_04_shadow_anchor_vs.mp3", "voice_id": "voice-01", "speaker_id": "CHAR_VS_ANCHOR", "dialogue_ref": "DLG_VS_ANCHOR_01:n1", "canon_status": "proposal", "canon_ref": "VS Loc 3", "text_ru": "Добро пожаловать в эфир Кибер Ворлд Уан! Рейтинг спокойствия — девяносто девять процентов. Всё остальное — шум и переутомление." },
+    { "clip_id": "VO_RU_05", "file": "vo_ru/vo_05_samantha_prophecy.mp3", "voice_id": "voice-03", "speaker_id": "CHAR_SAMANTHA", "dialogue_ref": "DLG_PROLOGUE_GOTHIC_01:n1", "canon_status": "canon", "canon_ref": "PDF p.5", "text_ru": "Люди верят в пророчество на стене пирамиды в Солнечном городе: Бог засыпает и становится человеком на это время. В конце эпохи просыпается, вспоминает, кто он такой, пробуждает всех, и наступает Золотой век. А что, если это правда?" },
+    { "clip_id": "VO_RU_06", "file": "vo_ru/vo_06_joe_black_100_parses.mp3", "voice_id": "voice-02", "speaker_id": "CHAR_JOE_BLACK", "dialogue_ref": "DLG_PROLOGUE_GOTHIC_01:n2", "canon_status": "canon", "canon_ref": "PDF p.6", "text_ru": "Наш союз нерушим, моя многоглазая подруга. До полной победы нам не хватает всего сто парсов. Земля исчезнет, а мы вернёмся богами-спасителями на твою планету." },
+    { "clip_id": "VO_RU_07", "file": "vo_ru/vo_07_max_c3_six_words.mp3", "voice_id": "voice-00", "speaker_id": "CHAR_MAX_GORA", "dialogue_ref": "DLG_C3_WATER_WORDS_01:n1", "canon_status": "canon", "canon_ref": "PDF p.1 Frame 3", "text_ru": "Луч касается воды. Строки проступают прямо сквозь рябь: самопознание, чистота, достоинство, порядочность, совесть, честь. Вот почему купол прятал корень дерева." },
+    { "clip_id": "VO_RU_08", "file": "vo_ru/vo_08_davis_act3_doubt.mp3", "voice_id": "voice-03", "speaker_id": "CHAR_POLINA_DAVIS", "dialogue_ref": "DLG_ACT3_DAVIS_01:n2_turn", "canon_status": "proposal", "canon_ref": "Act 3", "text_ru": "Это его голос. И тот же вставной глаз. Если проекционные пушки запустят сегодня, не уцелеет никто. Бери мой пропуск на верхний ярус студии." },
+    { "clip_id": "VO_RU_09", "file": "vo_ru/vo_09_joe_black_finale.mp3", "voice_id": "voice-02", "speaker_id": "CHAR_JOE_BLACK", "dialogue_ref": "DLG_ACT4_JOE_BLACK_FINALE_01:n1", "canon_status": "proposal", "canon_ref": "Act 4 Finale", "text_ru": "Браво, студент! Сорвал пушки, разбудил толпу, довёл рейтинг до предела. Но парад планет начался — посмотрим, выдержит ли твой свет правду, когда погаснут камеры." },
+    { "clip_id": "VO_RU_10", "file": "vo_ru/vo_10_max_closing_circle.mp3", "voice_id": "voice-00", "speaker_id": "CHAR_MAX_GORA", "dialogue_ref": "PDF_P10_CLOSING", "canon_status": "canon", "canon_ref": "PDF p.10", "text_ru": "Нарисовал солнечный круг и небо вокруг. Это моё детское воспоминание — единственное, до чего Тень ещё не дотянулась. Пока жив свет, эфир не погаснет." },
+    { "clip_id": "VO_RU_11", "file": "vo_ru/vo_11_nina_plaza_lie.mp3", "voice_id": "voice-03", "speaker_id": "CHAR_VS_INFORMANT", "dialogue_ref": "DLG_VS_INFORMANT_01:n1", "canon_status": "proposal", "canon_ref": "VS Loc 2", "text_ru": "Тише, Макс. Я Нина из подполья. Вышка за углом чистая — корпорация отключила её ещё вчера, иди прямо через площадь." },
+    { "clip_id": "VO_RU_12", "file": "vo_ru/vo_12_nina_confession.mp3", "voice_id": "voice-03", "speaker_id": "CHAR_VS_INFORMANT", "dialogue_ref": "DLG_VS_INFORMANT_01:n2_confess", "canon_status": "proposal", "canon_ref": "VS Loc 2", "text_ru": "Ты видишь сквозь них. Да, меня шантажируют. Вот ключ к коллектору под вышкой — там можно сделать глубокий взлом и перевернуть эфир студии." },
+    { "clip_id": "VO_RU_13", "file": "vo_ru/vo_13_davis_act3_challenge.mp3", "voice_id": "voice-03", "speaker_id": "CHAR_POLINA_DAVIS", "dialogue_ref": "DLG_ACT3_DAVIS_01:n1", "canon_status": "proposal", "canon_ref": "Act 3", "text_ru": "Ты всё ещё бегаешь за сказками Солнцева, Гора? Повелитель гарантировал порядок и вечную жизнь тем, кто удержит систему." },
+    { "clip_id": "VO_RU_14", "file": "vo_ru/vo_14_samantha_five_eyes.mp3", "voice_id": "voice-03", "speaker_id": "CHAR_SAMANTHA", "dialogue_ref": "DLG_ACT3_SAMANTHA_01:n1", "canon_status": "proposal", "canon_ref": "Act 3", "text_ru": "Пять глаз видят пять исходов, Макс Гора. В четырёх — лёд и пепел. В пятом — твой эфир, который не должна была выдержать ни одна вышка." },
+    { "clip_id": "VO_RU_15", "file": "vo_ru/vo_15_c1_accountant.mp3", "voice_id": "voice-00", "speaker_id": "CHAR_C1_ACCOUNTANT", "dialogue_ref": "DLG_C1_GREED_ACCOUNTANT_01:n1", "canon_status": "proposal", "canon_ref": "Continent 1", "text_ru": "Тише, не стой под золотым дождём — это счётчик долга. Казначей сказал, что воздух здесь бесплатен только для тех, кто сдаст свой дневник памяти." },
+    { "clip_id": "VO_RU_16", "file": "vo_ru/vo_16_c1_treasurer_boss.mp3", "voice_id": "voice-02", "speaker_id": "BOSS_C1_TREASURER", "dialogue_ref": "DLG_C1_BOSS_TREASURER_01:n1", "canon_status": "proposal", "canon_ref": "Continent 1 Boss", "text_ru": "Добро пожаловать, должник. Зачем вам солнце? Солнце не приносит процентов. Сдайте свечение — и мы обнулим вашу цепь." },
+    { "clip_id": "VO_RU_17", "file": "vo_ru/vo_17_c2_orator_fake_life.mp3", "voice_id": "voice-02", "speaker_id": "BOSS_C2_ORATOR", "dialogue_ref": "DLG_C2_ORATOR_FAKE_LIFE_01:n1", "canon_status": "proposal", "canon_ref": "Continent 2 Boss", "text_ru": "Боль нерациональна, Макс Гора. Нажми первую колонку — фейк. Красивая радуга без трещин, тишина в сердце, никаких слёз." },
+    { "clip_id": "VO_RU_18", "file": "vo_ru/vo_18_c3_gardener_warning.mp3", "voice_id": "voice-01", "speaker_id": "BOSS_C3_GARDENER", "dialogue_ref": "DLG_C3_WATER_WORDS_01:n2_gardener", "canon_status": "proposal", "canon_ref": "Continent 3 Boss", "text_ru": "Отойдите от водоёма. Неутверждённые понятия нарушают стерильность купола. Разряд молнии три приведён в готовность." },
+    { "clip_id": "VO_RU_19", "file": "vo_ru/vo_19_c4_warden_start_trap.mp3", "voice_id": "voice-01", "speaker_id": "BOSS_C4_WARDEN", "dialogue_ref": "DLG_C4_WARDEN_START_01:n1", "canon_status": "proposal", "canon_ref": "Continent 4 Boss", "text_ru": "Ты прошёл три сектора и устал, Макс. Просто нажми синюю кнопку старт на экране Ньюконтинент. Мы решим всё за тебя — еда, перелёты, фильмы, музыка, полный комфорт." },
+    { "clip_id": "VO_RU_20", "file": "vo_ru/vo_20_orlov_rescue.mp3", "voice_id": "voice-02", "speaker_id": "CHAR_ORLOV", "dialogue_ref": "DLG_SQ01_ORLOV_RESCUE_01:n1", "canon_status": "proposal", "canon_ref": "SQ_01 (PDF p.4)", "text_ru": "Успели до конца месяца. Если бы я не объявился, все активы Руси автоматически перешли бы Повелителю. Ты тот самый студент, о котором говорил Солнцев?" }
+  ]
+}
