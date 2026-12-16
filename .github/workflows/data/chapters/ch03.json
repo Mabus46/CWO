@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "chapter_id": "ch03",
+  "act": "act1",
+  "visibility": "public_demo",
+  "age_rating": "16+",
+  "source_pages": {
+    "pdf_start": 36,
+    "pdf_end": 48
+  },
+  "title_key": "ch03.title",
+  "summary_key": "ch03.summary",
+  "characters": [
+    "john_smith",
+    "emilia_marino",
+    "vitya_martyshkin",
+    "sergeant_miller",
+    "polina_davis",
+    "mark_stevenson",
+    "yaromir",
+    "olivia_williams"
+  ],
+  "locations": [
+    "citadel_elevator",
+    "ice_circle_plaza",
+    "extraction_lab",
+    "memory_room",
+    "c3_water_truth",
+    "c1_greed"
+  ],
+  "crystals": [
+    "NFT_ART_C2_FAKE_LIFE"
+  ],
+  "scenes": [
+    {
+      "scene_id": "ch03_s01_precinct_morning",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s01.title",
+      "bg_id": "env_citadel_elevator",
+      "portrait_id": "char_john_smith",
+      "choices": [
+        {
+          "choice_id": "c_check_db",
+          "text_key": "sc.ch03_s01.c_check_db",
+          "effects": {
+            "light": 4,
+            "set_flags": [
+              "ch03_emilia_db_opened"
+            ]
+          },
+          "next_scene_id": "ch03_s02_martyshkin_testimony"
+        },
+        {
+          "choice_id": "c_track_orlov",
+          "text_key": "sc.ch03_s01.c_track_orlov",
+          "effects": {
+            "cwo": 2,
+            "set_flags": [
+              "ch03_orlov_video_noted"
+            ]
+          },
+          "next_scene_id": "ch03_s02_martyshkin_testimony"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch03_s02_martyshkin_testimony",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s02.title",
+      "bg_id": "env_ice_circle_plaza",
+      "portrait_id": "char_vitya_martyshkin",
+      "choices": [
+        {
+          "choice_id": "c_listen_kindly",
+          "text_key": "sc.ch03_s02.c_listen_kindly",
+          "effects": {
+            "light": 6,
+            "set_flags": [
+              "ch03_martyshkin_ally"
+            ]
+          },
+          "next_scene_id": "ch03_s03_bullet_freeze"
+        },
+        {
+          "choice_id": "c_note_details",
+          "text_key": "sc.ch03_s02.c_note_details",
+          "effects": {
+            "cwo": 2,
+            "light": 2
+          },
+          "next_scene_id": "ch03_s03_bullet_freeze"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch03_s03_bullet_freeze",
+      "scene_type": "whisper_seize",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s03.title",
+      "bg_id": "cg_ch03_frozen_bullet",
+      "portrait_id": "char_vitya_martyshkin",
+      "content_note_key": "sc.ch03_s03.note",
+      "config": {
+        "taps_to_clear": 4,
+        "skip_pars_cost": 2,
+        "success_morok_cap": 65,
+        "sets_flag_clear": "ch03_miller_eraser_moment"
+      },
+      "next_scene_id": "ch03_s04_davis_arrives"
+    },
+    {
+      "scene_id": "ch03_s04_davis_arrives",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s04.title",
+      "bg_id": "env_extraction_lab",
+      "portrait_id": "char_polina_davis",
+      "audio_vo_id": "vo_08_davis_act3_doubt",
+      "content_note_key": "sc.ch03_s04.note",
+      "choices": [
+        {
+          "choice_id": "c_observe_msg",
+          "text_key": "sc.ch03_s04.c_observe_msg",
+          "effects": {
+            "light": 4,
+            "set_flags": [
+              "ch03_clone_alert_known"
+            ]
+          },
+          "next_scene_id": "ch03_s05_mark_interrogation"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch03_s05_mark_interrogation",
+      "scene_type": "cipher_keypad",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s05.title",
+      "bg_id": "env_memory_room",
+      "portrait_id": "char_mark_stevenson",
+      "config": {
+        "modes": [
+          "FAKe",
+          "LiFe",
+          "?"
+        ],
+        "solve_sequence": [
+          "LiFe",
+          "?"
+        ],
+        "sets_flag_clear": "ch03_smith_intrigued",
+        "reward_light": 5
+      },
+      "next_scene_id": "ch03_s06_wish_and_team"
+    },
+    {
+      "scene_id": "ch03_s06_wish_and_team",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s06.title",
+      "bg_id": "env_memory_room",
+      "portrait_id": "char_yaromir_modern",
+      "choices": [
+        {
+          "choice_id": "c_recruit_mark",
+          "text_key": "sc.ch03_s06.c_recruit_mark",
+          "effects": {
+            "cwo": 4,
+            "light": 4,
+            "set_flags": [
+              "ch03_team_invited"
+            ],
+            "unlock_crystal": "NFT_ART_C2_FAKE_LIFE"
+          },
+          "next_scene_id": "ch03_s07_granite_basin"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch03_s07_granite_basin",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s07.title",
+      "bg_id": "frame_c3_tree",
+      "portrait_id": "char_svetochka_ai",
+      "content_note_key": "sc.ch03_s07.note",
+      "choices": [
+        {
+          "choice_id": "c_smile_olivia",
+          "text_key": "sc.ch03_s07.c_smile_olivia",
+          "effects": {
+            "light": 7,
+            "set_flags": [
+              "ch03_olivia_noticed"
+            ]
+          },
+          "next_scene_id": "ch03_s08_system_hydra"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch03_s08_system_hydra",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch03_s08.title",
+      "bg_id": "frame_c1_greed",
+      "choices": [
+        {
+          "choice_id": "c_next_ch04",
+          "text_key": "sc.ch03_s08.c_next_ch04",
+          "effects": {
+            "light": 4,
+            "set_flags": [
+              "ch03_complete"
+            ]
+          },
+          "next_scene_id": null
+        }
+      ]
+    }
+  ]
+}

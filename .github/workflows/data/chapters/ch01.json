@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "chapter_id": "ch01",
+  "act": "act1",
+  "visibility": "public_demo",
+  "age_rating": "16+",
+  "source_pages": { "pdf_start": 4, "pdf_end": 25 },
+  "title_key": "ch01.title",
+  "summary_key": "ch01.summary",
+  "characters": [
+    "joe_black",
+    "samantha",
+    "polina_davis",
+    "max_gora",
+    "max_cat",
+    "yaromir",
+    "mark_stevenson",
+    "diana_blogger",
+    "svetochka_ai",
+    "shadow_ai"
+  ],
+  "locations": [
+    "gothic_hall",
+    "citadel_elevator",
+    "extraction_lab",
+    "sun_city",
+    "ice_circle_plaza",
+    "memory_room",
+    "c1_greed"
+  ],
+  "crystals": [],
+  "scenes": [
+    {
+      "scene_id": "ch01_s01_gothic_council",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s01.title",
+      "bg_id": "env_gothic_hall",
+      "portrait_id": "char_samantha_true",
+      "audio_vo_id": "vo_05_samantha_prophecy",
+      "content_note_key": "sc.ch01_s01.note",
+      "choices": [
+        {
+          "choice_id": "c_light",
+          "text_key": "sc.ch01_s01.c_light",
+          "effects": { "light": 5, "morok": -3, "set_flags": ["ch01_prophecy_noted"] },
+          "next_scene_id": "ch01_s02_citadel_lift"
+        },
+        {
+          "choice_id": "c_cwo",
+          "text_key": "sc.ch01_s01.c_cwo",
+          "effects": { "cwo": 2, "set_flags": ["ch01_orlov_tracked"] },
+          "next_scene_id": "ch01_s02_citadel_lift"
+        },
+        {
+          "choice_id": "c_morok",
+          "text_key": "sc.ch01_s01.c_morok",
+          "effects": { "morok": 6, "set_flags": ["ch01_probed_shadow"] },
+          "next_scene_id": "ch01_s02_citadel_lift"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch01_s02_citadel_lift",
+      "legacy_v05_id": "act1_elevator",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s02.title",
+      "bg_id": "env_citadel_elevator",
+      "portrait_id": "char_joe_black_human",
+      "audio_vo_id": "vo_06_joe_black_100_parses",
+      "choices": [
+        {
+          "choice_id": "c_towers",
+          "text_key": "sc.ch01_s02.c_towers",
+          "effects": { "light": 3, "set_flags": ["ch01_saw_towers"] },
+          "next_scene_id": "ch01_s03_extraction_lab"
+        },
+        {
+          "choice_id": "c_question",
+          "text_key": "sc.ch01_s02.c_question",
+          "effects": { "light": 5, "morok": -2 },
+          "next_scene_id": "ch01_s03_extraction_lab"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch01_s03_extraction_lab",
+      "legacy_v05_id": "act0_lab",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s03.title",
+      "bg_id": "env_extraction_lab",
+      "portrait_id": "char_polina_davis",
+      "audio_vo_id": "vo_01_davis_extraction",
+      "choices": [
+        {
+          "choice_id": "c_start_stream",
+          "text_key": "sc.ch01_s03.c_start_stream",
+          "effects": { "set_flags": ["ch01_stream_started"] },
+          "next_scene_id": "ch01_s04_solar_genesis"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch01_s04_solar_genesis",
+      "legacy_v05_id": "act0_solar_circle",
+      "scene_type": "word_basin",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s04.title",
+      "bg_id": "env_sun_city",
+      "portrait_id": "char_max_gora",
+      "audio_vo_id": "vo_02_max_sun_memory",
+      "config": {
+        "words": ["Солнце", "Небо", "Мама", "Ветер", "Свет", "Любовь"],
+        "mode": "genesis_stream",
+        "reward_light": 8
+      },
+      "next_scene_id": "ch01_s05_lab_anomaly"
+    },
+    {
+      "scene_id": "ch01_s05_lab_anomaly",
+      "scene_type": "whisper_seize",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s05.title",
+      "bg_id": "env_extraction_lab",
+      "portrait_id": "char_max_cat",
+      "audio_vo_id": "vo_03_shadow_ai_warning",
+      "content_note_key": "sc.ch01_s05.note",
+      "config": {
+        "taps_to_clear": 4,
+        "skip_pars_cost": 2,
+        "success_morok_cap": 65,
+        "sets_flag_clear": "ch01_memory_shielded"
+      },
+      "next_scene_id": "ch01_s06_arrival_pier"
+    },
+    {
+      "scene_id": "ch01_s06_arrival_pier",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s06.title",
+      "bg_id": "env_ice_circle_plaza",
+      "portrait_id": "char_mark_stevenson",
+      "choices": [
+        {
+          "choice_id": "c_honest",
+          "text_key": "sc.ch01_s06.c_honest",
+          "effects": { "light": 5, "set_flags": ["ch01_mark_trust"] },
+          "next_scene_id": "ch01_s07_ice_circle_lore"
+        },
+        {
+          "choice_id": "c_barter",
+          "text_key": "sc.ch01_s06.c_barter",
+          "effects": { "cwo": 2, "set_flags": ["ch01_mark_pragmatic"] },
+          "next_scene_id": "ch01_s07_ice_circle_lore"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch01_s07_ice_circle_lore",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s07.title",
+      "bg_id": "env_memory_room",
+      "portrait_id": "char_svetochka_ai",
+      "choices": [
+        {
+          "choice_id": "c_accept_plan",
+          "text_key": "sc.ch01_s07.c_accept_plan",
+          "effects": { "light": 4, "cwo": 3, "set_flags": ["ch01_cwo_account_ready"] },
+          "next_scene_id": "ch01_s08_neon_awakening"
+        },
+        {
+          "choice_id": "c_ask_eye",
+          "text_key": "sc.ch01_s07.c_ask_eye",
+          "effects": { "light": 6, "set_flags": ["ch01_eye_lore_known", "ch01_cwo_account_ready"] },
+          "next_scene_id": "ch01_s08_neon_awakening"
+        }
+      ]
+    },
+    {
+      "scene_id": "ch01_s08_neon_awakening",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.ch01_s08.title",
+      "bg_id": "env_c1_greed",
+      "portrait_id": "char_svetochka_ai",
+      "music_cue_id": "mus_motif_dawn_ambient_proto",
+      "choices": [
+        {
+          "choice_id": "c_next_ch02",
+          "text_key": "sc.ch01_s08.c_next_ch02",
+          "effects": { "light": 3, "set_flags": ["ch01_complete"] },
+          "next_scene_id": null
+        }
+      ]
+    }
+  ]
+}

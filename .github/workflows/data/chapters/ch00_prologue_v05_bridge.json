@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "chapter_id": "ch00",
+  "act": "act1",
+  "visibility": "public_demo",
+  "age_rating": "16+",
+  "source_pages": { "pdf_start": 4, "pdf_end": 10 },
+  "title_key": "ch00.title",
+  "summary_key": "ch00.summary",
+  "characters": [
+    "yaromir",
+    "max",
+    "joe_black",
+    "samantha",
+    "polina_davis",
+    "nina",
+    "shadow_ai"
+  ],
+  "locations": [
+    "extraction_lab",
+    "solar_city",
+    "citadel_elevator",
+    "ice_circle_plaza",
+    "cwo_studio",
+    "c1_greed",
+    "c2_fake_life",
+    "c3_water_truth",
+    "c4_newcontinent"
+  ],
+  "crystals": [
+    "NFT_VS_01_FIRST_RAY",
+    "NFT_ART_C1_GREED",
+    "NFT_ART_C2_FAKE_LIFE",
+    "NFT_ART_C3_WATER_TRUTH",
+    "NFT_ART_C4_NEWCONTINENT"
+  ],
+  "scenes": [
+    {
+      "scene_id": "act0_lab",
+      "legacy_v05_id": "act0_lab",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.act0_lab.title",
+      "bg_id": "env_extraction_lab",
+      "portrait_id": "char_polina_davis",
+      "audio_vo_id": "vo_01_davis_extraction",
+      "next_scene_id": "act0_solar_circle"
+    },
+    {
+      "scene_id": "act0_solar_circle",
+      "legacy_v05_id": "act0_solar_circle",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.act0_solar_circle.title",
+      "bg_id": "env_sun_city",
+      "portrait_id": "char_max_gora",
+      "audio_vo_id": "vo_02_max_sun_memory",
+      "next_scene_id": "act1_elevator"
+    },
+    {
+      "scene_id": "act1_elevator",
+      "legacy_v05_id": "act1_elevator",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.act1_elevator.title",
+      "bg_id": "env_citadel_elevator",
+      "portrait_id": "char_joe_black_human",
+      "audio_vo_id": "vo_06_joe_black_100_parses",
+      "next_scene_id": "act1_plaza_nina"
+    },
+    {
+      "scene_id": "act1_plaza_nina",
+      "legacy_v05_id": "act1_plaza_nina",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.act1_plaza_nina.title",
+      "bg_id": "env_ice_circle_plaza",
+      "audio_vo_id": "vo_11_nina_plaza_lie",
+      "next_scene_id": "act1_breach"
+    },
+    {
+      "scene_id": "act1_breach",
+      "legacy_v05_id": "act1_breach",
+      "scene_type": "node_breach",
+      "visibility": "public_demo",
+      "title_key": "sc.act1_breach.title",
+      "bg_id": "env_ice_circle_plaza",
+      "audio_vo_id": "vo_03_shadow_ai_warning",
+      "config": { "whisper_trigger_morok": 90, "whisper_skip_pars_cost": 2 },
+      "next_scene_id": "act1_anchor"
+    },
+    {
+      "scene_id": "act1_anchor",
+      "legacy_v05_id": "act1_anchor",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.act1_anchor.title",
+      "bg_id": "env_memory_room",
+      "audio_vo_id": "vo_04_shadow_anchor_vs",
+      "next_scene_id": "act1_boss_herald"
+    },
+    {
+      "scene_id": "act1_boss_herald",
+      "legacy_v05_id": "act1_boss_herald",
+      "scene_type": "phase_duel",
+      "visibility": "public_demo",
+      "title_key": "sc.act1_boss_herald.title",
+      "bg_id": "env_cwo_studio_boss",
+      "portrait_id": "boss_herald_prism",
+      "next_scene_id": "act1_show_edit"
+    },
+    {
+      "scene_id": "act1_show_edit",
+      "legacy_v05_id": "act1_show_edit",
+      "scene_type": "show_deck",
+      "visibility": "public_demo",
+      "title_key": "sc.act1_show_edit.title",
+      "bg_id": "env_cwo_studio_boss",
+      "config": { "base_cwo": 28, "gain_cwo": 27, "threshold_cwo": 50 },
+      "next_scene_id": "c1_accountant"
+    },
+    {
+      "scene_id": "c1_accountant",
+      "legacy_v05_id": "c1_accountant",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.c1_accountant.title",
+      "bg_id": "env_c1_greed",
+      "audio_vo_id": "vo_15_c1_accountant",
+      "next_scene_id": "c1_boss"
+    },
+    {
+      "scene_id": "c1_boss",
+      "legacy_v05_id": "c1_boss",
+      "scene_type": "phase_duel",
+      "visibility": "public_demo",
+      "title_key": "sc.c1_boss.title",
+      "bg_id": "env_c1_greed",
+      "audio_vo_id": "vo_16_c1_treasurer_boss",
+      "next_scene_id": "c2_keypad"
+    },
+    {
+      "scene_id": "c2_keypad",
+      "legacy_v05_id": "c2_keypad",
+      "scene_type": "cipher_keypad",
+      "visibility": "public_demo",
+      "title_key": "sc.c2_keypad.title",
+      "bg_id": "frame_c2_fake_life_safe",
+      "config": { "modes": ["FAKe", "LiFe", "?"], "solve_sequence": ["LiFe", "?"] },
+      "next_scene_id": "c2_orator"
+    },
+    {
+      "scene_id": "c2_orator",
+      "legacy_v05_id": "c2_orator",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.c2_orator.title",
+      "bg_id": "frame_c2_fake_life_safe",
+      "audio_vo_id": "vo_17_c2_orator_fake_life",
+      "next_scene_id": "c3_basin"
+    },
+    {
+      "scene_id": "c3_basin",
+      "legacy_v05_id": "c3_basin",
+      "scene_type": "word_basin",
+      "visibility": "public_demo",
+      "title_key": "sc.c3_basin.title",
+      "bg_id": "frame_c3_tree",
+      "audio_vo_id": "vo_07_max_c3_six_words",
+      "config": { "words": ["САМОПОЗНАНИЕ", "чистота", "достоинство", "порядочность", "совесть", "честь"] },
+      "next_scene_id": "c3_dialogue"
+    },
+    {
+      "scene_id": "c3_dialogue",
+      "legacy_v05_id": "c3_dialogue",
+      "scene_type": "dialogue",
+      "visibility": "public_demo",
+      "title_key": "sc.c3_dialogue.title",
+      "bg_id": "frame_c3_tree",
+      "audio_vo_id": "vo_18_c3_gardener_warning",
+      "next_scene_id": "c4_pipes"
+    },
+    {
+      "scene_id": "c4_pipes",
+      "legacy_v05_id": "c4_pipes",
+      "scene_type": "balance_sliders",
+      "visibility": "public_demo",
+      "title_key": "sc.c4_pipes.title",
+      "bg_id": "env_c4_newcontinent_nexus",
+      "config": { "sliders": 4, "target_value": 50 },
+      "next_scene_id": "c4_warden"
+    },
+    {
+      "scene_id": "c4_warden",
+      "legacy_v05_id": "c4_warden",
+      "scene_type": "phase_duel",
+      "visibility": "public_demo",
+      "title_key": "sc.c4_warden.title",
+      "bg_id": "env_c4_newcontinent_nexus",
+      "audio_vo_id": "vo_19_c4_warden_start_trap",
+      "next_scene_id": null
+    }
+  ]
+}

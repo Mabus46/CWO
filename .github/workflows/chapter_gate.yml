@@ -1,0 +1,27 @@
+name: Chapter & Canon Gate (Stage 0)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate_chapters:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python3 -m py_compile scripts/validate_chapters.py scripts/export_public_demo.py
+      - name: Validate CANON_GATE & chapter schemas (full mode)
+        run: python3 scripts/validate_chapters.py --mode full
+      - name: Dry-run public demo export (Act I only)
+        run: python3 scripts/export_public_demo.py --out /tmp/cwo_demo_dry --dry-run

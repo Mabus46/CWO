@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "act1_ch03_ch04",
+  "age_rating": "16+",
+  "reuse_existing_images": [
+    "env_citadel_elevator",
+    "env_ice_circle_plaza",
+    "env_extraction_lab",
+    "env_memory_room",
+    "env_cwo_studio_boss",
+    "env_sun_city",
+    "frame_c1_greed",
+    "frame_c3_tree",
+    "char_polina_davis",
+    "char_mark_stevenson",
+    "char_yaromir_modern",
+    "char_svetochka_ai"
+  ],
+  "new_images_needed": [
+    {
+      "id": "char_john_smith",
+      "role": "portrait",
+      "chapters": ["ch03", "ch04", "ch05", "ch10"],
+      "prompt_summary": "Athletic detective ~30, warm brown skin, sharp observant eyes, crisp tailored dark coat over precinct shirt, calm charismatic expression, cool rain-lit office rim light, clean portrait, zero real badges/brands, 16+"
+    },
+    {
+      "id": "char_vitya_martyshkin",
+      "role": "portrait",
+      "chapters": ["ch03", "ch11"],
+      "prompt_summary": "Quirky skinny witness in a blue knit beanie, retro 80s mirrored aviator sunglasses, worn grey trench coat, holding a cute vintage plush parrot on his shoulder, endearing eccentric smile, warm precinct lighting, 16+"
+    },
+    {
+      "id": "cg_ch03_frozen_bullet",
+      "role": "event_cg",
+      "chapters": ["ch03"],
+      "prompt_summary": "Modern police office window with birds suspended mid-flight outside and a single harmless metallic ripple/cracked-glass frozen moment in golden dust, everyone motionless except one man in a blue beanie glancing around, non-graphic 16+ sci-fi"
+    },
+    {
+      "id": "cg_ch04_show_ui_board",
+      "role": "event_cg",
+      "chapters": ["ch04"],
+      "prompt_summary": "Sleek futuristic holographic broadcast board inside a warm sunlit apartment: left Dreams feed, right Prizes feed, bottom Artifact Chest, glowing central golden hourglass of sand particles, zero real crypto logos"
+    },
+    {
+      "id": "cg_ch04_balcony_falcon",
+      "role": "event_cg",
+      "chapters": ["ch04"],
+      "prompt_summary": "Heroic sunset balcony overlooking a futuristic coastal metropolis, tall young man in sky-blue jacket with a proud falcon perched on his shoulder, warm golden clouds forming a subtle circle, inspiring Act I finale key art, 16+"
+    }
+  ],
+  "new_vo_needed_ru_en": [
+    { "id": "vo_ch03_martyshkin_angel", "speaker": "vitya_martyshkin", "scene": "ch03_s02_martyshkin_testimony" },
+    { "id": "vo_ch03_smith_interrogate", "speaker": "john_smith", "scene": "ch03_s05_mark_interrogation" },
+    { "id": "vo_ch04_mark_pitch", "speaker": "mark_stevenson", "scene": "ch04_s02_show_interface" },
+    { "id": "vo_ch04_yaromir_big_dream", "speaker": "yaromir", "scene": "ch04_s03_three_dreams" },
+    { "id": "vo_ch04_demo_finale", "speaker": "narrator", "scene": "ch04_s05_demo_finale" }
+  ]
+}

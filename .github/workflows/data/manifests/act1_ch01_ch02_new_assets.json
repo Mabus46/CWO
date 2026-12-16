@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "pack": "act1_ch01_ch02",
+  "age_rating": "16+",
+  "reuse_existing_images": [
+    "env_gothic_hall",
+    "env_citadel_elevator",
+    "env_extraction_lab",
+    "env_sun_city",
+    "env_ice_circle_plaza",
+    "env_memory_room",
+    "env_c1_greed",
+    "env_cwo_studio_boss",
+    "frame_c1_greed",
+    "char_joe_black_human",
+    "char_samantha_true",
+    "char_samantha_human",
+    "char_polina_davis",
+    "char_max_gora",
+    "char_max_cat"
+  ],
+  "new_images_needed": [
+    {
+      "id": "char_mark_stevenson",
+      "role": "portrait",
+      "chapters": ["ch01", "ch02", "ch03", "ch04"],
+      "prompt_summary": "Friendly tech college student ~20, dark curly hair tied up in a playful pineapple ponytail, bright green tee with minimalist banana motif, soft warm cyberpunk rim light, clean portrait, zero text/brands, 16+"
+    },
+    {
+      "id": "char_yaromir_modern",
+      "role": "portrait",
+      "chapters": ["ch01", "ch02", "ch04"],
+      "prompt_summary": "Tall athletic young man with ocean-blue eyes, light hair, subtle lion-fang pendant on leather cord, blue-and-white esports tee, serene determined expression, sunlit modern skyline bokeh, 16+"
+    },
+    {
+      "id": "char_svetochka_ai",
+      "role": "portrait",
+      "chapters": ["ch01", "ch04"],
+      "prompt_summary": "Warm luminous holographic AI companion inside a soft golden-blue smartphone aura, serene kind eyes, clean futuristic minimalist style, strictly modest 16+, zero logos"
+    },
+    {
+      "id": "cg_ch02_falcon_parse",
+      "role": "event_cg",
+      "chapters": ["ch02"],
+      "prompt_summary": "Dramatic sky-blue shot of a falcon grasping a glowing teardrop diamond-like energy parse in sunlit clouds above a coastal cyberpunk skyline, zero violence, crisp painterly sci-fi"
+    },
+    {
+      "id": "cg_ch02_time_freeze",
+      "role": "event_cg",
+      "chapters": ["ch02"],
+      "prompt_summary": "Sunlit apartment window with pigeons suspended mid-flight in golden dust motes, glowing holographic threads subtly rippling through calm air, cinematic sci-fi realism"
+    }
+  ],
+  "new_vo_needed_ru_en": [
+    { "id": "vo_ch01_mark_intro", "speaker": "mark_stevenson", "scene": "ch01_s06_arrival_pier" },
+    { "id": "vo_ch01_svetochka_hi", "speaker": "svetochka_ai", "scene": "ch01_s08_neon_awakening" },
+    { "id": "vo_ch02_falcon_alert", "speaker": "shadow_ai", "scene": "ch02_s02_sunday_hunt" },
+    { "id": "vo_ch02_gallery_guide", "speaker": "narrator", "scene": "ch02_s04_future_gallery" },
+    { "id": "vo_ch02_police_knock", "speaker": "police_sergeant", "scene": "ch02_s07_police_knock" }
+  ]
+}
