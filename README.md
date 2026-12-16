@@ -10,7 +10,7 @@
 ### Вариант A — онлайн через GitHub Pages (без установки)
 В репозитории уже настроен workflow `.github/workflows/pages.yml`. После включения **Settings → Pages → GitHub Actions** игра автоматически опубликуется по адресу:
 ```text
-https://<ВАШ_ЛОГИН>.github.io/<ИМЯ_РЕПОЗИТОРИЯ>/
+https://mabus46.github.io/CWO/
 ```
 
 ### Вариант B — локально на компьютере
